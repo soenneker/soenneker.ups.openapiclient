@@ -62143,308 +62143,348 @@
         ]
       }
     },
-    "/UPSSCSTransportation/Ingest": {
+    "/UPSSCSTransportation/shipment-data": {
       "post": {
         "tags": [
-          "UPS SCS Transportation"
+          "Partner Publisher"
         ],
-        "summary": "Ingest partner shipments data in bulk",
-        "description": "This API is used to ingest the partner's shipments data into Symphony.",
-        "operationId": "UPSSCSTransportation_Sc360PublisherApiIngest",
+        "summary": "Ingest partner's shipments data in bulk",
+        "description": "This endpoint is used to ingest the partner's shipments data into Symphony.",
+        "operationId": "UPSSCSTransportation_Sc360PublisherApiIngestV2",
+        "parameters": [
+          {
+            "name": "transId",
+            "in": "header",
+            "description": "Unique transaction identifier for the request",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "example": "550e8400-e29b-41d4-a716-446655440000"
+          },
+          {
+            "name": "transactionSrc",
+            "in": "header",
+            "description": "Identifies the client/source application",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "example": "TMS-CLIENT"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Sc360InterfaceSc360IngestRequest"
+                "$ref": "#/components/schemas/Sc360IngestRequestV2"
               },
-              "examples": {
-                "sampleTransportationOrderRequest": {
-                  "value": {
-                    "request": {
-                      "docFlow": "Inbound",
-                      "docId": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb",
-                      "docType": "Order",
-                      "docVer": "1.0.0.0",
-                      "orderDetails": [
-                        {
-                          "customerAccountNumber": "DEMO",
-                          "orderNumber": "LD123437",
-                          "customerPONumber": "PO44859478",
-                          "orderPlacedDate": "2023-07-09T11:07:38.446",
-                          "shipmentDetails": [
-                            {
-                              "activityInformation": {
-                                "gmtDateTime": "2019-08-24T14:15:22Z",
-                                "gmtOffset": "-04:00",
-                                "activityID": "Delivered",
-                                "activityLocation": {
-                                  "city": "Houston",
-                                  "country": "US",
-                                  "latitude": "+29.749907",
-                                  "longitude": "-95.358421",
-                                  "postalCode": "75847",
-                                  "stateProvince": "TX"
-                                },
-                                "deliveryInformation": {
-                                  "actualDeliveryDateTime": "2023-08-03 10:13:00.000",
-                                  "actualDeliveryDateTimegmtOffset": "-04:00",
-                                  "podSignedBy": "John",
-                                  "podSignedOn": "2023-08-03 10:13:00.000"
-                                },
-                                "description": "delivered",
-                                "localDateTime": "2019-08-24T14:15:22Z",
-                                "sensorEvent": true,
-                                "type": "activity"
-                              },
-                              "actualPickupDateTime": "2019-08-24T14:15:22Z",
-                              "billingInformation": {
-                                "billingTermCode": "consignee",
-                                "billingTermDescription": "to be paid by consignee"
-                              },
-                              "carrier": {
-                                "carrierCode": "convergence",
-                                "carrierName": "Sample"
-                              },
-                              "earliestDeliveryDateTime": "2019-08-24T14:15:22Z",
-                              "internationalShipment": {
-                                "harmonizedCommodityCode": null,
-                                "shipmentExportCountryCode": null,
-                                "specialInstructions": null
-                              },
-                              "latestDeliveryDateTime": "2019-08-24T14:15:22Z",
-                              "leadShipmentNumber": "SN4765746545",
-                              "partyDetails": [
-                                {
-                                  "city": "CLEVELAND",
-                                  "countryCode": "US",
-                                  "stateCode": "GA",
-                                  "type": "Shipper"
-                                },
-                                {
-                                  "city": "Atlanta",
-                                  "countryCode": "US",
-                                  "stateCode": "GA",
-                                  "type": "Consignee"
-                                }
-                              ],
-                              "rescheduledDeliveryDateTime": "2019-08-24T14:15:22Z",
-                              "scheduledDeliveryDateTime": "2019-08-24T14:15:22Z",
-                              "scheduledPickupDateTime": "2019-08-24T14:15:22Z",
-                              "sensorData": {
-                                "gps": {
-                                  "city": "Houston",
-                                  "country": "US",
-                                  "latitude": "+29.749907",
-                                  "longitude": "-95.358421",
-                                  "gmtDateTime": "2019-08-24T14:15:22Z",
-                                  "gmtOffset": "-04:00",
-                                  "localDateTime": null
-                                },
-                                "humidityLevel": {
-                                  "gmtDateTime": "2019-08-24T14:15:22Z",
-                                  "gmtOffset": "-04:00",
-                                  "humidity": "40",
-                                  "humidityUOM": "g/m3",
-                                  "localDateTime": null
-                                },
-                                "lightStrength": {
-                                  "gmtDateTime": "2019-08-24T14:15:22Z",
-                                  "gmtOffset": "-04:00",
-                                  "light": "100",
-                                  "lightUOM": "lux",
-                                  "localDateTime": null
-                                },
-                                "shockForce": {
-                                  "gmtDateTime": "2019-08-24T14:15:22Z",
-                                  "gmtOffset": "-04:00",
-                                  "localDateTime": null,
-                                  "shock": "10",
-                                  "shockUOM": "g"
-                                },
-                                "temperature": {
-                                  "gmtDateTime": "2019-08-24T14:15:22Z",
-                                  "gmtOffset": "-04:00",
-                                  "localDateTime": null,
-                                  "temperatureInfo": "10",
-                                  "temperatureUOM": "C"
-                                }
-                              },
-                              "service": {
-                                "carrierServiceCode": "Standard",
-                                "carrierServiceDescription": "Standard",
-                                "handlingCode": null,
-                                "handlingDescription": null,
-                                "saturdayDeliveryFlag": "Y",
-                                "serviceCode": "Ground",
-                                "serviceDescription": "Ground"
-                              },
-                              "shipUnits": [
-                                {
-                                  "dimensionWeight": "100",
-                                  "dimensionWeightUOM": "kg",
-                                  "height": "2.0",
-                                  "heightUOM": "m",
-                                  "itemDesciption": "medical equipment",
-                                  "length": "5.0",
-                                  "lengthUOM": "m",
-                                  "weight": "50",
-                                  "weightUOM": "kg",
-                                  "width": "5.0",
-                                  "widthUOM": "m",
-                                  "shipmentQuantity": 100,
-                                  "volume": "50.0",
-                                  "volumeUOM": "dm3"
-                                }
-                              ],
-                              "shipmentDescription": "Vaccination",
-                              "shipmentNumber": "SN1658566",
-                              "shipmentReferences": [
-                                {
-                                  "referenceType": "Order",
-                                  "referenceValue": "SO67890"
-                                }
-                              ],
-                              "specialInformation": {
-                                "hazmatCategoryCode": "Explosives",
-                                "hazmatCategoryDescription": "Explosives",
-                                "hazmatFlag": "Y"
-                              },
-                              "temperatureCondition": "cold",
-                              "shipmentPlacedDate": "2019-08-24T14:15:22Z",
-                              "carrierShipmentNumber": [
-                                "1Z7Y47110445061158",
-                                "1Z0445067Y47111148"
-                              ],
-                              "shipmentUniqueKey": "DEMO_SN1658566_20230709",
-                              "shipmentBookedDate": "2019-08-24T14:15:22Z",
-                              "exceptionInformation": {
-                                "exceptionType": "Damaged",
-                                "reasonCode": "Damaged due to weather",
-                                "reasonDescription": "Damaged due to weather",
-                                "resolutionCode": "Damaged",
-                                "resolutionDescription": null,
-                                "statusCode": null,
-                                "statusDescription": "Damaged delivery",
-                                "exceptionCreatedDate": "2019-08-24T14:15:22Z",
-                                "exceptionCreatedDateGmt": "2019-08-24T14:15:22Z",
-                                "exceptionCreatedDateGmtOffset": "-04:00"
-                              }
-                            }
-                          ]
-                        }
-                      ],
-                      "originalDocId": "2767bc53-060c-46d7-bc66-739a09216b35",
-                      "sourceSystem": "PartnerA"
-                    },
-                    "apiVersion": "v1.0"
+              "example": {
+                "integrationDocId": "integ-12345",
+                "docId": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb",
+                "docType": "Order",
+                "docDateTime": "2023-07-09T11:07:38.446Z",
+                "docFlow": "Inbound",
+                "docVer": "2.0.0.0",
+                "sourceSystem": "bomi",
+                "orderDetails": [
+                  {
+                    "customerAccountNumber": "DEMO",
+                    "orderNumber": "LD123437",
+                    "shipmentDetails": [
+                      {
+                        "shipmentNumber": "SN1658566",
+                        "shipmentUniqueKey": "DEMO_SN1658566_20230709",
+                        "shipmentPlacedDate": "2019-08-24T14:15:22Z"
+                      }
+                    ]
                   }
-                }
+                ]
               }
             }
-          }
+          },
+          "required": true
         },
         "responses": {
-          "200": {
+          "202": {
             "description": "Success",
+            "headers": {
+              "BkndTransId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_BkndTransId"
+              },
+              "transId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transId"
+              },
+              "transactionSrc": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transactionSrc"
+              },
+              "Content-Type": {
+                "$ref": "#/components/headers/UPSSCSTransportation_Content-Type"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UPSSCSTransportation_Sc360ResponseListServiceResponse"
+                  "$ref": "#/components/schemas/Sc360PublisherApiIngestV2202Response"
                 },
-                "examples": {
-                  "sampleTransportationOrderSuccessResponse": {
-                    "value": {
-                      "errors": [
-                        {
-                          "code": null,
-                          "message": null,
-                          "source": null
-                        }
-                      ],
-                      "isCompleted": true,
-                      "isFaulted": false,
-                      "result": [
-                        {
-                          "messageId": "27628ba3-6996-4c01-a0f5-0d4c6ac2d337",
-                          "orderNumber": "LD123437",
-                          "shipmentNumber": "SN1658566",
-                          "shipmentUniquekey": "DEMO_SN1658566_20230709",
-                          "docId": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb",
-                          "docType": "Order",
-                          "isCompleted": true
-                        }
-                      ]
+                "example": [
+                  {
+                    "integrationDocId": "integ-12345",
+                    "orderNumber": "LD123437",
+                    "shipmentNumber": "SN1658566",
+                    "shipmentUniquekey": "DEMO_SN1658566_20230709",
+                    "docId": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb",
+                    "docType": "Order",
+                    "messageIds": {
+                      "SN1658566": {
+                        "0": "27628ba3-6996-4c01-a0f5-0d4c6ac2d337"
+                      }
                     }
                   }
+                ]
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "headers": {
+              "BkndTransId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_BkndTransId"
+              },
+              "transId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transId"
+              },
+              "transactionSrc": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transactionSrc"
+              },
+              "Content-Type": {
+                "$ref": "#/components/headers/UPSSCSTransportation_Content-Type"
+              },
+              "APIErrorCode": {
+                "$ref": "#/components/headers/UPSSCSTransportation_APIErrorCode"
+              },
+              "APIErrorMsg": {
+                "$ref": "#/components/headers/UPSSCSTransportation_APIErrorMsg"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sc360ErrorResponseV1"
+                },
+                "example": {
+                  "errors": [
+                    {
+                      "code": null,
+                      "description": "The API request is invalid or improperly formed. Please check the syntax and try again"
+                    }
+                  ]
                 }
               }
             }
           },
-          "207": {
-            "description": "Multi-Status Success Response",
+          "401": {
+            "description": "Unauthorized. Returned when the bearer token is missing or invalid.",
+            "$ref": "#/components/responses/UPSSCSTransportation_Unauthorized"
+          },
+          "500": {
+            "description": "Internal server error. A server-side issue is preventing the request from being processed.",
+            "$ref": "#/components/responses/UPSSCSTransportation_ServerError"
+          },
+          "200": {
+            "description": "Success",
+            "headers": {
+              "BkndTransId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_BkndTransId"
+              },
+              "transId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transId"
+              },
+              "transactionSrc": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transactionSrc"
+              },
+              "Content-Type": {
+                "$ref": "#/components/headers/UPSSCSTransportation_Content-Type"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UPSSCSTransportation_Sc360ResponseListServiceResponse"
+                  "$ref": "#/components/schemas/Sc360PublisherApiIngestV2202Response"
                 },
-                "examples": {
-                  "sampleTransportationOrderSuccessResponse": {
-                    "value": {
-                      "errors": [
-                        {
-                          "code": null,
-                          "message": null,
-                          "source": null
-                        }
-                      ],
-                      "isCompleted": true,
-                      "isFaulted": false,
-                      "result": [
-                        {
-                          "messageId": "27628ba3-6996-4c01-a0f5-0d4c6ac2d337",
-                          "orderNumber": "LD123437",
-                          "shipmentNumber": "SN1658566",
-                          "shipmentUniquekey": "DEMO_SN1658566_20230709",
-                          "docId": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb",
-                          "docType": "Order",
-                          "isCompleted": true
-                        },
-                        {
-                          "messageId": "a9ea93db-1e51-492f-83c4-d864c95db056",
-                          "orderNumber": "LD123438",
-                          "shipmentNumber": "SN1658567",
-                          "shipmentUniquekey": "DEMO_SN1658566_20230710",
-                          "docId": "62551ca8-36c8-4655-84f1-1459440ee9ee",
-                          "docType": "Order",
-                          "isCompleted": false
-                        }
-                      ]
+                "example": [
+                  {
+                    "integrationDocId": "integ-12345",
+                    "orderNumber": "LD123437",
+                    "shipmentNumber": "SN1658566",
+                    "shipmentUniquekey": "DEMO_SN1658566_20230709",
+                    "docId": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb",
+                    "docType": "Order",
+                    "messageIds": {
+                      "SN1658566": {
+                        "0": "27628ba3-6996-4c01-a0f5-0d4c6ac2d337"
+                      }
                     }
                   }
+                ]
+              }
+            },
+            "x-client-success-response-status": "202"
+          }
+        },
+        "security": [
+          {
+            "OAuth2ClientCredentialsWithAssertion": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://onlinetools.ups.com/api/transaction-visibility-dashboard/{version}",
+            "description": "Not Available. Coming Soon",
+            "variables": {
+              "version": {
+                "default": "v2",
+                "description": "Denotes which version of the API to be called as new features are released",
+                "enum": [
+                  "v2"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "/UPSSCSTransportation/document": {
+      "post": {
+        "tags": [
+          "Partner Publisher"
+        ],
+        "summary": "Ingest a shipment document",
+        "description": "This endpoint is used to ingest a shipment-related document (such as a proof-of-delivery) into Symphony.",
+        "operationId": "UPSSCSTransportation_Sc360PublisherApiDocumentIngestV2",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Sc360DocumentIngestRequestV2"
+              },
+              "example": {
+                "AttachmentMetaData.docID": "E5DED830-A6F3-454A-93A6-15A63ABF454A",
+                "AttachmentMetaData.docType": "Temperature",
+                "AttachmentMetaData.fileName": "POD_841113.pdf",
+                "AttachmentMetaData.uniqueFileName": "POD_841113_E5DED830.pdf",
+                "AttachmentMetaData.displayType": "Temperature",
+                "AttachmentMetaData.shipmentID": "841113",
+                "AttachmentMetaData.sourceSystem": "1027",
+                "AttachmentMetaData.appName": "50",
+                "AttachmentMetaData.loadId": "LD123437",
+                "AttachmentMetaData.comments": "Proof of delivery captured at final stop.",
+                "AttachmentMetaData.shipmentUniqueKey": "TESTSANJU001",
+                "AttachmentMetaData.customerAccountNumber": "CHR9154",
+                "Attachment": "TBD"
+              },
+              "encoding": {
+                "Attachment": {
+                  "contentType": "application/octet-stream"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "202": {
+            "description": "Success",
+            "headers": {
+              "BkndTransId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_BkndTransId"
+              },
+              "transId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transId"
+              },
+              "transactionSrc": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transactionSrc"
+              },
+              "Content-Type": {
+                "$ref": "#/components/headers/UPSSCSTransportation_Content-Type"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sc360DocumentIngestResponseV2"
+                },
+                "example": {
+                  "integrationDocId": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+                  "docId": "E5DED830-A6F3-454A-93A6-15A63ABF454A",
+                  "docType": "POD",
+                  "uniqueFileName": "POD_BRS1-0002937200073610029550471_1002955047_LTB1_BRGEE.jpeg",
+                  "messageId": "27628ba3-6996-4c01-a0f5-0d4c6ac2d337"
                 }
               }
             }
           },
           "400": {
             "description": "Bad Request",
+            "headers": {
+              "BkndTransId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_BkndTransId"
+              },
+              "transId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transId"
+              },
+              "transactionSrc": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transactionSrc"
+              },
+              "Content-Type": {
+                "$ref": "#/components/headers/UPSSCSTransportation_Content-Type"
+              },
+              "APIErrorCode": {
+                "$ref": "#/components/headers/UPSSCSTransportation_APIErrorCode"
+              },
+              "APIErrorMsg": {
+                "$ref": "#/components/headers/UPSSCSTransportation_APIErrorMsg"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UPSSCSTransportation_ObjectServiceResponse"
+                  "$ref": "#/components/schemas/Sc360ErrorResponseV1"
                 },
                 "examples": {
-                  "sampleTransportationOrderErrorResponse": {
+                  "fileNameMismatch": {
+                    "summary": "AttachmentMetaData.fileName does not match the uploaded Attachment",
                     "value": {
                       "errors": [
                         {
                           "code": "400",
-                          "message": "One or more required property is not provided value",
-                          "source": "shipmentUniqueKey"
+                          "message": "POD_841113.pdf not found in attachment."
                         }
-                      ],
-                      "isCompleted": true,
-                      "isFaulted": true,
-                      "result": null
+                      ]
+                    }
+                  },
+                  "invalidFile": {
+                    "summary": "File failed size, type, or content validation",
+                    "value": {
+                      "errors": [
+                        {
+                          "code": "400",
+                          "message": "document size must be '31457280' or smaller"
+                        }
+                      ]
+                    }
+                  },
+                  "invalidMetaData": {
+                    "summary": "displayType or docType is not a recognized value",
+                    "value": {
+                      "errors": [
+                        {
+                          "code": "400",
+                          "message": "Invalid Display Type parameter 'Unknown'"
+                        }
+                      ]
                     }
                   }
                 }
@@ -62452,80 +62492,204 @@
             }
           },
           "401": {
-            "description": "Authorization Error",
+            "description": "Unauthorized. Returned when the bearer token is missing or invalid.",
+            "$ref": "#/components/responses/UPSSCSTransportation_Unauthorized"
+          },
+          "500": {
+            "description": "Internal server error. A server-side issue is preventing the request from being processed.",
+            "$ref": "#/components/responses/UPSSCSTransportation_ServerError"
+          },
+          "200": {
+            "description": "Success",
+            "headers": {
+              "BkndTransId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_BkndTransId"
+              },
+              "transId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transId"
+              },
+              "transactionSrc": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transactionSrc"
+              },
+              "Content-Type": {
+                "$ref": "#/components/headers/UPSSCSTransportation_Content-Type"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UPSSCSTransportation_ObjectServiceResponse"
+                  "$ref": "#/components/schemas/Sc360DocumentIngestResponseV2"
                 },
-                "examples": {
-                  "sampleTransportationOrderErrorResponse": {
-                    "value": {
-                      "errors": [
-                        {
-                          "code": "401",
-                          "message": "Unauthorized",
-                          "source": null
-                        }
-                      ],
-                      "isCompleted": true,
-                      "isFaulted": true,
-                      "result": null
-                    }
+                "example": {
+                  "integrationDocId": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+                  "docId": "E5DED830-A6F3-454A-93A6-15A63ABF454A",
+                  "docType": "POD",
+                  "uniqueFileName": "POD_BRS1-0002937200073610029550471_1002955047_LTB1_BRGEE.jpeg",
+                  "messageId": "27628ba3-6996-4c01-a0f5-0d4c6ac2d337"
+                }
+              }
+            },
+            "x-client-success-response-status": "202"
+          }
+        },
+        "security": [
+          {
+            "OAuth2ClientCredentialsWithAssertion": [ ]
+          }
+        ],
+        "servers": [
+          {
+            "url": "https://onlinetools.ups.com/api/transaction-visibility-dashboard/{version}",
+            "description": "Not Available. Coming Soon",
+            "variables": {
+              "version": {
+                "default": "v2",
+                "description": "Denotes which version of the API to be called as new features are released",
+                "enum": [
+                  "v2"
+                ]
+              }
+            }
+          }
+        ],
+        "x-symphony-backend-url": "https://{DOMAIN_BASE_URL}/gateway/DocumentStoreIngestAPI/ImageIngest/UploadImage"
+      }
+    },
+    "/UPSSCSTransportation/status": {
+      "post": {
+        "tags": [
+          "Partner Publisher"
+        ],
+        "summary": "Get the ingestion status for a previously submitted document",
+        "description": "This endpoint is used to retrieve the processing status of a document previously submitted via the ingest endpoints, identified by its integrationDocId.",
+        "operationId": "UPSSCSTransportation_Sc360PublisherApiStatusV2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sc360StatusRequestV2"
+              },
+              "example": {
+                "integrationDocId": "3f2504e0-4f89-11d3-9a0c-0305e82c3301"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "headers": {
+              "BkndTransId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_BkndTransId"
+              },
+              "transId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transId"
+              },
+              "transactionSrc": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transactionSrc"
+              },
+              "Content-Type": {
+                "$ref": "#/components/headers/UPSSCSTransportation_Content-Type"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sc360StatusResponseV2"
+                },
+                "example": {
+                  "integrationDocId": "3f2504e0-4f89-11d3-9a0c-0305e82c3301",
+                  "overallStatus": "PartiallyCompleted",
+                  "components": {
+                    "postgres": {
+                      "status": "Failed",
+                      "retryCount": 3,
+                      "errorCode": "DATABASE_UNAVAILABLE"
+                    },
+                    "adlsStatus": "Completed",
+                    "orderDetails": [
+                      {
+                        "orderNumber": "1",
+                        "Status": "Failed"
+                      },
+                      {
+                        "orderNumber": "2",
+                        "Status": "Successful"
+                      }
+                    ]
                   }
                 }
               }
             }
           },
-          "500": {
-            "description": "Server Error",
+          "400": {
+            "description": "Bad Request",
+            "headers": {
+              "BkndTransId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_BkndTransId"
+              },
+              "transId": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transId"
+              },
+              "transactionSrc": {
+                "$ref": "#/components/headers/UPSSCSTransportation_transactionSrc"
+              },
+              "Content-Type": {
+                "$ref": "#/components/headers/UPSSCSTransportation_Content-Type"
+              },
+              "APIErrorCode": {
+                "$ref": "#/components/headers/UPSSCSTransportation_APIErrorCode"
+              },
+              "APIErrorMsg": {
+                "$ref": "#/components/headers/UPSSCSTransportation_APIErrorMsg"
+              }
+            },
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/UPSSCSTransportation_ObjectServiceResponse"
+                  "$ref": "#/components/schemas/Sc360ErrorResponseV1"
                 },
-                "examples": {
-                  "sampleTransportationOrderErrorResponse": {
-                    "value": {
-                      "errors": [
-                        {
-                          "code": "500",
-                          "message": "Unexpected server error has occurred. Please try again after some time.",
-                          "source": null
-                        }
-                      ],
-                      "isCompleted": true,
-                      "isFaulted": true,
-                      "result": null
+                "example": {
+                  "errors": [
+                    {
+                      "code": "400",
+                      "message": "The API request is invalid or improperly formed. Please check the syntax and try again"
                     }
-                  }
+                  ]
                 }
               }
             }
+          },
+          "401": {
+            "description": "Unauthorized. Returned when the bearer token is missing or invalid.",
+            "$ref": "#/components/responses/UPSSCSTransportation_Unauthorized"
+          },
+          "500": {
+            "description": "Internal server error. A server-side issue is preventing the request from being processed.",
+            "$ref": "#/components/responses/UPSSCSTransportation_ServerError"
           }
         },
         "security": [
-          { }
+          {
+            "OAuth2ClientCredentialsWithAssertion": [ ]
+          }
         ],
         "servers": [
           {
-            "url": "Not available",
-            "description": "Customer Integration Environment"
-          }
-        ],
-        "x-slo": {
-          "availability": "99%",
-          "response_time": [
-            {
-              "percentile": 99,
-              "value": "900 ms"
-            },
-            {
-              "percentile": 95,
-              "value": "750 ms"
+            "url": "https://onlinetools.ups.com/api/transaction-visibility-dashboard/{version}",
+            "description": "Not Available. Coming Soon",
+            "variables": {
+              "version": {
+                "default": "v2",
+                "description": "Denotes which version of the API to be called as new features are released",
+                "enum": [
+                  "v2"
+                ]
+              }
             }
-          ]
-        }
+          }
+        ]
       }
     },
     "/UPSTrackAlert-Ready/subscription/{type}/package": {
@@ -118873,6 +119037,9 @@
             "maximum": 1,
             "type": "string",
             "description": "Presence/Absence indicator. True if present; false otherwise. Any value is ignored. If present, indicates that the customer would like items disposed.  Shippers account needs to have a valid contract for Heavy Goods Service."
+          },
+          "VerifiedDelivery": {
+            "$ref": "#/components/schemas/Shipping_ShipmentServiceOptionsVerifiedDelivery"
           }
         },
         "description": "Container for Shipment Service Options.",
@@ -121341,6 +121508,52 @@
         "description": "Restricted Articles container.",
         "xml": {
           "name": "RestrictedArticles"
+        }
+      },
+      "Shipping_ShipmentServiceOptionsVerifiedDelivery": {
+        "maximum": 1,
+        "required": [
+          "SecurePINType",
+          "TokenValue",
+          "RecipientEmail"
+        ],
+        "type": "object",
+        "properties": {
+          "SecurePINType": {
+            "maximum": 1,
+            "maxLength": 1,
+            "minLength": 1,
+            "required": [
+              "SecurePINType"
+            ],
+            "type": "string",
+            "description": "Specifies the type of Secure PIN. This field is required. <br/>Valid values:<br/>1 - VDU(UPS Generated PIN) <br/>2 - VDS(Shipper Generated PIN)"
+          },
+          "TokenValue": {
+            "maximum": 1,
+            "maxLength": 32,
+            "minLength": 32,
+            "type": "string",
+            "description": "This field is required and must contain a 32-character hexadecimal string, using only the characters 0-9 and A-F (case-insensitive)."
+          },
+          "RecipientEmail": {
+            "maximum": 1,
+            "maxLength": 50,
+            "minLength": 1,
+            "type": "string",
+            "description": "Specifies the recipient's email address for delivery notifications. This field is required."
+          },
+          "RecipientPhone": {
+            "maximum": 1,
+            "maxLength": 15,
+            "minLength": 1,
+            "type": "string",
+            "description": "Recipient phone number for notifications. Valid characters are digits (0-9) only. Required when the destination country is within the Europe region, otherwise optional."
+          }
+        },
+        "description": "Protected Delivery container required for Secure Pin Delivery. Protected Delivery will offer shippers extra security to ensure their packages are delivered to the intended recipient. Currently supported only for these Origin and destinations.<br/>Origin Countries/Regions: United States, Canada, Europe, and APAC origins.<br/>Destination Countries: Great Britain, Ireland, Denmark, Finland, Sweden, Norway, Belgium, the Netherlands, and Germany.",
+        "xml": {
+          "name": "VerifiedDelivery"
         }
       },
       "Shipping_ShipmentPackage": {
@@ -135640,221 +135853,1209 @@
           ]
         }
       },
-      "UPSSCSTransportation_ActivityInformation": {
+      "Sc360IngestRequestV2": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Sc360IngestBaseV2"
+          },
+          {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2"
+          }
+        ]
+      },
+      "Sc360DocumentIngestRequestV2": {
+        "required": [
+          "AttachmentMetaData.docID",
+          "AttachmentMetaData.docType",
+          "AttachmentMetaData.fileName",
+          "AttachmentMetaData.uniqueFileName",
+          "AttachmentMetaData.displayType",
+          "AttachmentMetaData.shipmentID",
+          "AttachmentMetaData.sourceSystem",
+          "AttachmentMetaData.appName",
+          "Attachment",
+          "messageId"
+        ],
         "type": "object",
         "properties": {
-          "gmtDateTime": {
+          "AttachmentMetaData.docID": {
+            "maxLength": 50,
+            "type": "string",
+            "description": "UUID/GUID identifying the document.",
+            "example": "E5DED830-A6F3-454A-93A6-15A63ABF454A"
+          },
+          "AttachmentMetaData.docType": {
+            "$ref": "#/components/schemas/Sc360DocumentIngestRequestV2AttachmentMetaDataDocType"
+          },
+          "AttachmentMetaData.fileName": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Original file name including extension. Must exactly match the file name in the Attachment binary.",
+            "example": "POD_841113.pdf"
+          },
+          "AttachmentMetaData.uniqueFileName": {
+            "maxLength": 255,
+            "type": "string",
+            "description": "Including extension this is a separate, caller-supplied value used to address the file in storage (ADLS)",
+            "example": "POD_841113_E5DED830.pdf"
+          },
+          "AttachmentMetaData.displayType": {
+            "$ref": "#/components/schemas/Sc360DocumentIngestRequestV2AttachmentMetaDataDisplayType"
+          },
+          "AttachmentMetaData.shipmentID": {
+            "maxLength": 50,
+            "type": "string",
+            "description": "Shipment identifier associated with the document.",
+            "example": "841113"
+          },
+          "AttachmentMetaData.sourceSystem": {
+            "type": "integer",
+            "description": "Numeric identifier of the source system from which the document originates (for example, 1027 = BOMI).",
+            "format": "int32",
+            "example": 1027
+          },
+          "AttachmentMetaData.appName": {
+            "maxLength": 50,
+            "type": "string",
+            "description": "Application sending the document.",
+            "example": "Symphony"
+          },
+          "AttachmentMetaData.loadID": {
+            "maxLength": 50,
+            "type": "string",
+            "description": "Load identifier associated with the document.",
+            "example": "LD123437"
+          },
+          "AttachmentMetaData.comments": {
+            "type": "string",
+            "description": "Document comments.",
+            "example": "Proof of delivery captured at final stop."
+          },
+          "AttachmentMetaData.shipmentUniqueKey": {
             "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time",
-            "example": "2023-07-09T11:07:38.446"
-          },
-          "gmtOffset": {
-            "maxLength": 20,
-            "minLength": 1,
-            "pattern": "[+-][0-9]{2}:[0-9]{2}\\b",
-            "type": [
-              "null",
-              "string"
-            ],
-            "example": "-04:00"
-          },
-          "activityID": {
-            "maxLength": 128,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Unique identifier for the activity",
-            "example": "Delivered"
-          },
-          "activityLocation": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UPSSCSTransportation_ActivityLocation"
-              }
-            ],
-            "description": "Location details of the activity"
-          },
-          "activitySubType": {
-            "maxLength": 250,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Optional field used to specify additional details for the activity",
-            "example": "OnTime"
-          },
-          "activitySubTypeDescription": {
-            "maxLength": 250,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Field used to specify additional details for the activity sub type"
-          },
-          "deliveryInformation": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UPSSCSTransportation_DeliveryInformation"
-              }
-            ],
-            "description": "This field is used to capture any details about package delivery"
-          },
-          "description": {
-            "maxLength": 250,
-            "minLength": 1,
             "type": "string",
-            "description": "activity description",
-            "example": "Package delivered to consignee"
+            "description": "Unique alphanumeric value that identifies the shipment amongst all orders. A GUID is recommended.",
+            "example": "TESTSANJU001"
           },
-          "localDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
+          "AttachmentMetaData.customerAccountNumber": {
             "type": "string",
-            "format": "date-time"
+            "description": "Customer account number associated with the shipment.",
+            "example": "CHR9154"
           },
-          "sensorEvent": {
-            "type": [
-              "null",
-              "boolean"
-            ],
-            "description": "Use this flag to specify if this activity is a result of sensor event"
-          },
-          "type": {
-            "maxLength": 25,
-            "minLength": 1,
+          "Attachment": {
             "type": "string",
-            "description": "This field is used to specify the type of activity or event"
+            "description": "Raw document file uploaded as a file part. Do not base64-encode. The file must be\nnon-empty, no larger than 10 MB (10485760 bytes), and have an allowed extension\n(.pdf, .jpeg, .png, .tif). Allowed types and size are configuration-driven per environment.\nFor .png/.jpeg files, the content must be a valid image of that type.\n",
+            "format": "binary"
           }
         },
-        "description": "Use this to provide info about activities and milestones updates for the shipment."
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Multipart object using the DocumentRequest<DocumentMetaData> structure.\nMetadata is bound from individual dotted form field names, not a JSON object part.\nField names (DocumentMetaData JSON names), types, and required fields match DocumentStoreIngest UploadImage\n(DocumentRequest<DocumentMetaData>), so the same request is accepted by that method.\n"
       },
-      "UPSSCSTransportation_ActivityLocation": {
+      "Sc360DocumentIngestResponseV2": {
+        "required": [
+          "docId",
+          "uniqueFileName",
+          "messageId"
+        ],
         "type": "object",
         "properties": {
-          "city": {
-            "maxLength": 512,
+          "integrationDocId": {
+            "type": "string",
+            "description": "Unique identifier for the whole file, generated by the document ingest endpoint and returned for status lookup."
+          },
+          "docId": {
+            "type": "string",
+            "description": "UUID/GUID identifying the document."
+          },
+          "docType": {
+            "type": "string",
+            "description": "Type of document that was uploaded."
+          },
+          "uniqueFileName": {
+            "type": "string",
+            "description": "Unique file name used to identify the attachment."
+          },
+          "messageId": {
+            "type": "string",
+            "description": "Service bus message identifier for the published document."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Document ingest acknowledgement response."
+      },
+      "Sc360StatusRequestV2": {
+        "required": [
+          "integrationDocId"
+        ],
+        "type": "object",
+        "properties": {
+          "integrationDocId": {
+            "type": "string",
+            "description": "Unique identifier for the whole file, returned by the document ingest endpoint.",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Status request identifying the document to check."
+      },
+      "Sc360StatusResponseV2": {
+        "required": [
+          "integrationDocId",
+          "overallStatus",
+          "components"
+        ],
+        "type": "object",
+        "properties": {
+          "integrationDocId": {
+            "type": "string",
+            "description": "Unique identifier for the whole file, echoed from the status request.",
+            "format": "uuid"
+          },
+          "overallStatus": {
+            "type": "string",
+            "description": "Aggregate processing status across all components, such as Completed, Failed, PartiallyCompleted, or InProgress.",
+            "example": "PartiallyCompleted"
+          },
+          "components": {
+            "$ref": "#/components/schemas/Sc360StatusResponseV2Components"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Ingestion status for a previously submitted document."
+      },
+      "Sc360IngestBaseV2": {
+        "type": "object",
+        "properties": {
+          "docId": {
+            "type": "string",
+            "description": "Unique identifier for the JSON message, generated by the source system.",
+            "example": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb"
+          },
+          "docType": {
+            "type": "string",
+            "description": "Identifies the type of event payload."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "reqquired": [
+          "docId",
+          "docType"
+        ]
+      },
+      "Sc360ItemSensorLimitV2": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string",
+            "description": "Description of the sensor measurement range."
+          },
+          "min": {
+            "type": "string",
+            "description": "Minimum value for the sensor measurement range."
+          },
+          "max": {
+            "type": "string",
+            "description": "Maximum value for the sensor measurement range."
+          },
+          "uom": {
+            "type": "string",
+            "description": "Unit of measurement for the sensor range."
+          },
+          "type": {
+            "type": "string",
+            "description": "Type of measurement represented by the sensor range."
+          }
+        }
+      },
+      "Sc360ErrorResponseV1": {
+        "required": [
+          "errors"
+        ],
+        "type": "object",
+        "properties": {
+          "errors": {
+            "minItems": 1,
+            "uniqueItems": true,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sc360ErrorResponseV1ErrorsItem"
+            },
+            "description": "Unbounded array containing one or more error objects"
+          },
+          "message": {
+            "type": "string",
+            "description": "The primary error message."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Response object for errors"
+      },
+      "Sc360IngestRequestV2AllOf2": {
+        "required": [
+          "docFlow",
+          "docDateTime",
+          "orderDetails",
+          "sourceSystem"
+        ],
+        "type": "object",
+        "properties": {
+          "docDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "docFlow": {
+            "type": "string",
+            "description": "Direction of the document flow"
+          },
+          "docVer": {
+            "type": "string",
+            "description": "Current document version."
+          },
+          "transactionType": {
+            "type": "string",
+            "description": "Transaction type populated by the message publisher."
+          },
+          "orderDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItem"
+            },
+            "description": "List of order records."
+          },
+          "originalDocId": {
+            "type": "string",
+            "description": "Unique Identifier for JSON message at the publisher side. Optional field for message publishers to populate"
+          },
+          "sourceSystem": {
+            "type": "string",
+            "description": "Identifies the source system."
+          },
+          "partnerId": {
+            "type": "string"
+          },
+          "relatedPartnerId": {
+            "type": "string"
+          },
+          "apiVersion": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Supply chain 360 interface"
+      },
+      "Sc360IngestResponseV2Item": {
+        "type": "object",
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Sc360IngestBaseV2"
+          },
+          {
+            "$ref": "#/components/schemas/Sc360IngestResponseV2ItemAllOf2"
+          }
+        ]
+      },
+      "Sc360IngestResponseV2ItemAllOf2": {
+        "required": [
+          "integrationDocId",
+          "orderNumber",
+          "shipmentNumber",
+          "shipmentUniquekey",
+          "messageIds"
+        ],
+        "type": "object",
+        "properties": {
+          "integrationDocId": {
+            "type": "string",
+            "description": "Unique identifier for the complete file."
+          },
+          "orderNumber": {
+            "type": "string",
+            "description": "Unique identifier for the order/load. An order could have multiple shipments."
+          },
+          "shipmentNumber": {
+            "type": "string",
+            "description": "Unique identifier of a shipment"
+          },
+          "shipmentUniquekey": {
+            "type": "string",
+            "description": "shipmentUniqueKey is used to uniquely identify a shipment"
+          },
+          "messageIds": {
+            "$ref": "#/components/schemas/Sc360IngestResponseV2ItemAllOf2MessageIdsProperty"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Supply chain 360 response"
+      },
+      "Sc360StatusResponseV2Components": {
+        "required": [
+          "postgres",
+          "adlsStatus",
+          "orderDetails"
+        ],
+        "type": "object",
+        "properties": {
+          "postgres": {
+            "$ref": "#/components/schemas/Sc360StatusResponseV2ComponentsPostgres"
+          },
+          "adlsStatus": {
+            "type": "string",
+            "description": "Status of the ADLS storage step, such as Completed or Failed.",
+            "example": "Completed"
+          },
+          "orderDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sc360StatusResponseV2ComponentsOrderDetailsItem"
+            },
+            "description": "Per-order processing status for the document."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Per-component processing status for the document."
+      },
+      "Sc360ErrorResponseV1ErrorsItem": {
+        "required": [
+          "code",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
             "minLength": 1,
             "type": "string",
-            "description": "City name where the activity generated",
-            "example": "Atlanta"
+            "description": "error code",
+            "example": "250002"
           },
-          "country": {
-            "maxLength": 512,
+          "message": {
             "minLength": 1,
             "type": "string",
-            "description": "Country name where the activity generated",
-            "example": "United States Of America"
+            "description": "error message",
+            "example": "Invalid Authentication Information."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Error entity"
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItem": {
+        "required": [
+          "customerAccountNumber",
+          "shipmentDetails"
+        ],
+        "type": "object",
+        "properties": {
+          "customerAccountNumber": {
+            "type": "string",
+            "description": "Customer account number associated with the shipment."
           },
-          "latitude": {
-            "maxLength": 20,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
+          "orderNumber": {
+            "type": "string",
+            "description": "Unique identifier for the order or load. An order can contain multiple shipments."
+          },
+          "customerPONumber": {
+            "type": "string",
+            "description": "Customer Purchase Order Number"
+          },
+          "orderPlacedDate": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
             ],
-            "description": "Latitude",
-            "example": "+29.749907"
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
           },
-          "longitude": {
-            "maxLength": 20,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
+          "orderCompletionDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
             ],
-            "description": "Longitude",
-            "example": "-95.358421"
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
           },
-          "postalCode": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ]
+          "originScanLocation": {
+            "type": "string",
+            "description": "Location where the shipment was originally scanned."
           },
-          "stateProvince": {
-            "maxLength": 512,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
+          "orderStatusName": {
+            "type": "string",
+            "description": "Status of the order."
+          },
+          "shipmentServiceLevel": {
+            "type": "string",
+            "description": "Speed, priority, or type of delivery service selected for the shipment."
+          },
+          "serviceMode": {
+            "type": "string",
+            "description": "Mode of transportation used for the shipment."
+          },
+          "shipmentMode": {
+            "type": "string",
+            "description": "Mode by which the shipment will be shipped, such as ground, air, ocean, parcel, LTL, or TL."
+          },
+          "originTimeZoneShipbydateName": {
+            "type": "string",
+            "description": "Time-zone name used at the shipment origin when determining the ship-by date."
+          },
+          "originTimeZoneOffset": {
+            "type": "number",
+            "description": "Signed time difference in hours between UTC and the local time at the shipment origin.",
+            "format": "decimal"
+          },
+          "destinationTimeZoneName": {
+            "type": "string",
+            "description": "Time-zone name at the shipment destination."
+          },
+          "destinationTimeZoneOffset": {
+            "type": "number",
+            "description": "Signed time difference in hours between UTC and the local time at the shipment destination.",
+            "format": "decimal"
+          },
+          "orderReferences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemOrderReferencesItem"
+            },
+            "description": "Reference values associated with the order."
+          },
+          "shipmentItems": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentItemsItem"
+            },
+            "description": "Items included in the shipment."
+          },
+          "shipmentDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItem"
+            },
+            "additionalProperties": {
+              "not": { }
+            },
+            "description": "Array containing shipment records for the order."
+          },
+          "orderCancelledflag": {
+            "type": "string",
+            "description": "Indicates whether the order was cancelled; the workbook specifies Y or N."
+          },
+          "orderCancelledReason": {
+            "type": "string",
+            "description": "Reason why the order was cancelled."
+          },
+          "orderCancelledDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
             ],
-            "example": "GA"
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Use this section to provide/map info about the order (ex load, shipment etc)"
+      },
+      "Sc360StatusResponseV2ComponentsPostgres": {
+        "required": [
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Status of the postgres persistence step, such as Completed or Failed.",
+            "example": "Failed"
+          },
+          "retryCount": {
+            "type": "integer",
+            "description": "Number of retry attempts made. Present when status is Failed.",
+            "format": "int32"
+          },
+          "errorCode": {
+            "type": "string",
+            "description": "Stable error code for the failure. Present when status is Failed.",
+            "example": "DATABASE_UNAVAILABLE"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Status of the postgres persistence step."
+      },
+      "Sc360StatusResponseV2ComponentsOrderDetailsItem": {
+        "type": "object",
+        "properties": {
+          "orderNumber": {
+            "type": "string",
+            "description": "Unique identifier for the order or load."
+          },
+          "Status": {
+            "type": "string",
+            "description": "Processing status for the order, such as Successful or Failed."
           }
         },
         "additionalProperties": {
           "not": { }
         }
       },
-      "UPSSCSTransportation_BillingInformation": {
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemOrderReferencesItem": {
         "type": "object",
         "properties": {
-          "billingTermCode": {
-            "maxLength": 10,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Use this field to specify whom the shipment is charged to (consignee, shipper, third party)",
-            "example": "ThirdParty"
+          "referenceCode": {
+            "type": "string",
+            "description": "Code identifying the order reference."
           },
-          "billingTermDescription": {
-            "maxLength": 1000,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
+          "referenceType": {
+            "type": "string",
+            "description": "Type of the order reference."
+          },
+          "referenceValue": {
+            "type": "string",
+            "description": "Value associated with the order reference type."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        }
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentItemsItem": {
+        "type": "object",
+        "properties": {
+          "itemType": {
+            "type": "string",
+            "description": "Type of item."
+          },
+          "itemNumber": {
+            "type": "string",
+            "description": "Alphanumeric stock-keeping-unit code that identifies the item."
+          },
+          "itemDescription": {
+            "type": "string",
+            "description": "Description of the item."
+          },
+          "itemWeight": {
+            "type": "string",
+            "description": "The weight of the item"
+          },
+          "itemWeightUOM": {
+            "type": "string",
+            "description": "Unit of measurement for the item weight."
+          },
+          "itemDimensions": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentItemsItemItemDimensions"
+          },
+          "lineNumber": {
+            "type": "integer",
+            "description": "Identifier for the line within the order to which the item belongs.",
+            "format": "int32"
+          },
+          "shippedQuantity": {
+            "type": "integer",
+            "description": "Quantity of the item that was shipped.",
+            "format": "int32"
+          },
+          "requestedQuantity": {
+            "type": "integer",
+            "description": "Quantity of the item requested by the customer.",
+            "format": "int32"
+          },
+          "asnNumber": {
+            "type": "string",
+            "description": "Advance shipping notice number. Applies to inbound orders."
+          },
+          "clientAsnNumber": {
+            "type": "string",
+            "description": "Client advance shipping notice number. Applies to inbound orders."
+          },
+          "lineReferences": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "References associated with the shipment item. Up to 15 can be provided and stored; currently, only the first 5 are viewable."
+          },
+          "itemHumidityLimit": {
+            "$ref": "#/components/schemas/Sc360ItemSensorLimitV2"
+          },
+          "itemLightLimit": {
+            "$ref": "#/components/schemas/Sc360ItemSensorLimitV2"
+          },
+          "itemShockLimit": {
+            "$ref": "#/components/schemas/Sc360ItemSensorLimitV2"
+          },
+          "itemTemperatureInfo": {
+            "$ref": "#/components/schemas/Sc360ItemSensorLimitV2"
+          },
+          "itemBatteryLimit": {
+            "$ref": "#/components/schemas/Sc360ItemSensorLimitV2"
+          },
+          "itemPressureLimit": {
+            "$ref": "#/components/schemas/Sc360ItemSensorLimitV2"
+          },
+          "itemMotionLimit": {
+            "$ref": "#/components/schemas/Sc360ItemSensorLimitV2"
+          },
+          "trackingNumber": {
+            "type": "string",
+            "description": "Alphanumeric identifier used to track the item."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        }
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItem": {
+        "required": [
+          "shipmentNumber"
+        ],
+        "type": "object",
+        "properties": {
+          "trackingNumber": {
+            "type": "string",
+            "description": "Alphanumeric identifier used to track the item."
+          },
+          "shipmentShippedDate": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
             ],
-            "description": "Descriptions for billing code",
-            "example": "Paid by third party"
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "expectedShipByDate": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "activityInformation": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemActivityInformationItem"
+            },
+            "description": "Latest shipment activity or event information."
+          },
+          "actualPickupDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "actualShipmentDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "carrier": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemCarrier"
+          },
+          "earliestShipDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "latestShipDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "earliestDeliveryDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "internationalShipment": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemInternationalShipment"
+          },
+          "latestDeliveryDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "leadShipmentNumber": {
+            "type": "string",
+            "description": "Lead or master shipment number when multiple related shipments are grouped together."
+          },
+          "partyDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemPartyDetailsItem"
+            },
+            "description": "Array of party details associated with the shipment."
+          },
+          "rescheduledDeliveryDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "scheduledDeliveryDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "scheduledDeliveryDateTimeZone": {
+            "type": "string",
+            "description": "Time zone at the time of delivery."
+          },
+          "estimatedDeliveryDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "scheduledPickupDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "service": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemService"
+          },
+          "shipUnits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemShipUnitsItem"
+            },
+            "description": "Array of shipping units."
+          },
+          "shipmentDescription": {
+            "type": "string",
+            "description": "Description of the shipment."
+          },
+          "shipmentNumber": {
+            "type": "string",
+            "description": "Unique identifier of a shipment"
+          },
+          "sensorData": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorData"
+          },
+          "shipmentReferences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemShipmentReferencesItem"
+            },
+            "description": "Reference information associated with the shipment."
+          },
+          "shipmentPlacedDate": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "originalPickupDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "shippedDateTimeZone": {
+            "type": "string",
+            "description": "Time-zone name provided when the shipment was shipped."
+          },
+          "shipmentPlacedDateTimeZone": {
+            "type": "string",
+            "description": "Time-zone name provided when the shipment was created."
+          },
+          "originalScheduledDeliveryDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "originalScheduledDeliveryDateTimeZone": {
+            "type": "string",
+            "description": "Time-zone name for the expected delivery date and time."
+          },
+          "carrierShipmentNumber": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of carrier shipment numbers."
+          },
+          "shipmentUniqueKey": {
+            "type": "string",
+            "description": "Unique alphanumeric value that identifies the shipment across all orders. A GUID is recommended."
+          },
+          "shipmentBookedDate": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "orderType": {
+            "type": "string",
+            "description": "Business purpose or category of the order used to determine how it is processed, fulfilled, invoiced, and transported."
+          },
+          "inboundType": {
+            "type": "string",
+            "description": "Classification of the inbound shipment, such as whether the inbound movement is planned."
+          },
+          "originLocationCode": {
+            "type": "string",
+            "description": "Location code of the shipment origin."
+          },
+          "destinationLocationCode": {
+            "type": "string",
+            "description": "Location code of the shipment destination."
+          },
+          "note": {
+            "type": "string",
+            "description": "Shipment instructions."
+          },
+          "exceptionInformation": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemExceptionInformationItem"
+            },
+            "additionalProperties": {
+              "not": { }
+            },
+            "description": "Additional details about shipment exceptions."
+          }
+        }
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentItemsItemItemDimensions": {
+        "type": "object",
+        "properties": {
+          "itemHeight": {
+            "type": "string",
+            "description": "Item height."
+          },
+          "itemLength": {
+            "type": "string",
+            "description": "Item length."
+          },
+          "itemWidth": {
+            "type": "string",
+            "description": "Item width."
+          },
+          "itemDimensionUOM": {
+            "type": "string",
+            "description": "Unit of measurement for item dimensions."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        }
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemActivityInformationItem": {
+        "required": [
+          "localDateTime"
+        ],
+        "type": "object",
+        "properties": {
+          "activityCode": {
+            "type": "string",
+            "description": "Code identifying the shipment activity, milestone, or status event."
+          },
+          "gmtDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "activityId": {
+            "type": "string",
+            "description": "Unique identifier for the activity"
+          },
+          "activityLocation": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemActivityInformationItemActivityLocation"
+          },
+          "segmentId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "flightVoyageNumber": {
+            "type": "string"
+          },
+          "activitySubType": {
+            "type": "string",
+            "description": "Optional field used to specify additional details for the activity"
+          },
+          "description": {
+            "type": "string",
+            "description": "Activity description"
+          },
+          "activitySubTypeDescription": {
+            "type": "string",
+            "description": "Field used to specify additional details for the activity sub type"
+          },
+          "isException": {
+            "type": "string",
+            "description": "Exception flag."
+          },
+          "deliveryInformation": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemActivityInformationItemDeliveryInformation"
+          },
+          "activityCodedDescription": {
+            "type": "string"
+          },
+          "localDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "sensorEvent": {
+            "type": "boolean",
+            "description": "Use this flag to specify if this activity is a result of sensor event"
+          },
+          "type": {
+            "type": "string",
+            "description": "This field is used to specify the type of activity or event"
+          },
+          "ftzStatus": {
+            "type": "string"
+          },
+          "trackingNumber": {
+            "type": "string"
+          },
+          "estimatedDeparture": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "actualDeparture": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "departureStatus": {
+            "type": "string"
+          },
+          "estimatedArrival": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "actualArrival": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "arrivalStatus": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string",
+            "description": "Shipment origin."
+          },
+          "destination": {
+            "type": "string",
+            "description": "Shipment destination."
+          },
+          "vendorName": {
+            "type": "string"
+          },
+          "vendorServiceName": {
+            "type": "string"
+          },
+          "pickupTimezoneName": {
+            "type": "string"
+          },
+          "dropOffTimezoneName": {
+            "type": "string"
+          },
+          "pickupLocationId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "dropOffLocationId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "transportationMode": {
+            "type": "string"
+          },
+          "plannedMilestoneDate": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
           }
         },
         "additionalProperties": {
           "not": { }
         },
-        "description": "Use this field to specify whom the shipment is charged to and descriptions for billing code"
+        "description": "Use this to provide info about activities and milestones updates for the shipment."
       },
-      "UPSSCSTransportation_Carrier": {
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemCarrier": {
         "type": "object",
         "properties": {
           "carrierCode": {
-            "maxLength": 50,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Carrier code of carrier used for shipment",
-            "example": "UGFF"
+            "type": "string",
+            "description": "Carrier code of carrier used for shipment"
           },
           "carrierName": {
-            "maxLength": 255,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ]
+            "type": "string"
           },
           "carrierType": {
-            "maxLength": 255,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Carrier type of carrier used for shipment",
-            "example": "Freight"
+            "type": "string",
+            "description": "Carrier type of carrier used for shipment"
           }
         },
         "additionalProperties": {
@@ -135862,366 +137063,23 @@
         },
         "description": "Use this field to provide info about carrier used for shipment"
       },
-      "UPSSCSTransportation_DeliveryInformation": {
-        "type": "object",
-        "properties": {
-          "actualDeliveryDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time",
-            "example": "2023-07-09T11:07:38.446"
-          },
-          "actualDeliveryDateTimegmtOffset": {
-            "maxLength": 25,
-            "minLength": 1,
-            "pattern": "[+-][0-9]{2}:[0-9]{2}\\b",
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "actual delivery datetime gmt offset",
-            "example": "-04:00"
-          },
-          "podSignatureImage": {
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "x-client-original-format": "base64encodedstring"
-          },
-          "podSignatureText": {
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "podSignedBy": {
-            "maxLength": 500,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "example": "John"
-          },
-          "podSignedOn": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "This field is used to capture any details about package delivery"
-      },
-      "UPSSCSTransportation_Error": {
-        "type": "object",
-        "properties": {
-          "code": {
-            "maxLength": 500,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "message": {
-            "maxLength": 500,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "source": {
-            "maxLength": 500,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Source method name from where the exception is generated"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        }
-      },
-      "UPSSCSTransportation_ExceptionInformation": {
-        "type": "object",
-        "properties": {
-          "exceptionType": {
-            "maxLength": 255,
-            "minLength": 1,
-            "type": "string",
-            "description": "This field is used to provide type of exception",
-            "example": "Damaged"
-          },
-          "reasonCode": {
-            "maxLength": 255,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "This field is used to provide reason code of exception",
-            "example": "Weather"
-          },
-          "reasonDescription": {
-            "maxLength": 2000,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "This field is used to provide reason description of exception",
-            "example": "Hot weather"
-          },
-          "resolutionCode": {
-            "maxLength": 255,
-            "minLength": 1,
-            "type": "string",
-            "description": "This field is used to provide resolution code of exception",
-            "example": "Freezer"
-          },
-          "resolutionDescription": {
-            "maxLength": 2000,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "This field is used to provide resolution description of exception",
-            "example": "Freezer will be used for vaccines"
-          },
-          "statusCode": {
-            "maxLength": 255,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "This field is used to provide status code of exception",
-            "example": "Controllable"
-          },
-          "statusDescription": {
-            "maxLength": 255,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "This field is used to provide status description of exception",
-            "example": "Controllable"
-          },
-          "exceptionCreatedDate": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time",
-            "example": "2019-08-24T14:15:22Z"
-          },
-          "exceptionCreatedDateGmt": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time"
-          },
-          "exceptionCreatedDateGmtOffset": {
-            "maxLength": 25,
-            "minLength": 1,
-            "pattern": "[+-][0-9]{2}:[0-9]{2}\\b",
-            "type": [
-              "null",
-              "string"
-            ],
-            "example": "-04:00"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "This is used to provide additional details about the package delivery exception"
-      },
-      "Gps": {
-        "type": "object",
-        "properties": {
-          "city": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "City name where the shipment is currently present",
-            "example": "Atlanta"
-          },
-          "country": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Country name where the shipment is currently present",
-            "example": "United States Of America"
-          },
-          "gmtDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time"
-          },
-          "gmtOffset": {
-            "maxLength": 25,
-            "minLength": 1,
-            "pattern": "[+-][0-9]{2}:[0-9]{2}\\b",
-            "type": [
-              "null",
-              "string"
-            ],
-            "example": "-04:00"
-          },
-          "latitude": {
-            "maxLength": 20,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Latitude",
-            "example": "+29.749907"
-          },
-          "localDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time"
-          },
-          "longitude": {
-            "maxLength": 20,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Longitude",
-            "example": "-95.358421"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "Use this field for shipment tracking"
-      },
-      "HumidityLevel": {
-        "type": "object",
-        "properties": {
-          "gmtDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time"
-          },
-          "gmtOffset": {
-            "maxLength": 25,
-            "minLength": 1,
-            "pattern": "[+-][0-9]{2}:[0-9]{2}\\b",
-            "type": [
-              "null",
-              "string"
-            ],
-            "example": "-04:00"
-          },
-          "humidity": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "example": "40"
-          },
-          "humidityUOM": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Humidity Unit of measurement",
-            "example": "g/m3"
-          },
-          "localDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "Use this field to provide information about the shipment humidity conditions"
-      },
-      "UPSSCSTransportation_InternationalShipment": {
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemInternationalShipment": {
         "type": "object",
         "properties": {
           "harmonizedCommodityCode": {
-            "maxLength": 50,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "The international commodity or harmonized code that represents the commodity contained in the invoice line",
-            "example": "0701.10"
+            "type": "string",
+            "description": "The international commodity or harmonized code that represents the commodity contained in the invoice line"
           },
           "shipmentExportCountryCode": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Country Code of shipment export",
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[A-Z]{2}",
+            "type": "string",
+            "description": "The <a href=\"https://www.iso.org/iso-3166-country-codes.html\" target=\"_blank\">ISO 3166</a> country or territory code.",
             "example": "US"
           },
           "specialInstructions": {
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
+            "type": "string",
             "description": "Any international special instructions required"
           }
         },
@@ -136230,48 +137088,575 @@
         },
         "description": "Use this field for international shipment info like country and commodity code"
       },
-      "LightStrength": {
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemPartyDetailsItem": {
         "type": "object",
         "properties": {
-          "gmtDateTime": {
-            "maxLength": 100,
+          "addressLine1": {
+            "type": "string",
+            "description": "First address line associated with the party."
+          },
+          "addressLine2": {
+            "type": "string",
+            "description": "Second address line associated with the party."
+          },
+          "addressLine3": {
+            "type": "string",
+            "description": "Third address line associated with the party."
+          },
+          "attentionName": {
+            "type": "string",
+            "description": "Name to receive attention for the party."
+          },
+          "city": {
+            "type": "string",
+            "description": "City where the party is located."
+          },
+          "country": {
+            "type": "string",
+            "description": "Country where the party is located."
+          },
+          "countryCode": {
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[A-Z]{2}",
+            "type": "string",
+            "description": "The <a href=\"https://www.iso.org/iso-3166-country-codes.html\" target=\"_blank\">ISO 3166</a> country or territory code.",
+            "example": "US"
+          },
+          "county": {
+            "type": "string",
+            "description": "County where the party is located."
+          },
+          "email": {
+            "type": "string",
+            "description": "Email address of the party."
+          },
+          "fax": {
+            "type": "string",
+            "description": "Fax number of the party."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the shipper or consignee."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Phone number of the party."
+          },
+          "postalCode": {
+            "type": "string",
+            "description": "Postal code for the party's address."
+          },
+          "stateCode": {
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[A-Z]{2}",
+            "type": "string",
+            "description": "The <a href=\"https://en.wikipedia.org/wiki/ISO_3166-2:US\" target=\"_blank\">ISO 3166-2</a> state code",
+            "example": "NJ"
+          },
+          "type": {
+            "type": "string",
+            "description": "Party type, such as SHIPPER or CONSIGNEE."
+          },
+          "postalName": {
+            "type": "string",
+            "description": "Name of the local postal carrier."
+          },
+          "latitude": {
+            "maximum": 90,
+            "minimum": -90,
+            "maxLength": 10,
             "minLength": 1,
-            "type": [
-              "null",
-              "string"
+            "pattern": "^[-+]?([1-8]?\\d(\\.\\d{1,6})?|90(\\.0{1,6})?)$",
+            "type": "number",
+            "description": "The angular distance of a place north (+) or south (-) of the earth's equator as per <a href=\"https://www.iso.org/obp/ui#iso:std:iso:6709:ed-3:v1:en\" target=\"_blank\">ISO 6709</a> standards.",
+            "format": "double",
+            "example": 33.943497
+          },
+          "longitude": {
+            "maximum": 180,
+            "minimum": -180,
+            "maxLength": 12,
+            "minLength": 1,
+            "pattern": "^[-+]?(([1-9]?[0-9]|1[0-7][0-9])(\\.\\d{1,7})?|180(\\.0{1,7})?)$",
+            "type": "number",
+            "description": "the angular distance of a place east (+) or west (-) of the Greenwich (prime) meridian as per <a href=\"https://www.iso.org/obp/ui#iso:std:iso:6709:ed-3:v1:en\" target=\"_blank\">ISO 6709</a> standards.",
+            "format": "double",
+            "example": -84.359505
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Use this section to provide info about entities associated with the shipment. For ex, Shipper, Consignee etc."
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemService": {
+        "type": "object",
+        "properties": {
+          "carrierServiceCode": {
+            "type": "string",
+            "description": "Code identifying the carrier transportation service associated with the shipment."
+          },
+          "carrierServiceDescription": {
+            "type": "string",
+            "description": "Description of the carrier service identified by carrierServiceCode."
+          },
+          "serviceCode": {
+            "type": "string",
+            "description": "Level of service for the shipment."
+          },
+          "serviceDescription": {
+            "type": "string",
+            "description": "Description of the level of service."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Service information like service code (ex ground, overnight, international and descriptions)"
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemShipUnitsItem": {
+        "type": "object",
+        "properties": {
+          "packageNumber": {
+            "type": "string",
+            "description": "Alphanumeric identifier used to track the item."
+          },
+          "subTrackingNumber": {
+            "type": "string",
+            "description": "Alphanumeric identifier used to track the item within a shipment."
+          },
+          "height": {
+            "type": "string",
+            "description": "Height of the shipment package unit"
+          },
+          "heightUOM": {
+            "type": "string",
+            "description": "Height unit of measurement"
+          },
+          "length": {
+            "type": "string",
+            "description": "Length of the shipment package unit"
+          },
+          "lengthUOM": {
+            "type": "string",
+            "description": "Length unit of measurement"
+          },
+          "width": {
+            "type": "string",
+            "description": "Width of the shipment package unit"
+          },
+          "widthUOM": {
+            "type": "string",
+            "description": "Width unit of measurement"
+          },
+          "volume": {
+            "type": "string",
+            "description": "Volume of the shipment package unit"
+          },
+          "volumeUOM": {
+            "type": "string",
+            "description": "Volume unit of measurement"
+          },
+          "weight": {
+            "type": "string",
+            "description": "Weight of the shipment package unit"
+          },
+          "weightUOM": {
+            "type": "string",
+            "description": "Weight unit of measurement"
+          },
+          "itemDescription": {
+            "type": "string",
+            "description": "Description of the item in the shipping unit."
+          },
+          "shipmentQuantity": {
+            "type": "integer",
+            "description": "Quantity of items in shipment unit",
+            "format": "int32"
+          },
+          "deliveryInstructions": {
+            "type": "string",
+            "description": "Delivery instructions for the shipped unit."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "List of shipping units like items, length, width, height, etc"
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorData": {
+        "type": "object",
+        "properties": {
+          "gps": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataGps"
+          },
+          "humidityLevel": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataHumidityLevel"
+          },
+          "lightStrength": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataLightStrength"
+          },
+          "shockForce": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataShockForce"
+          },
+          "temperature": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataTemperature"
+          },
+          "batteryLevel": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataBatteryLevel"
+          },
+          "switch": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataSwitch"
+          },
+          "pressureLevel": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataPressureLevel"
+          },
+          "motionLevel": {
+            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataMotionLevel"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "This section is used for capturing sensor level data for the package when the sensor event flag is true"
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemShipmentReferencesItem": {
+        "type": "object",
+        "properties": {
+          "referenceCode": {
+            "type": "string",
+            "description": "Code identifying the shipment reference."
+          },
+          "referenceType": {
+            "type": "string",
+            "description": "Type of the shipment reference."
+          },
+          "referenceValue": {
+            "type": "string",
+            "description": "Value associated with the shipment reference type."
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "List of reference information about the package"
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemExceptionInformationItem": {
+        "type": "object",
+        "properties": {
+          "exceptionType": {
+            "type": "string",
+            "description": "Type of exception."
+          },
+          "exceptionReasonType": {
+            "type": "string",
+            "description": "Type of reason for the shipment exception."
+          },
+          "reasonCode": {
+            "type": "string",
+            "description": "Code identifying the exception reason."
+          },
+          "reasonDescription": {
+            "type": "string",
+            "description": "Description of the exception reason code."
+          },
+          "exceptionPrimaryIndicator": {
+            "type": "string",
+            "description": "Indicator identifying the primary exception reason."
+          },
+          "exceptionCategory": {
+            "type": "string",
+            "description": "Category of the exception."
+          },
+          "resolutionCode": {
+            "type": "string",
+            "description": "Code identifying the exception resolution."
+          },
+          "resolutionDescription": {
+            "type": "string",
+            "description": "Description of the exception resolution."
+          },
+          "statusCode": {
+            "type": "string",
+            "description": "Code identifying the exception status."
+          },
+          "statusDescription": {
+            "type": "string",
+            "description": "Description of the exception status."
+          },
+          "exceptionCreatedDate": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
             ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
             "format": "date-time"
           },
-          "gmtOffset": {
-            "maxLength": 25,
-            "minLength": 1,
-            "pattern": "[+-][0-9]{2}:[0-9]{2}\\b",
-            "type": [
-              "null",
-              "string"
-            ],
-            "example": "-04:00"
+          "exceptionCreatedDateGmtOffset": {
+            "type": "number",
+            "description": "GMT/UTC offset for the exception location and time.",
+            "format": "decimal"
+          }
+        },
+        "description": "This is used to provide additional details about the package delivery exception"
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemActivityInformationItemActivityLocation": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
           },
-          "light": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Light sensor",
-            "example": "20"
+          "city": {
+            "type": "string",
+            "description": "City where the activity occurred."
           },
-          "lightUOM": {
-            "$ref": "#/components/schemas/LightStrengthLightUom"
+          "country": {
+            "type": "string"
+          },
+          "latitude": {
+            "maximum": 90,
+            "minimum": -90,
+            "maxLength": 10,
+            "minLength": 1,
+            "pattern": "^[-+]?([1-8]?\\d(\\.\\d{1,6})?|90(\\.0{1,6})?)$",
+            "type": "number",
+            "description": "The angular distance of a place north (+) or south (-) of the earth's equator as per <a href=\"https://www.iso.org/obp/ui#iso:std:iso:6709:ed-3:v1:en\" target=\"_blank\">ISO 6709</a> standards.",
+            "format": "double",
+            "example": 33.943497
+          },
+          "longitude": {
+            "maximum": 180,
+            "minimum": -180,
+            "maxLength": 12,
+            "minLength": 1,
+            "pattern": "^[-+]?(([1-9]?[0-9]|1[0-7][0-9])(\\.\\d{1,7})?|180(\\.0{1,7})?)$",
+            "type": "number",
+            "description": "the angular distance of a place east (+) or west (-) of the Greenwich (prime) meridian as per <a href=\"https://www.iso.org/obp/ui#iso:std:iso:6709:ed-3:v1:en\" target=\"_blank\">ISO 6709</a> standards.",
+            "format": "double",
+            "example": -84.359505
+          },
+          "postalCode": {
+            "type": "string",
+            "description": "Postal code of the activity location."
+          },
+          "stateProvince": {
+            "examples": [
+              "NJ",
+              "AB"
+            ],
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[A-Z]{2}",
+            "type": "string",
+            "description": "The <a href=\"https://en.wikipedia.org/wiki/ISO_3166-2:US\" target=\"_blank\">ISO 3166-2:US</a> state code\nor <a href=\"https://en.wikipedia.org/wiki/ISO_3166-2:CA\" target=\"_blank\">ISO 2166-2:CA</a> province code.\n"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Location details of the activity"
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemActivityInformationItemDeliveryInformation": {
+        "type": "object",
+        "properties": {
+          "actualDeliveryDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "actualDeliveryDateTimegmtOffset": {
+            "type": "string",
+            "description": "GMT offset for the actual delivery date and time."
+          },
+          "podSignatureImage": {
+            "type": "string",
+            "description": "Proof-of-delivery signature image encoded as base64.",
+            "format": "byte"
+          },
+          "podSignatureText": {
+            "type": "string",
+            "description": "Proof-of-delivery signature text."
+          },
+          "podSignedBy": {
+            "type": "string",
+            "description": "Name of the consignee who signed the proof of delivery."
+          },
+          "podSignedOnDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "This field is used to capture any details about package delivery"
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataGps": {
+        "type": "object",
+        "properties": {
+          "deviceTagId": {
+            "type": "string",
+            "description": "Identifier of the measuring device."
+          },
+          "locationCode": {
+            "type": "string",
+            "description": "Code identifying the GPS location."
+          },
+          "city": {
+            "type": "string",
+            "description": "City where the shipment is currently located."
+          },
+          "stateProvince": {
+            "examples": [
+              "NJ",
+              "AB"
+            ],
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[A-Z]{2}",
+            "type": "string",
+            "description": "The <a href=\"https://en.wikipedia.org/wiki/ISO_3166-2:US\" target=\"_blank\">ISO 3166-2:US</a> state code\nor <a href=\"https://en.wikipedia.org/wiki/ISO_3166-2:CA\" target=\"_blank\">ISO 2166-2:CA</a> province code.\n"
+          },
+          "postalCode": {
+            "type": "string",
+            "description": "Postal code of the shipment's current location."
+          },
+          "country": {
+            "type": "string",
+            "description": "Country where the shipment is currently located."
+          },
+          "latitude": {
+            "maximum": 90,
+            "minimum": -90,
+            "maxLength": 10,
+            "minLength": 1,
+            "pattern": "^[-+]?([1-8]?\\d(\\.\\d{1,6})?|90(\\.0{1,6})?)$",
+            "type": "number",
+            "description": "The angular distance of a place north (+) or south (-) of the earth's equator as per <a href=\"https://www.iso.org/obp/ui#iso:std:iso:6709:ed-3:v1:en\" target=\"_blank\">ISO 6709</a> standards.",
+            "format": "double",
+            "example": 33.943497
+          },
+          "longitude": {
+            "maximum": 180,
+            "minimum": -180,
+            "maxLength": 12,
+            "minLength": 1,
+            "pattern": "^[-+]?(([1-9]?[0-9]|1[0-7][0-9])(\\.\\d{1,7})?|180(\\.0{1,7})?)$",
+            "type": "number",
+            "description": "the angular distance of a place east (+) or west (-) of the Greenwich (prime) meridian as per <a href=\"https://www.iso.org/obp/ui#iso:std:iso:6709:ed-3:v1:en\" target=\"_blank\">ISO 6709</a> standards.",
+            "format": "double",
+            "example": -84.359505
+          },
+          "locationMethod": {
+            "type": "string",
+            "description": "Method used to determine the shipment location."
+          },
+          "locationType": {
+            "type": "string",
+            "description": "Type of the shipment location."
+          },
+          "gmtDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
           },
           "localDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
             ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Use this field for shipment tracking"
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataHumidityLevel": {
+        "type": "object",
+        "properties": {
+          "deviceTagId": {
+            "type": "string",
+            "description": "Identifier of the measuring device."
+          },
+          "humidity": {
+            "type": "string",
+            "description": "Humidity measurement value."
+          },
+          "humidityUOM": {
+            "type": "string",
+            "description": "Unit of measurement for humidity."
+          },
+          "localDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        },
+        "description": "Use this field to provide information about the shipment humidity conditions"
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataLightStrength": {
+        "type": "object",
+        "properties": {
+          "deviceTagId": {
+            "type": "string",
+            "description": "Identifier of the measuring device."
+          },
+          "light": {
+            "type": "string",
+            "description": "Light measurement value."
+          },
+          "lightUOM": {
+            "type": "string",
+            "description": "Unit of measurement for light."
+          },
+          "localDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
             "format": "date-time"
           }
         },
@@ -136280,905 +137665,31 @@
         },
         "description": "Light sensor data"
       },
-      "UPSSCSTransportation_ObjectServiceResponse": {
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataShockForce": {
         "type": "object",
         "properties": {
-          "errors": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "$ref": "#/components/schemas/UPSSCSTransportation_Error"
-            }
-          },
-          "isCompleted": {
-            "type": "boolean",
-            "description": "This field denotes if the request was processed successfully or not"
-          },
-          "isFaulted": {
-            "type": "boolean",
-            "description": "This field denotes if there is any error while precessing the shipments"
-          },
-          "result": {
-            "$ref": "#/components/schemas/ObjectServiceResponseResultProperty"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "Service response object containgin details if the shipments were processed successfully or not."
-      },
-      "OrderDetails": {
-        "required": [
-          "customerAccountNumber",
-          "shipmentDetails"
-        ],
-        "type": "object",
-        "properties": {
-          "customerAccountNumber": {
-            "maxLength": 100,
-            "minLength": 1,
-            "pattern": "^[a-zA-Z0-9_]*$",
-            "type": "string"
-          },
-          "orderNumber": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "customerPONumber": {
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Customer Purchase Order Number",
-            "example": "SO1023674"
-          },
-          "orderPlacedDate": {
-            "maxLength": 100,
-            "minLength": 1,
+          "deviceTagId": {
             "type": "string",
-            "format": "date-time",
-            "example": "2023-07-09T11:07:38.446"
-          },
-          "shipmentDetails": {
-            "maxItems": 500,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/UPSSCSTransportation_ShipmentDetail"
-            },
-            "description": "Use this section to provide information about the shipment"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "Use this section to provide/map info about the order (ex load, shipment etc)"
-      },
-      "UPSSCSTransportation_PartyDetail": {
-        "type": "object",
-        "properties": {
-          "city": {
-            "maxLength": 512,
-            "minLength": 1,
-            "type": "string",
-            "description": "Party(Shipper, Consignee, etc) city name",
-            "example": "Atlanta"
-          },
-          "countryCode": {
-            "maxLength": 50,
-            "minLength": 1,
-            "type": "string",
-            "description": "Party(Shipper, Consignee, etc) Country code",
-            "example": "US"
-          },
-          "stateCode": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "example": "GA"
-          },
-          "type": {
-            "$ref": "#/components/schemas/PartyDetailType"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "Use this section to provide info about entities associated with the shipment. For ex, Shipper, Consignee etc."
-      },
-      "Sc360Interface": {
-        "required": [
-          "docType",
-          "orderDetails",
-          "sourceSystem"
-        ],
-        "type": "object",
-        "properties": {
-          "sbMessageId": {
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Service Bus message id",
-            "example": "6e01c1d5-3ee4-49ad-bc3a-b6b787670f71"
-          },
-          "docFlow": {
-            "$ref": "#/components/schemas/Sc360InterfaceDocFlow"
-          },
-          "docId": {
-            "maxLength": 50,
-            "minLength": 16,
-            "type": "string",
-            "description": "Unique Identifier for JSON message. Source system will generate a value for this field and ensure it is unique."
-          },
-          "docTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": "string",
-            "description": "Current Date/Time when message is generated in UTC format",
-            "format": "date-time"
-          },
-          "docType": {
-            "$ref": "#/components/schemas/Sc360InterfaceDocType"
-          },
-          "docVer": {
-            "maxLength": 10,
-            "minLength": 1,
-            "type": "string",
-            "description": "Document version. Current version is 1.0"
-          },
-          "transactionType": {
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "orderDetails": {
-            "maxItems": 500,
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/OrderDetails"
-            }
-          },
-          "originalDocId": {
-            "maxLength": 50,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Unique Identifier for JSON message at the publisher side. Optional field for message publishers to populate"
-          },
-          "sourceSystem": {
-            "maxLength": 50,
-            "minLength": 1,
-            "type": "string",
-            "description": "source system name",
-            "example": "BOMI"
-          },
-          "partnerId": {
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ]
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "Supply chain 360 interface"
-      },
-      "Sc360InterfaceSc360IngestRequest": {
-        "required": [
-          "apiVersion",
-          "request"
-        ],
-        "type": "object",
-        "properties": {
-          "request": {
-            "$ref": "#/components/schemas/Sc360Interface"
-          },
-          "apiVersion": {
-            "$ref": "#/components/schemas/V10ApiVersion"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "Supply chain 360 interface ingest request"
-      },
-      "Sc360Response": {
-        "required": [
-          "docId",
-          "docType",
-          "messageId",
-          "orderNumber",
-          "shipmentNumber",
-          "shipmentUniquekey"
-        ],
-        "type": "object",
-        "properties": {
-          "messageId": {
-            "minLength": 1,
-            "type": "string",
-            "description": "Service bus message id for a shipment",
-            "example": "6e01c1d5-3ee4-49ad-bc3a-b6b787670f71"
-          },
-          "orderNumber": {
-            "minLength": 1,
-            "type": "string",
-            "description": "Unique identifier for the order/load. An order could have multiple shipments.",
-            "example": "LD123437"
-          },
-          "shipmentNumber": {
-            "minLength": 1,
-            "type": "string",
-            "description": "Unique identifier of a shipment",
-            "example": "SN12345678"
-          },
-          "shipmentUniquekey": {
-            "minLength": 1,
-            "type": "string",
-            "description": "shipmentUniqueKey is used to uniquely identify a shipment",
-            "example": "BOMI_SN1658566_20230709"
-          },
-          "docId": {
-            "minLength": 1,
-            "type": "string",
-            "description": "Unique Identifier for JSON message. Source system will generate a value for this field and ensure it is unique.",
-            "example": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb"
-          },
-          "docType": {
-            "$ref": "#/components/schemas/Sc360ResponseDocType"
-          },
-          "isCompleted": {
-            "type": "boolean"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "Supply chain 360 response"
-      },
-      "UPSSCSTransportation_Sc360ResponseListServiceResponse": {
-        "type": "object",
-        "properties": {
-          "errors": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "$ref": "#/components/schemas/UPSSCSTransportation_Error"
-            }
-          },
-          "isCompleted": {
-            "type": "boolean",
-            "description": "This field denotes if the request was processed successfully or not"
-          },
-          "isFaulted": {
-            "type": "boolean",
-            "description": "This field denotes if there is any error while precessing the shipments"
-          },
-          "result": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "$ref": "#/components/schemas/Sc360Response"
-            },
-            "description": "List of shipments received in request with the status if they were processed successfully or not"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "Supply chain 360 response list of process shipments"
-      },
-      "SensorData": {
-        "type": "object",
-        "properties": {
-          "gps": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Gps"
-              }
-            ],
-            "description": "Use this field for shipment tracking"
-          },
-          "humidityLevel": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/HumidityLevel"
-              }
-            ],
-            "description": "Use this field to provide information about the shipment humidity conditions"
-          },
-          "lightStrength": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/LightStrength"
-              }
-            ],
-            "description": "Light sensor data"
-          },
-          "shockForce": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/ShockForce"
-              }
-            ],
-            "description": "Has shipment been dropped or otherwise exposed to an impact force that exceeds a predetermined level"
-          },
-          "temperature": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/Temperature"
-              }
-            ],
-            "description": "Temperature information of the shipment"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "This section is used for capturing sensor level data for the package when the sensor event flag is true"
-      },
-      "UPSSCSTransportation_Service": {
-        "type": "object",
-        "properties": {
-          "carrierServiceCode": {
-            "maxLength": 255,
-            "minLength": 1,
-            "type": "string",
-            "description": "Use this field to specify the carrier service level if different than service level",
-            "example": "Standard"
-          },
-          "carrierServiceDescription": {
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Description for carrier service level",
-            "example": "Standard"
-          },
-          "handlingCode": {
-            "maxLength": 255,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Shipment package handling instructions code",
-            "example": "Fragile"
-          },
-          "handlingDescription": {
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Shipment package handling instructions description",
-            "example": "Fragile content, handle with care"
-          },
-          "saturdayDeliveryFlag": {
-            "$ref": "#/components/schemas/ServiceSaturdayDeliveryFlag"
-          },
-          "serviceCode": {
-            "maxLength": 255,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Code of service level for the shipment",
-            "example": "GND"
-          },
-          "serviceDescription": {
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Description for the level of service",
-            "example": "Ground"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "Service information like service code (ex ground, overnight, international and descriptions)"
-      },
-      "UPSSCSTransportation_ShipUnit": {
-        "type": "object",
-        "properties": {
-          "dimensionWeight": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Shipment Unit Dimensional Weight. This is the estimated weight of the package based on its dimensions.",
-            "example": "200.00"
-          },
-          "dimensionWeightUOM": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Dimensional weight unit of measurement",
-            "example": "kg/dm3"
-          },
-          "height": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Height of the shipment package unit",
-            "example": "25.10"
-          },
-          "heightUOM": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Height unit of measurement",
-            "example": "cm"
-          },
-          "itemDesciption": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Shipment unit items description",
-            "example": "medical equipments"
-          },
-          "length": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Length of the shipment package unit",
-            "example": "25.10"
-          },
-          "lengthUOM": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Length unit of measurement",
-            "example": "cm"
-          },
-          "weight": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Weight of the shipment package unit",
-            "example": "20"
-          },
-          "weightUOM": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Weight unit of measurement",
-            "example": "kg"
-          },
-          "width": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Widht of the shipment package unit",
-            "example": "25.10"
-          },
-          "widthUOM": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Width unit of measurement",
-            "example": "cm"
-          },
-          "shipmentQuantity": {
-            "type": [
-              "null",
-              "integer"
-            ],
-            "description": "Quantity of items in shipment unit",
-            "format": "int32",
-            "example": 20
-          },
-          "volume": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Volume of the shipment package unit",
-            "example": "50.0"
-          },
-          "volumeUOM": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Volume unit of measurement",
-            "example": "dm3"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "List of shipping units like items, length, width, height, etc"
-      },
-      "UPSSCSTransportation_ShipmentDetail": {
-        "required": [
-          "shipmentNumber",
-          "shipmentPlacedDate",
-          "shipmentUniqueKey"
-        ],
-        "type": "object",
-        "properties": {
-          "activityInformation": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UPSSCSTransportation_ActivityInformation"
-              }
-            ],
-            "description": "Use this to provide info about activities and milestones updates for the shipment."
-          },
-          "actualPickupDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time",
-            "example": "2019-08-24T14:15:22Z"
-          },
-          "billingInformation": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UPSSCSTransportation_BillingInformation"
-              }
-            ],
-            "description": "Use this field to specify whom the shipment is charged to and descriptions for billing code"
-          },
-          "carrier": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UPSSCSTransportation_Carrier"
-              }
-            ],
-            "description": "Use this field to provide info about carrier used for shipment"
-          },
-          "collectOnDeliveryAmount": {
-            "maxLength": 225,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "collectOnDeliveryCurrency": {
-            "maxLength": 200,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Currency code of the amount received on delivery"
-          },
-          "earliestDeliveryDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time",
-            "example": "2019-08-24T14:15:22Z"
-          },
-          "internationalShipment": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UPSSCSTransportation_InternationalShipment"
-              }
-            ],
-            "description": "Use this field for international shipment info like country and commodity code"
-          },
-          "latestDeliveryDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time",
-            "example": "2019-08-24T14:15:22Z"
-          },
-          "leadShipmentNumber": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Use this field to provide key information for the lead shipment in case there are multiple packages in a shipment"
-          },
-          "partyDetails": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "$ref": "#/components/schemas/UPSSCSTransportation_PartyDetail"
-            },
-            "description": "Use this section to provide info about entities associated with the shipment. For ex, Shipper, Consignee etc"
-          },
-          "rescheduledDeliveryDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time"
-          },
-          "scheduledDeliveryDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time"
-          },
-          "scheduledPickupDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time"
-          },
-          "sensorData": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SensorData"
-              }
-            ],
-            "description": "This section is used for capturing sensor level data for the package"
-          },
-          "service": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UPSSCSTransportation_Service"
-              }
-            ],
-            "description": "Service information like service code (ex ground, overnight, international and descriptions)"
-          },
-          "shipUnits": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "$ref": "#/components/schemas/UPSSCSTransportation_ShipUnit"
-            },
-            "description": "List of shipping units like number of items, length, width, height,"
-          },
-          "shipmentDescription": {
-            "maxLength": 1000,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Shipment contents description text",
-            "example": "fragile material"
-          },
-          "shipmentNumber": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": "string",
-            "description": "Unique identifier of a shipment",
-            "example": "SN12345678"
-          },
-          "shipmentReferences": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "$ref": "#/components/schemas/UPSSCSTransportation_ShipmentReference"
-            },
-            "description": "List of reference information about the package"
-          },
-          "specialInformation": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UPSSCSTransportation_SpecialInformation"
-              }
-            ],
-            "description": "Provide any special information about shipment like Hazardous material"
-          },
-          "temperatureCondition": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Temperature condition",
-            "example": "Amber"
-          },
-          "shipmentPlacedDate": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "carrierShipmentNumber": {
-            "type": [
-              "null",
-              "array"
-            ],
-            "items": {
-              "type": "string"
-            }
-          },
-          "shipmentUniqueKey": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": "string",
-            "description": "shipmentUniqueKey is used to uniquely identify a shipment"
-          },
-          "shipmentBookedDate": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time"
-          },
-          "exceptionInformation": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/UPSSCSTransportation_ExceptionInformation"
-              }
-            ],
-            "description": "This is used to provide additional details about the package delivery exception"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        }
-      },
-      "UPSSCSTransportation_ShipmentReference": {
-        "type": "object",
-        "properties": {
-          "referenceCode": {
-            "maxLength": 50,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Code that identifies the reference value",
-            "example": "Order"
-          },
-          "referenceType": {
-            "maxLength": 50,
-            "minLength": 1,
-            "type": "string",
-            "description": "This field is used to specify the type of reference field",
-            "example": "shipment"
-          },
-          "referenceValue": {
-            "maxLength": 255,
-            "minLength": 1,
-            "type": "string",
-            "description": "Reference value",
-            "example": "PO12345"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "List of reference information about the package"
-      },
-      "ShockForce": {
-        "type": "object",
-        "properties": {
-          "gmtDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time"
-          },
-          "gmtOffset": {
-            "maxLength": 25,
-            "minLength": 1,
-            "pattern": "[+-][0-9]{2}:[0-9]{2}\\b",
-            "type": [
-              "null",
-              "string"
-            ],
-            "example": "-04:00"
-          },
-          "localDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time"
+            "description": "Identifier of the measuring device."
           },
           "shock": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Shipment has been dropped or otherwise exposed to an impact force that exceeds a predetermined level",
-            "example": "20"
+            "type": "string",
+            "description": "Shock measurement value."
           },
           "shockUOM": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
+            "type": "string",
+            "description": "Unit of measurement for shock."
+          },
+          "localDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
             ],
-            "description": "Shock Unit of measurement",
-            "example": "g's"
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
           }
         },
         "additionalProperties": {
@@ -137186,81 +137697,35 @@
         },
         "description": "Has shipment been dropped or otherwise exposed to an impact force that exceeds a predetermined level"
       },
-      "UPSSCSTransportation_SpecialInformation": {
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataTemperature": {
         "type": "object",
         "properties": {
-          "hazmatCategoryCode": {
-            "maxLength": 255,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Hazardous material category code",
-            "example": "Explosives"
-          },
-          "hazmatCategoryDescription": {
-            "maxLength": 1000,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Hazardous material category description",
-            "example": "Explosives"
-          },
-          "hazmatFlag": {
-            "$ref": "#/components/schemas/SpecialInformationHazmatFlag"
-          }
-        },
-        "additionalProperties": {
-          "not": { }
-        },
-        "description": "Provide any special information about shipment like Hazardous material"
-      },
-      "Temperature": {
-        "type": "object",
-        "properties": {
-          "gmtDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time"
-          },
-          "gmtOffset": {
-            "maxLength": 25,
-            "minLength": 1,
-            "pattern": "[+-][0-9]{2}:[0-9]{2}\\b",
-            "type": [
-              "null",
-              "string"
-            ],
-            "example": "-04:00"
-          },
-          "localDateTime": {
-            "maxLength": 100,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "format": "date-time"
+          "deviceTagId": {
+            "type": "string",
+            "description": "Identifier of the measuring device."
           },
           "temperatureInfo": {
-            "maxLength": 25,
-            "minLength": 1,
-            "type": [
-              "null",
-              "string"
-            ],
-            "description": "Temperature value of the container",
-            "example": "10"
+            "type": "string",
+            "description": "Temperature measurement value."
           },
           "temperatureUOM": {
-            "$ref": "#/components/schemas/TemperatureTemperatureUom"
+            "type": "string",
+            "description": "Unit of measurement for temperature."
+          },
+          "isLatestTemperature": {
+            "type": "string",
+            "description": "Indicates whether this is the latest temperature measurement."
+          },
+          "localDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
           }
         },
         "additionalProperties": {
@@ -137268,139 +137733,195 @@
         },
         "description": "Temperature information of the shipment"
       },
-      "ObjectServiceResponseResultProperty": {
-        "type": [
-          "null",
-          "object"
-        ],
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataBatteryLevel": {
+        "type": "object",
+        "properties": {
+          "deviceTagId": {
+            "type": "string",
+            "description": "Identifier of the measuring device."
+          },
+          "battery": {
+            "type": "string",
+            "description": "Battery measurement value."
+          },
+          "batteryUOM": {
+            "type": "string",
+            "description": "Unit of measurement for battery level."
+          },
+          "localDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        }
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataSwitch": {
+        "type": "object",
+        "properties": {
+          "deviceTagId": {
+            "type": "string",
+            "description": "Identifier of the measuring device."
+          },
+          "switchStateCode": {
+            "type": "string",
+            "description": "Code identifying the switch state."
+          },
+          "switchStateDescription": {
+            "type": "string",
+            "description": "Description of the switch state."
+          },
+          "localDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        }
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataPressureLevel": {
+        "type": "object",
+        "properties": {
+          "deviceTagId": {
+            "type": "string",
+            "description": "Identifier of the measuring device."
+          },
+          "pressure": {
+            "type": "string",
+            "description": "Pressure measurement value."
+          },
+          "pressureUOM": {
+            "type": "string",
+            "description": "Unit of measurement for pressure."
+          },
+          "localDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        }
+      },
+      "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemSensorDataMotionLevel": {
+        "type": "object",
+        "properties": {
+          "deviceTagId": {
+            "type": "string",
+            "description": "Identifier of the measuring device."
+          },
+          "motion": {
+            "type": "string",
+            "description": "Motion measurement value."
+          },
+          "motionUOM": {
+            "type": "string",
+            "description": "Unit of measurement for motion."
+          },
+          "localDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": {
+          "not": { }
+        }
+      },
+      "Sc360PublisherApiIngestV2202Response": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/Sc360IngestResponseV2Item"
+        },
         "description": "List of shipments received in request with the status if they were processed successfully or not"
       },
-      "LightStrengthLightUom": {
-        "maxLength": 25,
-        "minLength": 1,
+      "Sc360IngestResponseV2ItemAllOf2MessageIdsProperty": {
+        "type": "object",
+        "additionalProperties": {
+          "$ref": "#/components/schemas/Sc360IngestResponseV2ItemAllOf2MessageIdsPropertyAdditionalProperties"
+        },
+        "description": "Service bus message identifiers grouped by shipment and message index."
+      },
+      "Sc360IngestResponseV2ItemAllOf2MessageIdsPropertyAdditionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      },
+      "Sc360DocumentIngestRequestV2AttachmentMetaDataDocType": {
         "enum": [
-          "lux",
-          "candles",
-          "lumens",
-          "footcandles"
+          "BOL",
+          "POD",
+          "Temperature"
         ],
-        "type": [
-          "null",
-          "string"
-        ],
+        "type": "string",
+        "description": "Type of document being uploaded. Case-sensitive.",
         "x-ms-enum": {
-          "name": "LightStrengthLightUom",
+          "name": "Sc360DocumentIngestRequestV2AttachmentMetaDataDocType",
           "modelAsString": false,
           "values": [
             {
-              "value": "lux",
-              "name": "Lux"
+              "value": "BOL",
+              "name": "Bol"
             },
             {
-              "value": "candles",
-              "name": "Candles"
-            },
-            {
-              "value": "lumens",
-              "name": "Lumens"
-            },
-            {
-              "value": "footcandles",
-              "name": "Footcandles"
+              "value": "POD",
+              "name": "Pod"
             }
           ]
         }
       },
-      "PartyDetailType": {
-        "maxLength": 10,
-        "minLength": 1,
+      "Sc360DocumentIngestRequestV2AttachmentMetaDataDisplayType": {
         "enum": [
-          "Shipper",
-          "Consignee"
-        ],
-        "type": "string"
-      },
-      "Sc360InterfaceDocFlow": {
-        "maxLength": 25,
-        "minLength": 1,
-        "enum": [
-          "Inbound",
-          "Outbound"
+          "BOL",
+          "POD",
+          "Temperature"
         ],
         "type": "string",
-        "description": "Field for publishers to populate about the document flow type"
-      },
-      "Sc360InterfaceDocType": {
-        "maxLength": 25,
-        "minLength": 1,
-        "enum": [
-          "OrderStatus",
-          "Order"
-        ],
-        "type": "string"
-      },
-      "V10ApiVersion": {
-        "minLength": 1,
-        "enum": [
-          "v1.0"
-        ],
-        "type": "string",
+        "description": "Display classification/type of the document. Case-sensitive.",
         "x-ms-enum": {
-          "name": "V10ApiVersion",
+          "name": "Sc360DocumentIngestRequestV2AttachmentMetaDataDisplayType",
           "modelAsString": false,
           "values": [
             {
-              "value": "v1.0",
-              "name": "V10"
+              "value": "BOL",
+              "name": "Bol"
+            },
+            {
+              "value": "POD",
+              "name": "Pod"
             }
           ]
         }
-      },
-      "Sc360ResponseDocType": {
-        "minLength": 1,
-        "enum": [
-          "OrderStatus",
-          "Order"
-        ],
-        "type": "string"
-      },
-      "ServiceSaturdayDeliveryFlag": {
-        "maxLength": 1,
-        "minLength": 1,
-        "enum": [
-          "Y",
-          "N"
-        ],
-        "type": [
-          "null",
-          "string"
-        ]
-      },
-      "SpecialInformationHazmatFlag": {
-        "maxLength": 1,
-        "minLength": 1,
-        "enum": [
-          "Y",
-          "N"
-        ],
-        "type": [
-          "null",
-          "string"
-        ]
-      },
-      "TemperatureTemperatureUom": {
-        "maxLength": 25,
-        "minLength": 1,
-        "enum": [
-          "C",
-          "F"
-        ],
-        "type": [
-          "null",
-          "string"
-        ],
-        "description": "Temperature unit of measurement",
-        "example": "C"
       },
       "PackageSubscriptionRequest": {
         "required": [
@@ -139341,6 +139862,82 @@
                   }
                 }
               }
+            }
+          }
+        }
+      },
+      "UPSSCSTransportation_Unauthorized": {
+        "description": "Unauthorized. Returned when the bearer token is missing or invalid.",
+        "headers": {
+          "BkndTransId": {
+            "$ref": "#/components/headers/UPSSCSTransportation_BkndTransId"
+          },
+          "transId": {
+            "$ref": "#/components/headers/UPSSCSTransportation_transId"
+          },
+          "transactionSrc": {
+            "$ref": "#/components/headers/UPSSCSTransportation_transactionSrc"
+          },
+          "Content-Type": {
+            "$ref": "#/components/headers/UPSSCSTransportation_Content-Type"
+          },
+          "APIErrorCode": {
+            "$ref": "#/components/headers/UPSSCSTransportation_APIErrorCode"
+          },
+          "APIErrorMessage": {
+            "$ref": "#/components/headers/UPSSCSTransportation_APIErrorMsg"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Sc360ErrorResponseV1"
+            },
+            "example": {
+              "errors": [
+                {
+                  "code": "250002",
+                  "message": "Invalid Authentication Information."
+                }
+              ]
+            }
+          }
+        }
+      },
+      "UPSSCSTransportation_ServerError": {
+        "description": "Internal server error. A server-side issue is preventing the request from being processed.",
+        "headers": {
+          "BkndTransId": {
+            "$ref": "#/components/headers/UPSSCSTransportation_BkndTransId"
+          },
+          "transId": {
+            "$ref": "#/components/headers/UPSSCSTransportation_transId"
+          },
+          "transactionSrc": {
+            "$ref": "#/components/headers/UPSSCSTransportation_transactionSrc"
+          },
+          "Content-Type": {
+            "$ref": "#/components/headers/UPSSCSTransportation_Content-Type"
+          },
+          "APIErrorCode": {
+            "$ref": "#/components/headers/UPSSCSTransportation_APIErrorCode"
+          },
+          "APIErrorMessage": {
+            "$ref": "#/components/headers/UPSSCSTransportation_APIErrorMsg"
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Sc360ErrorResponseV1"
+            },
+            "example": {
+              "errors": [
+                {
+                  "code": "TBD",
+                  "message": "Internal Server Error."
+                }
+              ]
             }
           }
         }
@@ -173820,6 +174417,73 @@
           "type": "string",
           "example": "Invalid token or token is not present."
         }
+      },
+      "UPSSCSTransportation_BkndTransId": {
+        "description": "The backend transaction id.",
+        "required": true,
+        "schema": {
+          "minLength": 1,
+          "type": "string",
+          "example": "383f7d397a48"
+        }
+      },
+      "UPSSCSTransportation_transId": {
+        "description": "An identifier unique to the request.",
+        "required": true,
+        "schema": {
+          "maxLength": 36,
+          "minLength": 3,
+          "pattern": "^[a-zA-Z0-9-.]{3,36}$",
+          "type": "string",
+          "example": "0a1b9c2d8e3f7g4h6i5"
+        }
+      },
+      "UPSSCSTransportation_transactionSrc": {
+        "description": "Identifies the client/source application that is calling.",
+        "required": true,
+        "schema": {
+          "maxLength": 36,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9-.]{1,36}$",
+          "type": "string",
+          "example": "ups.com"
+        }
+      },
+      "UPSSCSTransportation_APIErrorCode": {
+        "description": "The API error code. Conditionally required in error conditions only.",
+        "schema": {
+          "minLength": 1,
+          "type": "string",
+          "example": "250002"
+        }
+      },
+      "UPSSCSTransportation_APIErrorMsg": {
+        "description": "The API error message. Conditionally required in error conditions only.",
+        "schema": {
+          "minLength": 1,
+          "type": "string",
+          "example": "Invalid token or token is not present."
+        }
+      },
+      "UPSSCSTransportation_Content-Type": {
+        "description": "The Content-Type header indicates the media type of the associated\nrequest or response payload\n",
+        "required": true,
+        "schema": {
+          "enum": [
+            "application/json"
+          ],
+          "type": "string",
+          "x-ms-enum": {
+            "name": "ContentType",
+            "modelAsString": false,
+            "values": [
+              {
+                "value": "application/json",
+                "name": "ApplicationJson"
+              }
+            ]
+          }
+        }
       }
     },
     "securitySchemes": {
@@ -174396,12 +175060,12 @@
           }
         }
       },
-      "UPSSCSTransportation_OAuth2": {
+      "OAuth2ClientCredentialsWithAssertion": {
         "type": "oauth2",
-        "description": "Find your Client ID and Secret on your app info page.\n1. Select \\\"Try It\\\"\n2. In the Security section enter your Client ID and Secret.\n3. Select \\\"Request Token\\\"\n4. Enter any additional information in the Body and Parameters sections.\n5. Select \\\"Send\\\" to execute your API request\n",
+        "description": "Find your Client ID and Secret on your app info page.\n  1. Select \"Try It\"\n  2. In the Security section enter your Client ID and Secret\n  3. Select \"Request Token\"\n  4. Enter any additional information in the Body and Parameters sections\n  5. Select \"Send\" to execute your API request\"\n",
         "flows": {
           "clientCredentials": {
-            "tokenUrl": "https://wwwcie.ups.com/security/v1/oauth/token",
+            "tokenUrl": "https://onlinetools.ups.com/security/v1/oauth/token",
             "scopes": { },
             "x-tokenEndpointAuthMethod": "client_secret_basic"
           }
@@ -174645,7 +175309,7 @@
       "description": "Endpoints for creating and managing trackers to enable post-purchase tracking and notifications."
     },
     {
-      "name": "UPS SCS Transportation",
+      "name": "Partner Publisher",
       "description": "Partner Publisher API"
     },
     {
@@ -183710,25 +184374,114 @@
       "metadata": {
         "x-client-original-servers": [
           {
-            "url": "Not available",
-            "description": "Customer Integration Environment"
+            "url": "https://onlinetools.ups.com/api/transaction-visibility-dashboard/{version}",
+            "description": "Not Available. Coming Soon",
+            "variables": {
+              "version": {
+                "default": "v2",
+                "description": "Denotes which version of the API to be called as new features are released",
+                "enum": [
+                  "v2"
+                ]
+              }
+            }
           },
           {
-            "url": "https:onlinetools.ups.com/api/transaction-visibility-dashboard/v1",
-            "description": "Production"
+            "url": "https://wwwcie.ups.com/api/transaction-visibility-dashboard/{version}",
+            "description": "Customer Integration Environment",
+            "variables": {
+              "version": {
+                "default": "v2",
+                "description": "Denotes which version of the API to be called as new features are released",
+                "enum": [
+                  "v2"
+                ]
+              }
+            }
           }
         ],
         "x-client-unused-schemas": {
-          "ObjectServiceResponseResult": {
-            "type": [
-              "null",
-              "object"
-            ],
+          "Sc360IngestResponseV2": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sc360IngestResponseV2Item"
+            },
             "description": "List of shipments received in request with the status if they were processed successfully or not"
+          },
+          "Sc360CountryCodeV2": {
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[A-Z]{2}",
+            "type": "string",
+            "description": "The <a href=\"https://www.iso.org/iso-3166-country-codes.html\" target=\"_blank\">ISO 3166</a> country or territory code.",
+            "example": "US"
+          },
+          "Sc360DateTimeV2": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\+|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The <a href=\"https://www.rfc-editor.org/rfc/rfc3339#section-5.6\" target=\"_blank\">RFC 3339</a> date & time.",
+            "format": "date-time"
+          },
+          "Sc360LatitudeV2": {
+            "maximum": 90,
+            "minimum": -90,
+            "maxLength": 10,
+            "minLength": 1,
+            "pattern": "^[-+]?([1-8]?\\d(\\.\\d{1,6})?|90(\\.0{1,6})?)$",
+            "type": "number",
+            "description": "The angular distance of a place north (+) or south (-) of the earth's equator as per <a href=\"https://www.iso.org/obp/ui#iso:std:iso:6709:ed-3:v1:en\" target=\"_blank\">ISO 6709</a> standards.",
+            "format": "double",
+            "example": 33.943497
+          },
+          "Sc360LongitudeV2": {
+            "maximum": 180,
+            "minimum": -180,
+            "maxLength": 12,
+            "minLength": 1,
+            "pattern": "^[-+]?(([1-9]?[0-9]|1[0-7][0-9])(\\.\\d{1,7})?|180(\\.0{1,7})?)$",
+            "type": "number",
+            "description": "the angular distance of a place east (+) or west (-) of the Greenwich (prime) meridian as per <a href=\"https://www.iso.org/obp/ui#iso:std:iso:6709:ed-3:v1:en\" target=\"_blank\">ISO 6709</a> standards.",
+            "format": "double",
+            "example": -84.359505
+          },
+          "Sc360StateProvinceV2": {
+            "examples": [
+              "NJ",
+              "AB"
+            ],
+            "maxLength": 2,
+            "minLength": 2,
+            "pattern": "^[A-Z]{2}",
+            "type": "string",
+            "description": "The <a href=\"https://en.wikipedia.org/wiki/ISO_3166-2:US\" target=\"_blank\">ISO 3166-2:US</a> state code\nor <a href=\"https://en.wikipedia.org/wiki/ISO_3166-2:CA\" target=\"_blank\">ISO 2166-2:CA</a> province code.\n"
+          },
+          "Sc360IngestResponseV2ItemAllOf2MessageIds": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Sc360IngestResponseV2ItemAllOf2MessageIdsAdditionalPropertiesProperty"
+            },
+            "description": "Service bus message identifiers grouped by shipment and message index."
+          },
+          "Sc360IngestResponseV2ItemAllOf2MessageIdsAdditionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
           },
           "ExamplePayload": {
             "type": "object",
             "description": "Placeholder schema for path example refs"
+          },
+          "Sc360IngestResponseV2ItemAllOf2MessageIdsAdditionalPropertiesProperty": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
           }
         }
       }

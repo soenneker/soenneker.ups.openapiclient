@@ -2,7 +2,9 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
-using Soenneker.Ups.OpenApiClient.UPSSCSTransportation.Ingest;
+using Soenneker.Ups.OpenApiClient.UPSSCSTransportation.Document;
+using Soenneker.Ups.OpenApiClient.UPSSCSTransportation.ShipmentData;
+using Soenneker.Ups.OpenApiClient.UPSSCSTransportation.Status;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -15,10 +17,20 @@ namespace Soenneker.Ups.OpenApiClient.UPSSCSTransportation
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UPSSCSTransportationRequestBuilder : BaseRequestBuilder
     {
-        /// <summary>The Ingest property</summary>
-        public global::Soenneker.Ups.OpenApiClient.UPSSCSTransportation.Ingest.IngestRequestBuilder Ingest
+        /// <summary>The document property</summary>
+        public global::Soenneker.Ups.OpenApiClient.UPSSCSTransportation.Document.DocumentRequestBuilder Document
         {
-            get => new global::Soenneker.Ups.OpenApiClient.UPSSCSTransportation.Ingest.IngestRequestBuilder(PathParameters, RequestAdapter);
+            get => new global::Soenneker.Ups.OpenApiClient.UPSSCSTransportation.Document.DocumentRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The shipmentData property</summary>
+        public global::Soenneker.Ups.OpenApiClient.UPSSCSTransportation.ShipmentData.ShipmentDataRequestBuilder ShipmentData
+        {
+            get => new global::Soenneker.Ups.OpenApiClient.UPSSCSTransportation.ShipmentData.ShipmentDataRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The status property</summary>
+        public global::Soenneker.Ups.OpenApiClient.UPSSCSTransportation.Status.StatusRequestBuilder Status
+        {
+            get => new global::Soenneker.Ups.OpenApiClient.UPSSCSTransportation.Status.StatusRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Ups.OpenApiClient.UPSSCSTransportation.UPSSCSTransportationRequestBuilder"/> and sets the default values.
