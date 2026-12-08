@@ -74,7 +74,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
         public global::Soenneker.Ups.OpenApiClient.Models.ChildProduct Product { get => _explicitNullValueProduct; set { _explicitNullValueProduct = value; AdditionalData?.Remove("Product"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("Product"); else _explicitNullProperties?.Remove("Product"); } }
         private global::Soenneker.Ups.OpenApiClient.Models.ChildProduct _explicitNullValueProduct = default!;
 #endif
-        /// <summary>The type of shipment. Valid values:- LTL - SMALLPACKAGE - MI</summary>
+        /// <summary>The type of shipment. Valid values: - LTL - SMALLPACKAGE - MI</summary>
         public global::Soenneker.Ups.OpenApiClient.Models.TradeDirectChildType? Type { get => _explicitNullValueType; set { _explicitNullValueType = value; AdditionalData?.Remove("Type"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("Type"); else _explicitNullProperties?.Remove("Type"); } }
         private global::Soenneker.Ups.OpenApiClient.Models.TradeDirectChildType? _explicitNullValueType = default!;
         /// <summary>The unique shipment identifier (USI) is used to create Master, LTL and Child shipments. Used for Freight shipments.</summary>

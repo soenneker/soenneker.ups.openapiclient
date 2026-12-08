@@ -116256,7 +116256,7 @@
             "maxLength": 5,
             "minLength": 1,
             "type": "string",
-            "description": "State of the Ultimate consignee.  Applicable for EEI form only.  Required for US, Canada, and Vietnam (VN).\n\nThe length of the postal code depends on the country or territory code.\n\n- For US or Canada, the value must be a valid US state or Canadian province code.\n- For Vietnam (VN), the value must be a valid province code (for example, VN-44).\n- If the country or territory is Ireland, the StateProvinceCode must contain the county.\n"
+            "description": "State of the Ultimate consignee.  Applicable for EEI form only.  Required for US, Canada, and Vietnam (VN).\n\nThe length of the postal code depends on the country or territory code.\n                      \n- For US or Canada, the value must be a valid US state or Canadian province code.\n- For Vietnam (VN), the value must be a valid province code (for example, VN-44).\n- If the country or territory is Ireland, the StateProvinceCode must contain the county.\n"
           },
           "Town": {
             "maximum": 1,
@@ -117804,7 +117804,7 @@
             "description": "General description of the goods being shipped. It is required for master shipment."
           },
           "ShipmentType": {
-            "description": "Consolidated shipment types.\n\nValid values:\n- TRADEDIRECTAIR =  TradeDirect Air - consolidation, custom clearance, deconsolidation and delivery to multiple addresses \n                    within destination country, with Airport-to-door or door-to-door.\n\n- TRADEDIRECTOCEAN = TradeDirect Ocean - consolidation, ocean transportation, customs clearance, deconsolidation and delivery \n                     to multiple addresses within a destination country, with port-to-door and door-to-door service from shipper to consignee. Available from more than 70 ports.\n\n- TRADEDIRECTCROSSBORDER = TradeDirect CrossBoarder - consolidation, customs clearance, deconsolidation and delivery to multiple addresses\n                           within the destination country, with door-to-door service across North American borders.                \n",
+            "description": "Consolidated shipment types.\n\nValid values:\n- TRADEDIRECTAIR =  TradeDirect Air - consolidation, custom clearance, deconsolidation and delivery to multiple addresses \n                    within destination country, with Airport-to-door or door-to-door.\n                    \n- TRADEDIRECTOCEAN = TradeDirect Ocean - consolidation, ocean transportation, customs clearance, deconsolidation and delivery \n                     to multiple addresses within a destination country, with port-to-door and door-to-door service from shipper to consignee. Available from more than 70 ports.\n                     \n- TRADEDIRECTCROSSBORDER = TradeDirect CrossBoarder - consolidation, customs clearance, deconsolidation and delivery to multiple addresses\n                           within the destination country, with door-to-door service across North American borders.                \n",
             "$ref": "#/components/schemas/ShipmentTradeDirectShipmentType"
           },
           "CurrencyCode": {
@@ -118045,7 +118045,7 @@
         "type": "object",
         "properties": {
           "TermsOfShipment": {
-            "description": "The terms of sale for the invoice.\n\n Valid values:\n\n- CFR =\tCost and Freight\n- CIF =\tCost Insurance and Freight\n- CIP =\tCarriage and Insurance Paid\n- CPT =\tCarriage Paid To\n- DAF =\tDelivered at Frontier\n- DAP =\tDelivered at Place\n- DAT =\tDelivered at Terminal\n- DDP =\tDelivery Duty Paid\n- DDU =\tDelivery Duty Unpaid\n- DEQ =\tDelivered Ex Quay\n- DES =\tDelivered Ex Ship\n- EXW =\tEx Works\n- FAS =\tFree Alongside Ship\n- FCA =\tFree Carrier\n- FOB =\tFree On Board  \n",
+            "description": "The terms of sale for the invoice.\n\n Valid values:\n \n- CFR =\tCost and Freight\n- CIF =\tCost Insurance and Freight\n- CIP =\tCarriage and Insurance Paid\n- CPT =\tCarriage Paid To\n- DAF =\tDelivered at Frontier\n- DAP =\tDelivered at Place\n- DAT =\tDelivered at Terminal\n- DDP =\tDelivery Duty Paid\n- DDU =\tDelivery Duty Unpaid\n- DEQ =\tDelivered Ex Quay\n- DES =\tDelivered Ex Ship\n- EXW =\tEx Works\n- FAS =\tFree Alongside Ship\n- FCA =\tFree Carrier\n- FOB =\tFree On Board  \n",
             "$ref": "#/components/schemas/MasterTradeComplianceDetailsTermsOfShipment"
           },
           "ReasonForExport": {
@@ -118059,7 +118059,7 @@
             "description": "Additional comments to be included on the invoice."
           },
           "DeclarationStatement": {
-            "description": "The type of declaration statement. Can be invoice or USMCA.\n\n Valid values:\n\n- Invoice =\tInvoice declaration\n- USMCA = USMCA declaration\t\n",
+            "description": "The type of declaration statement. Can be invoice or USMCA.\n\n Valid values:\n \n- Invoice =\tInvoice declaration\n- USMCA = USMCA declaration\t\n",
             "$ref": "#/components/schemas/MasterTradeComplianceDetailsDeclarationStatement"
           }
         },
@@ -118090,7 +118090,7 @@
             "description": "Indicates the Presence/Absence of HazMat on the shipment."
           },
           "Type": {
-            "description": "The type of shipment.\n\n Valid values:\n\n- LTL \n- SMALLPACKAGE \n- MI\n",
+            "description": "The type of shipment.\n\n Valid values:\n \n- LTL \n- SMALLPACKAGE \n- MI\n",
             "$ref": "#/components/schemas/TradeDirectChildType"
           },
           "Product": {
@@ -123204,7 +123204,7 @@
           "TRADEDIRECTCROSSBORDER"
         ],
         "type": "string",
-        "description": "Consolidated shipment types.\n\nValid values:\n- TRADEDIRECTAIR =  TradeDirect Air - consolidation, custom clearance, deconsolidation and delivery to multiple addresses \n                    within destination country, with Airport-to-door or door-to-door.\n\n- TRADEDIRECTOCEAN = TradeDirect Ocean - consolidation, ocean transportation, customs clearance, deconsolidation and delivery \n                     to multiple addresses within a destination country, with port-to-door and door-to-door service from shipper to consignee. Available from more than 70 ports.\n\n- TRADEDIRECTCROSSBORDER = TradeDirect CrossBoarder - consolidation, customs clearance, deconsolidation and delivery to multiple addresses\n                           within the destination country, with door-to-door service across North American borders.                \n",
+        "description": "Consolidated shipment types.\n\nValid values:\n- TRADEDIRECTAIR =  TradeDirect Air - consolidation, custom clearance, deconsolidation and delivery to multiple addresses \n                    within destination country, with Airport-to-door or door-to-door.\n                    \n- TRADEDIRECTOCEAN = TradeDirect Ocean - consolidation, ocean transportation, customs clearance, deconsolidation and delivery \n                     to multiple addresses within a destination country, with port-to-door and door-to-door service from shipper to consignee. Available from more than 70 ports.\n                     \n- TRADEDIRECTCROSSBORDER = TradeDirect CrossBoarder - consolidation, customs clearance, deconsolidation and delivery to multiple addresses\n                           within the destination country, with door-to-door service across North American borders.                \n",
         "x-ms-enum": {
           "name": "ShipmentTradeDirectShipmentType",
           "modelAsString": false,
@@ -123252,7 +123252,7 @@
           "FOB"
         ],
         "type": "string",
-        "description": "The terms of sale for the invoice.\n\n Valid values:\n\n- CFR =\tCost and Freight\n- CIF =\tCost Insurance and Freight\n- CIP =\tCarriage and Insurance Paid\n- CPT =\tCarriage Paid To\n- DAF =\tDelivered at Frontier\n- DAP =\tDelivered at Place\n- DAT =\tDelivered at Terminal\n- DDP =\tDelivery Duty Paid\n- DDU =\tDelivery Duty Unpaid\n- DEQ =\tDelivered Ex Quay\n- DES =\tDelivered Ex Ship\n- EXW =\tEx Works\n- FAS =\tFree Alongside Ship\n- FCA =\tFree Carrier\n- FOB =\tFree On Board  \n",
+        "description": "The terms of sale for the invoice.\n\n Valid values:\n \n- CFR =\tCost and Freight\n- CIF =\tCost Insurance and Freight\n- CIP =\tCarriage and Insurance Paid\n- CPT =\tCarriage Paid To\n- DAF =\tDelivered at Frontier\n- DAP =\tDelivered at Place\n- DAT =\tDelivered at Terminal\n- DDP =\tDelivery Duty Paid\n- DDU =\tDelivery Duty Unpaid\n- DEQ =\tDelivered Ex Quay\n- DES =\tDelivered Ex Ship\n- EXW =\tEx Works\n- FAS =\tFree Alongside Ship\n- FCA =\tFree Carrier\n- FOB =\tFree On Board  \n",
         "example": "FOB",
         "x-ms-enum": {
           "name": "MasterTradeComplianceDetailsTermsOfShipment",
@@ -123327,7 +123327,7 @@
           "USMCA"
         ],
         "type": "string",
-        "description": "The type of declaration statement. Can be invoice or USMCA.\n\n Valid values:\n\n- Invoice =\tInvoice declaration\n- USMCA = USMCA declaration\t\n",
+        "description": "The type of declaration statement. Can be invoice or USMCA.\n\n Valid values:\n \n- Invoice =\tInvoice declaration\n- USMCA = USMCA declaration\t\n",
         "x-ms-enum": {
           "name": "MasterTradeComplianceDetailsDeclarationStatement",
           "modelAsString": false,
@@ -123346,7 +123346,7 @@
           "MI"
         ],
         "type": "string",
-        "description": "The type of shipment.\n\n Valid values:\n\n- LTL \n- SMALLPACKAGE \n- MI\n",
+        "description": "The type of shipment.\n\n Valid values:\n \n- LTL \n- SMALLPACKAGE \n- MI\n",
         "x-ms-enum": {
           "name": "TradeDirectChildType",
           "modelAsString": false,

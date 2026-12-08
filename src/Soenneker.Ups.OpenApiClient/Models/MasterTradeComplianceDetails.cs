@@ -40,7 +40,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
         public string Comments { get => _explicitNullValueComments; set { _explicitNullValueComments = value; AdditionalData?.Remove("Comments"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("Comments"); else _explicitNullProperties?.Remove("Comments"); } }
         private string _explicitNullValueComments = default!;
 #endif
-        /// <summary>The type of declaration statement. Can be invoice or USMCA. Valid values:- Invoice =Invoice declaration- USMCA = USMCA declaration</summary>
+        /// <summary>The type of declaration statement. Can be invoice or USMCA. Valid values: - Invoice =Invoice declaration- USMCA = USMCA declaration</summary>
         public global::Soenneker.Ups.OpenApiClient.Models.MasterTradeComplianceDetailsDeclarationStatement? DeclarationStatement { get => _explicitNullValueDeclarationStatement; set { _explicitNullValueDeclarationStatement = value; AdditionalData?.Remove("DeclarationStatement"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("DeclarationStatement"); else _explicitNullProperties?.Remove("DeclarationStatement"); } }
         private global::Soenneker.Ups.OpenApiClient.Models.MasterTradeComplianceDetailsDeclarationStatement? _explicitNullValueDeclarationStatement = default!;
         /// <summary>The reason for export to go on the invoice.</summary>
@@ -53,7 +53,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
         public string ReasonForExport { get => _explicitNullValueReasonForExport; set { _explicitNullValueReasonForExport = value; AdditionalData?.Remove("ReasonForExport"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ReasonForExport"); else _explicitNullProperties?.Remove("ReasonForExport"); } }
         private string _explicitNullValueReasonForExport = default!;
 #endif
-        /// <summary>The terms of sale for the invoice. Valid values:- CFR =Cost and Freight- CIF =Cost Insurance and Freight- CIP =Carriage and Insurance Paid- CPT =Carriage Paid To- DAF =Delivered at Frontier- DAP =Delivered at Place- DAT =Delivered at Terminal- DDP =Delivery Duty Paid- DDU =Delivery Duty Unpaid- DEQ =Delivered Ex Quay- DES =Delivered Ex Ship- EXW =Ex Works- FAS =Free Alongside Ship- FCA =Free Carrier- FOB =Free On Board  </summary>
+        /// <summary>The terms of sale for the invoice. Valid values: - CFR =Cost and Freight- CIF =Cost Insurance and Freight- CIP =Carriage and Insurance Paid- CPT =Carriage Paid To- DAF =Delivered at Frontier- DAP =Delivered at Place- DAT =Delivered at Terminal- DDP =Delivery Duty Paid- DDU =Delivery Duty Unpaid- DEQ =Delivered Ex Quay- DES =Delivered Ex Ship- EXW =Ex Works- FAS =Free Alongside Ship- FCA =Free Carrier- FOB =Free On Board  </summary>
         public global::Soenneker.Ups.OpenApiClient.Models.MasterTradeComplianceDetailsTermsOfShipment? TermsOfShipment { get => _explicitNullValueTermsOfShipment; set { _explicitNullValueTermsOfShipment = value; AdditionalData?.Remove("TermsOfShipment"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("TermsOfShipment"); else _explicitNullProperties?.Remove("TermsOfShipment"); } }
         private global::Soenneker.Ups.OpenApiClient.Models.MasterTradeComplianceDetailsTermsOfShipment? _explicitNullValueTermsOfShipment = default!;
         /// <summary>
