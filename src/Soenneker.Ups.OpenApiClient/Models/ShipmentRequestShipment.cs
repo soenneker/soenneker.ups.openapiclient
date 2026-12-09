@@ -32,6 +32,8 @@ namespace Soenneker.Ups.OpenApiClient.Models
             else if (parseNode.GetChildNode("DGSignatoryInfo") is { } nullNodeDGSignatoryInfo && nullNodeDGSignatoryInfo.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DGSignatoryInfo = null;
             if (parseNode.GetChildNode("DocumentsOnlyIndicator") is null) { _explicitNullValueDocumentsOnlyIndicator = default!; _explicitNullProperties?.Remove("DocumentsOnlyIndicator"); }
             else if (parseNode.GetChildNode("DocumentsOnlyIndicator") is { } nullNodeDocumentsOnlyIndicator && nullNodeDocumentsOnlyIndicator.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DocumentsOnlyIndicator = null;
+            if (parseNode.GetChildNode("EuDeMinimisIndicator") is null) { _explicitNullValueEuDeMinimisIndicator = default!; _explicitNullProperties?.Remove("EuDeMinimisIndicator"); }
+            else if (parseNode.GetChildNode("EuDeMinimisIndicator") is { } nullNodeEuDeMinimisIndicator && nullNodeEuDeMinimisIndicator.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EuDeMinimisIndicator = null;
             if (parseNode.GetChildNode("FreightShipmentInformation") is null) { _explicitNullValueFreightShipmentInformation = default!; _explicitNullProperties?.Remove("FreightShipmentInformation"); }
             else if (parseNode.GetChildNode("FreightShipmentInformation") is { } nullNodeFreightShipmentInformation && nullNodeFreightShipmentInformation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FreightShipmentInformation = null;
             if (parseNode.GetChildNode("FRSPaymentInformation") is null) { _explicitNullValueFRSPaymentInformation = default!; _explicitNullProperties?.Remove("FRSPaymentInformation"); }
@@ -185,6 +187,16 @@ namespace Soenneker.Ups.OpenApiClient.Models
 #else
         public string DocumentsOnlyIndicator { get => _explicitNullValueDocumentsOnlyIndicator; set { _explicitNullValueDocumentsOnlyIndicator = value; AdditionalData?.Remove("DocumentsOnlyIndicator"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("DocumentsOnlyIndicator"); else _explicitNullProperties?.Remove("DocumentsOnlyIndicator"); } }
         private string _explicitNullValueDocumentsOnlyIndicator = default!;
+#endif
+        /// <summary>Presence/Absence Indicator. Any value inside is ignored. Presence indicates the shipment value is less than or equal to 150 EUR. Absence indicates the shipment value is greater than 150 EUR. Applicable only for EU Inbound shipments.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EuDeMinimisIndicator { get => _explicitNullValueEuDeMinimisIndicator; set { _explicitNullValueEuDeMinimisIndicator = value; AdditionalData?.Remove("EuDeMinimisIndicator"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("EuDeMinimisIndicator"); else _explicitNullProperties?.Remove("EuDeMinimisIndicator"); } }
+        private string? _explicitNullValueEuDeMinimisIndicator = default!;
+#nullable restore
+#else
+        public string EuDeMinimisIndicator { get => _explicitNullValueEuDeMinimisIndicator; set { _explicitNullValueEuDeMinimisIndicator = value; AdditionalData?.Remove("EuDeMinimisIndicator"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("EuDeMinimisIndicator"); else _explicitNullProperties?.Remove("EuDeMinimisIndicator"); } }
+        private string _explicitNullValueEuDeMinimisIndicator = default!;
 #endif
         /// <summary>Container to hold Freight Shipment information.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -609,7 +621,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(47)
+            return new Dictionary<string, Action<IParseNode>>(48)
             {
                 { "AlternateDeliveryAddress", n => { AlternateDeliveryAddress = n.GetObjectValue<global::Soenneker.Ups.OpenApiClient.Models.ShippingShipmentAlternateDeliveryAddress>(global::Soenneker.Ups.OpenApiClient.Models.ShippingShipmentAlternateDeliveryAddress.CreateFromDiscriminatorValue); } },
                 { "ConsigneeType", n => { ConsigneeType = n.GetStringValue(); } },
@@ -618,6 +630,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
                 { "DGSignatoryInfo", n => { DGSignatoryInfo = n.GetObjectValue<global::Soenneker.Ups.OpenApiClient.Models.ShipmentDgSignatoryInfo>(global::Soenneker.Ups.OpenApiClient.Models.ShipmentDgSignatoryInfo.CreateFromDiscriminatorValue); } },
                 { "Description", n => { Description = n.GetStringValue(); } },
                 { "DocumentsOnlyIndicator", n => { DocumentsOnlyIndicator = n.GetStringValue(); } },
+                { "EuDeMinimisIndicator", n => { EuDeMinimisIndicator = n.GetStringValue(); } },
                 { "FRSPaymentInformation", n => { FRSPaymentInformation = n.GetObjectValue<global::Soenneker.Ups.OpenApiClient.Models.ShippingShipmentFrsPaymentInformation>(global::Soenneker.Ups.OpenApiClient.Models.ShippingShipmentFrsPaymentInformation.CreateFromDiscriminatorValue); } },
                 { "FreightShipmentInformation", n => { FreightShipmentInformation = n.GetObjectValue<global::Soenneker.Ups.OpenApiClient.Models.ShippingShipmentFreightShipmentInformation>(global::Soenneker.Ups.OpenApiClient.Models.ShippingShipmentFreightShipmentInformation.CreateFromDiscriminatorValue); } },
                 { "GlobalTaxInformation", n => { GlobalTaxInformation = n.GetObjectValue<global::Soenneker.Ups.OpenApiClient.Models.ShipmentGlobalTaxInformation>(global::Soenneker.Ups.OpenApiClient.Models.ShipmentGlobalTaxInformation.CreateFromDiscriminatorValue); } },
@@ -674,6 +687,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
             writer.WriteStringValue("Description", Description);
             writer.WriteObjectValue<global::Soenneker.Ups.OpenApiClient.Models.ShipmentDgSignatoryInfo>("DGSignatoryInfo", DGSignatoryInfo);
             writer.WriteStringValue("DocumentsOnlyIndicator", DocumentsOnlyIndicator);
+            writer.WriteStringValue("EuDeMinimisIndicator", EuDeMinimisIndicator);
             writer.WriteObjectValue<global::Soenneker.Ups.OpenApiClient.Models.ShippingShipmentFreightShipmentInformation>("FreightShipmentInformation", FreightShipmentInformation);
             writer.WriteObjectValue<global::Soenneker.Ups.OpenApiClient.Models.ShippingShipmentFrsPaymentInformation>("FRSPaymentInformation", FRSPaymentInformation);
             writer.WriteObjectValue<global::Soenneker.Ups.OpenApiClient.Models.ShipmentGlobalTaxInformation>("GlobalTaxInformation", GlobalTaxInformation);

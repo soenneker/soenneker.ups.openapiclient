@@ -113221,6 +113221,12 @@
             "description": "Code that indicates how shipping charges will be paid.\n\n| Code  | Name                | Description:                                                              |\n| :--:  | :--                 | :--                                                                       |\n| CAF   | Cost And Freight    | Shipper pays to point of import, conignee pays balance.                   |\n| COL   | Freight Collect     | Consignee (with valid UPS account) pays all shipping charges              |\n| DDP   | Delivered Duty Paid | Shipper pays shipping and duty, consignee pays the Value Added Tax (VAT)  |\n| FOB   | Free On Board       | Shipper pays to point to export, consignee pays balance                   |\n| PRE   | Prepaid             | Shipper pays all shipping charges                                         |\n| SDT   | Free Domicile       | Child Shipper pays for shipping, duities and taxes                        |\n",
             "$ref": "#/components/schemas/ShipmentWorldEaseMasterShipmentChgType"
           },
+          "MovementType": {
+            "maxLength": 2,
+            "minLength": 2,
+            "type": "string",
+            "description": "Identifies whether the World Ease master consolidation is a Single Country movement or a Multi-Country movement. This value is used to determine and validate the allowable destination countries for child shipments within the master consolidation. Applicable only for EU Inbound shipments. Identifies whether the World Ease master consolidation is a Single Country movement or a Multi-Country movement. This value is used to determine and validate the allowable destination countries for child shipments within the master consolidation. Applicable only for EU Inbound shipments. \u003Cbr/\u003EValid values \u003Cbr/\u003E01 - Single Country movement \u003Cbr/\u003E02 - Multi-Country movement"
+          },
           "VendorCollectIDNumberExemptIndicator": {
             "type": "string",
             "description": "This field indicates if VendorCollectIDTypeCode and VendorCollectIDNumber should be exempt from validation. \u00220\u0022 indicates VendorCollectIDTypeCode and VendorCollectIDNumber fields are required."
@@ -113339,6 +113345,11 @@
             "maximum": 1,
             "type": "string",
             "description": "Goods Not In Free Circulation indicator.  This is an empty tag, any value inside is ignored. This indicator is invalid for a package type of UPS Letter and DocumentsOnly."
+          },
+          "EuDeMinimisIndicator": {
+            "maximum": 1,
+            "type": "string",
+            "description": "Presence/Absence Indicator. Any value inside is ignored. Presence indicates the shipment value is less than or equal to 150 EUR. Absence indicates the shipment value is greater than 150 EUR. Applicable only for EU Inbound shipments."
           },
           "PromotionalDiscountInformation": {
             "$ref": "#/components/schemas/ShippingShipmentPromotionalDiscountInformation"

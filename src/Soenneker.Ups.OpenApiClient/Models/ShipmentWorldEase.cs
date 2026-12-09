@@ -30,6 +30,8 @@ namespace Soenneker.Ups.OpenApiClient.Models
             else if (parseNode.GetChildNode("MasterHasDocBox") is { } nullNodeMasterHasDocBox && nullNodeMasterHasDocBox.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MasterHasDocBox = null;
             if (parseNode.GetChildNode("MasterShipmentChgType") is null) { _explicitNullValueMasterShipmentChgType = default!; _explicitNullProperties?.Remove("MasterShipmentChgType"); }
             else if (parseNode.GetChildNode("MasterShipmentChgType") is { } nullNodeMasterShipmentChgType && nullNodeMasterShipmentChgType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MasterShipmentChgType = null;
+            if (parseNode.GetChildNode("MovementType") is null) { _explicitNullValueMovementType = default!; _explicitNullProperties?.Remove("MovementType"); }
+            else if (parseNode.GetChildNode("MovementType") is { } nullNodeMovementType && nullNodeMovementType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MovementType = null;
             if (parseNode.GetChildNode("PortOfEntry") is null) { _explicitNullValuePortOfEntry = default!; _explicitNullProperties?.Remove("PortOfEntry"); }
             else if (parseNode.GetChildNode("PortOfEntry") is { } nullNodePortOfEntry && nullNodePortOfEntry.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PortOfEntry = null;
             if (parseNode.GetChildNode("VendorCollectIDNumberExemptIndicator") is null) { _explicitNullValueVendorCollectIDNumberExemptIndicator = default!; _explicitNullProperties?.Remove("VendorCollectIDNumberExemptIndicator"); }
@@ -91,6 +93,16 @@ namespace Soenneker.Ups.OpenApiClient.Models
         /// <summary>Code that indicates how shipping charges will be paid.| Code  | Name                | Description:                                                              || :--:  | :--                 | :--                                                                       || CAF   | Cost And Freight    | Shipper pays to point of import, conignee pays balance.                   || COL   | Freight Collect     | Consignee (with valid UPS account) pays all shipping charges              || DDP   | Delivered Duty Paid | Shipper pays shipping and duty, consignee pays the Value Added Tax (VAT)  || FOB   | Free On Board       | Shipper pays to point to export, consignee pays balance                   || PRE   | Prepaid             | Shipper pays all shipping charges                                         || SDT   | Free Domicile       | Child Shipper pays for shipping, duities and taxes                        |</summary>
         public global::Soenneker.Ups.OpenApiClient.Models.ShipmentWorldEaseMasterShipmentChgType? MasterShipmentChgType { get => _explicitNullValueMasterShipmentChgType; set { _explicitNullValueMasterShipmentChgType = value; AdditionalData?.Remove("MasterShipmentChgType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("MasterShipmentChgType"); else _explicitNullProperties?.Remove("MasterShipmentChgType"); } }
         private global::Soenneker.Ups.OpenApiClient.Models.ShipmentWorldEaseMasterShipmentChgType? _explicitNullValueMasterShipmentChgType = default!;
+        /// <summary>Identifies whether the World Ease master consolidation is a Single Country movement or a Multi-Country movement. This value is used to determine and validate the allowable destination countries for child shipments within the master consolidation. Applicable only for EU Inbound shipments. Identifies whether the World Ease master consolidation is a Single Country movement or a Multi-Country movement. This value is used to determine and validate the allowable destination countries for child shipments within the master consolidation. Applicable only for EU Inbound shipments. &lt;br/&gt;Valid values &lt;br/&gt;01 - Single Country movement &lt;br/&gt;02 - Multi-Country movement</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? MovementType { get => _explicitNullValueMovementType; set { _explicitNullValueMovementType = value; AdditionalData?.Remove("MovementType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("MovementType"); else _explicitNullProperties?.Remove("MovementType"); } }
+        private string? _explicitNullValueMovementType = default!;
+#nullable restore
+#else
+        public string MovementType { get => _explicitNullValueMovementType; set { _explicitNullValueMovementType = value; AdditionalData?.Remove("MovementType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("MovementType"); else _explicitNullProperties?.Remove("MovementType"); } }
+        private string _explicitNullValueMovementType = default!;
+#endif
         /// <summary>Container for port of entry details</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -134,7 +146,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "DestinationCountryCode", n => { DestinationCountryCode = n.GetStringValue(); } },
                 { "DestinationPostalCode", n => { DestinationPostalCode = n.GetStringValue(); } },
@@ -142,6 +154,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
                 { "MasterEUConsolidationIndicator", n => { MasterEUConsolidationIndicator = n.GetStringValue(); } },
                 { "MasterHasDocBox", n => { MasterHasDocBox = n.GetStringValue(); } },
                 { "MasterShipmentChgType", n => { var parsed = n.GetEnumValue<global::Soenneker.Ups.OpenApiClient.Models.ShipmentWorldEaseMasterShipmentChgType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueMasterShipmentChgType = default; _explicitNullProperties?.Remove("MasterShipmentChgType"); AdditionalData["MasterShipmentChgType"] = unknown; } else { MasterShipmentChgType = parsed; AdditionalData.Remove("MasterShipmentChgType"); } } },
+                { "MovementType", n => { MovementType = n.GetStringValue(); } },
                 { "PortOfEntry", n => { PortOfEntry = n.GetObjectValue<global::Soenneker.Ups.OpenApiClient.Models.ShipmentWorldEasePortOfEntry>(global::Soenneker.Ups.OpenApiClient.Models.ShipmentWorldEasePortOfEntry.CreateFromDiscriminatorValue); } },
                 { "VendorCollectIDNumberExemptIndicator", n => { VendorCollectIDNumberExemptIndicator = n.GetStringValue(); } },
             };
@@ -159,6 +172,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
             writer.WriteStringValue("MasterEUConsolidationIndicator", MasterEUConsolidationIndicator);
             writer.WriteStringValue("MasterHasDocBox", MasterHasDocBox);
             writer.WriteEnumValue<global::Soenneker.Ups.OpenApiClient.Models.ShipmentWorldEaseMasterShipmentChgType>("MasterShipmentChgType", MasterShipmentChgType);
+            writer.WriteStringValue("MovementType", MovementType);
             writer.WriteObjectValue<global::Soenneker.Ups.OpenApiClient.Models.ShipmentWorldEasePortOfEntry>("PortOfEntry", PortOfEntry);
             writer.WriteStringValue("VendorCollectIDNumberExemptIndicator", VendorCollectIDNumberExemptIndicator);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
