@@ -75,7 +75,7 @@ namespace Soenneker.Ups.OpenApiClient.PickupAPI.Pickups.Item.StatusHistory
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Ups.OpenApiClient.PickupAPI.Pickups.Item.StatusHistory.StatusHistoryRequestBuilder.StatusHistoryRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.GET, global::Soenneker.OpenApi.Generated.OpenApiServiceRoutes.Resolve(UrlTemplate, RequestAdapter.BaseUrl, "https://api.lynkup.com/pickup/v1", "/Pickup-API/pickups/{pickupId}/status-history", PathParameters.ContainsKey("request-raw-url")), PathParameters);
+            var requestInfo = new RequestInformation(Method.GET, global::Soenneker.OpenApi.Generated.OpenApiServiceRoutes.Resolve(UrlTemplate, RequestAdapter.BaseUrl, "https://onlinetools.ups.com/api/digital/pickup/v1", "/Pickup-API/pickups/{pickupId}/status-history", PathParameters.ContainsKey("request-raw-url")), PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;

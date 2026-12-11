@@ -75,7 +75,7 @@ namespace Soenneker.Ups.OpenApiClient.ShippingOrderAPI.Shipments.Item.StatusHist
         public RequestInformation ToGetRequestInformation(Action<RequestConfiguration<global::Soenneker.Ups.OpenApiClient.ShippingOrderAPI.Shipments.Item.StatusHistory.StatusHistoryRequestBuilder.StatusHistoryRequestBuilderGetQueryParameters>> requestConfiguration = default)
         {
 #endif
-            var requestInfo = new RequestInformation(Method.GET, global::Soenneker.OpenApi.Generated.OpenApiServiceRoutes.Resolve(UrlTemplate, RequestAdapter.BaseUrl, "https://api.lynkup.com/shipping/v1", "/Shipping-Order-API/shipments/{shipmentId}/status-history", PathParameters.ContainsKey("request-raw-url")), PathParameters);
+            var requestInfo = new RequestInformation(Method.GET, global::Soenneker.OpenApi.Generated.OpenApiServiceRoutes.Resolve(UrlTemplate, RequestAdapter.BaseUrl, "https://onlinetools.ups.com/api/digital/shipping/v1", "/Shipping-Order-API/shipments/{shipmentId}/status-history", PathParameters.ContainsKey("request-raw-url")), PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
             return requestInfo;

@@ -2020,8 +2020,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/delivery/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/delivery/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -2176,8 +2176,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/delivery/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/delivery/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -3114,8 +3114,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/delivery/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/delivery/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -3194,8 +3194,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/delivery/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/delivery/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -3334,8 +3334,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/delivery/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/delivery/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -3504,8 +3504,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/delivery/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/delivery/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -3619,8 +3619,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/delivery/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/delivery/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -3746,8 +3746,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/delivery/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/delivery/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -3831,8 +3831,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/delivery/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/delivery/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -6582,11 +6582,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/api/eligibility/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/eligibility/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -7069,11 +7070,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/api/eligibility/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/eligibility/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -7323,11 +7325,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/api/eligibility/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/eligibility/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -31480,11 +31483,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -31670,11 +31674,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -31904,11 +31909,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -32162,11 +32168,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -32695,11 +32702,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -32947,11 +32955,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -33360,11 +33369,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -33748,11 +33758,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -34004,11 +34015,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -34344,11 +34356,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -34675,11 +34688,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -35091,11 +35105,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -35401,11 +35416,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -35633,11 +35649,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -35892,11 +35909,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -36769,11 +36787,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/location/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -37259,11 +37278,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/lynk/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/lynk/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -37490,11 +37510,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/lynk/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/lynk/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -37792,8 +37813,8 @@
         "security": [ ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/workflow/v1",
-            "description": "Lynkup Workflow API"
+            "url": "https://onlinetools.ups.com/api/digital/workflow/v1",
+            "description": "Production"
           }
         ]
       }
@@ -40089,11 +40110,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/pickup/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/pickup/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -40535,11 +40557,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/pickup/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/pickup/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -41221,11 +41244,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/pickup/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/pickup/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -41552,11 +41576,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/pickup/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/pickup/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -41840,11 +41865,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/pickup/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/pickup/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -42267,11 +42293,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/pickup/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/pickup/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -42456,11 +42483,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/pickup/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/pickup/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -42869,11 +42897,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/pickup/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/pickup/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -43144,11 +43173,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/pickup/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/pickup/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -48074,11 +48104,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/rate/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/rate/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -49592,11 +49623,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/returns/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/returns/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -50073,11 +50105,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/returns/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/returns/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -50527,11 +50560,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/returns/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/returns/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v1"
                 ]
@@ -51207,8 +51241,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/shipping/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/shipping/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -51306,8 +51340,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/shipping/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/shipping/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -52195,8 +52229,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/shipping/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/shipping/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -52275,8 +52309,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/shipping/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/shipping/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -52513,8 +52547,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/shipping/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/shipping/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -52736,8 +52770,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/shipping/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/shipping/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -52847,8 +52881,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/shipping/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/shipping/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -52970,8 +53004,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/shipping/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/shipping/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -53059,8 +53093,8 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/shipping/{version}",
-            "description": "URL for OAuth based authentication that can be used for any environment (production, staging, product test) via hosts file.",
+            "url": "https://onlinetools.ups.com/api/digital/shipping/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v1",
@@ -57628,11 +57662,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/tracker/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/tracker/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v2",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v2"
                 ]
@@ -57969,11 +58004,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/tracker/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/tracker/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v2",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v2"
                 ]
@@ -58259,11 +58295,12 @@
         ],
         "servers": [
           {
-            "url": "https://api.lynkup.com/tracker/{version}",
-            "description": "Integration hub Production OAuth.",
+            "url": "https://onlinetools.ups.com/api/digital/tracker/{version}",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v2",
+                "description": "Denotes which version of the API to be called as new features are released.",
                 "enum": [
                   "v2"
                 ]
@@ -174585,7 +174622,7 @@
         "description": "Find your Client ID and Secret on your app info page. \n  1. Select \"Try It\" \n  2. In the Security section enter your Client ID and Secret \n  3. Select \"Request Token\"\n  4. Enter any additional information in the Body and Parameters sections\n  5. Select \"Send\" to execute your API request\"\n",
         "flows": {
           "clientCredentials": {
-            "tokenUrl": "https://api.lynkup.com/ent-services/security/v1/oauth/token",
+            "tokenUrl": "https://onlinetools.ups.com/security/v1/oauth/token",
             "scopes": { },
             "x-tokenEndpointAuthMethod": "client_secret_basic"
           }
@@ -174628,7 +174665,7 @@
         "type": "oauth2",
         "flows": {
           "clientCredentials": {
-            "tokenUrl": "https://api.lynkup.com/ent-services/security/v1/oauth/token",
+            "tokenUrl": "https://onlinetools.ups.com/security/v1/oauth/token",
             "scopes": { },
             "x-tokenEndpointAuthMethod": "client_secret_basic"
           }
@@ -174698,7 +174735,7 @@
         "type": "oauth2",
         "flows": {
           "clientCredentials": {
-            "tokenUrl": "https://api.lynkup.com/ent-services/security/v1/oauth/token",
+            "tokenUrl": "https://onlinetools.ups.com/security/v1/oauth/token",
             "scopes": { },
             "x-tokenEndpointAuthMethod": "client_secret_basic"
           }
@@ -174719,7 +174756,7 @@
         "type": "oauth2",
         "flows": {
           "clientCredentials": {
-            "tokenUrl": "https://api.lynkup.com/ent-services/security/v1/oauth/token",
+            "tokenUrl": "https://onlinetools.ups.com/security/v1/oauth/token",
             "scopes": { },
             "x-tokenEndpointAuthMethod": "client_secret_basic"
           }
@@ -174730,7 +174767,7 @@
         "description": "Find your Client ID and Secret on your app info page. <br/> \n 1. Select \\\\\\\"Try It\\\\\\\" <br/>  \n 2. In the Security section enter your Client ID and Secret.<br/> \n 3. Select \\\\\\\"Request Token\\\\\\\"<br/> \n 4. Enter any additional information in the Body and Parameters sections.<br> \n 5. Select \\\\\\\"Send\\\\\\\" to execute your API request\n",
         "flows": {
           "clientCredentials": {
-            "tokenUrl": "https://api.lynkup.com/ent-services/security/v1/oauth/token",
+            "tokenUrl": "https://onlinetools.ups.com/security/v1/oauth/token",
             "scopes": { },
             "x-tokenEndpointAuthMethod": "client_secret_basic"
           }
@@ -174792,7 +174829,7 @@
         "type": "oauth2",
         "flows": {
           "clientCredentials": {
-            "tokenUrl": "https://api.lynkup.com/ent-services/security/v1/oauth/token",
+            "tokenUrl": "https://onlinetools.ups.com/security/v1/oauth/token",
             "scopes": { },
             "x-tokenEndpointAuthMethod": "client_secret_basic"
           }
@@ -174891,7 +174928,7 @@
         "type": "oauth2",
         "flows": {
           "clientCredentials": {
-            "tokenUrl": "https://api.lynkup.com/ent-services/security/v1/oauth/token",
+            "tokenUrl": "https://onlinetools.ups.com/security/v1/oauth/token",
             "scopes": { },
             "x-tokenEndpointAuthMethod": "client_secret_basic"
           }
@@ -174912,7 +174949,7 @@
         "type": "oauth2",
         "flows": {
           "clientCredentials": {
-            "tokenUrl": "https://api.lynkup.com/ent-services/security/v1/oauth/token",
+            "tokenUrl": "https://onlinetools.ups.com/security/v1/oauth/token",
             "scopes": { },
             "x-tokenEndpointAuthMethod": "client_secret_basic"
           }
@@ -174922,7 +174959,7 @@
         "type": "oauth2",
         "flows": {
           "clientCredentials": {
-            "tokenUrl": "https://api.lynkup.com/ent-services/security/v1/oauth/token",
+            "tokenUrl": "https://onlinetools.ups.com/security/v1/oauth/token",
             "scopes": { },
             "x-tokenEndpointAuthMethod": "client_secret_basic"
           }
@@ -174955,7 +174992,7 @@
         "description": "Find your Client ID and Secret on your app info page. \n  1. Select \"Try It\" \n  2. In the Security section enter your Client ID and Secret \n  3. Select \"Request Token\"\n  4. Enter any additional information in the Body and Parameters sections\n  5. Select \"Send\" to execute your API request\"\n",
         "flows": {
           "clientCredentials": {
-            "tokenUrl": "https://api.lynkup.com/ent-services/security/v1/oauth/token",
+            "tokenUrl": "https://onlinetools.ups.com/security/v1/oauth/token",
             "scopes": { },
             "x-tokenEndpointAuthMethod": "client_secret_basic"
           }
@@ -175010,7 +175047,7 @@
         "description": "Find your Client ID and Secret on your app info page.\n  1. Select \"Try It\"\n  2. In the Security section enter your Client ID and Secret\n  3. Select \"Request Token\"\n  4. Enter any additional information in the Body and Parameters sections\n  5. Select \"Send\" to execute your API request\"\n",
         "flows": {
           "clientCredentials": {
-            "tokenUrl": "https://api.lynkup.com/ent-services/security/v1/oauth/token",
+            "tokenUrl": "https://onlinetools.ups.com/security/v1/oauth/token",
             "scopes": { },
             "x-tokenEndpointAuthMethod": "client_secret_basic"
           }
@@ -175977,6 +176014,34 @@
     {
       "prefix": "Delivery-APIs",
       "metadata": {
+        "x-client-original-servers": [
+          {
+            "url": "https://onlinetools.ups.com/api/digital/delivery/{version}",
+            "description": "Production",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          },
+          {
+            "url": "https://wwwcie.ups.com/api/digital/delivery/{version}",
+            "description": "Customer Integration Environment",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          }
+        ],
         "x-client-unused-schemas": {
           "Feedback": {
             "type": "object",
@@ -177053,6 +177118,34 @@
     {
       "prefix": "Eligibility-APIs",
       "metadata": {
+        "x-client-original-servers": [
+          {
+            "url": "https://onlinetools.ups.com/api/digital/eligibility/{version}",
+            "description": "Production",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          },
+          {
+            "url": "https://wwwcie.ups.com/api/digital/eligibility/{version}",
+            "description": "Customer Integration Environment",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          }
+        ],
         "x-client-unused-schemas": {
           "TimingWindow": {
             "type": "object",
@@ -177798,6 +177891,34 @@
     {
       "prefix": "Location-API",
       "metadata": {
+        "x-client-original-servers": [
+          {
+            "url": "https://onlinetools.ups.com/api/digital/location/{version}",
+            "description": "Production",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          },
+          {
+            "url": "https://wwwcie.ups.com/api/digital/location/{version}",
+            "description": "Customer Integration Environment",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          }
+        ],
         "x-client-unused-schemas": {
           "AlternateLocationResponse": {
             "type": "array",
@@ -177917,6 +178038,34 @@
     {
       "prefix": "Lynks-APIs",
       "metadata": {
+        "x-client-original-servers": [
+          {
+            "url": "https://onlinetools.ups.com/api/digital/lynk/{version}",
+            "description": "Production",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          },
+          {
+            "url": "https://wwwcie.ups.com/api/digital/lynk/{version}",
+            "description": "Customer Integration Environment",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          }
+        ],
         "x-client-unused-schemas": {
           "LynkInstallRequestConfiguration": {
             "type": "object",
@@ -177932,6 +178081,16 @@
     {
       "prefix": "Lynkup-Workflow-Solutions-APIs",
       "metadata": {
+        "x-client-original-servers": [
+          {
+            "url": "https://onlinetools.ups.com/api/digital/workflow/v1",
+            "description": "Production"
+          },
+          {
+            "url": "https://wwwcie.ups.com/api/digital/workflow/v1",
+            "description": "Customer Integration Environment"
+          }
+        ],
         "x-client-unused-schemas": {
           "WorkflowRequest": {
             "type": "object"
@@ -178355,6 +178514,34 @@
     {
       "prefix": "Pickup-API",
       "metadata": {
+        "x-client-original-servers": [
+          {
+            "url": "https://onlinetools.ups.com/api/digital/pickup/{version}",
+            "description": "Production",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          },
+          {
+            "url": "https://wwwcie.ups.com/api/digital/pickup/{version}",
+            "description": "Customer Integration Environment",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          }
+        ],
         "x-client-unused-schemas": {
           "PickupTimeWindow": {
             "required": [
@@ -182335,6 +182522,34 @@
     {
       "prefix": "Rates-API",
       "metadata": {
+        "x-client-original-servers": [
+          {
+            "url": "https://onlinetools.ups.com/api/digital/rate/{version}",
+            "description": "Production",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          },
+          {
+            "url": "https://wwwcie.ups.com/api/digital/rate/{version}",
+            "description": "Customer Integration Environment",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          }
+        ],
         "x-client-unused-schemas": {
           "RatesRequestProposedProvidersItem": {
             "type": "object"
@@ -182467,6 +182682,34 @@
     {
       "prefix": "Returns-API",
       "metadata": {
+        "x-client-original-servers": [
+          {
+            "url": "https://onlinetools.ups.com/api/digital/returns/{version}",
+            "description": "Production",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          },
+          {
+            "url": "https://wwwcie.ups.com/api/digital/returns/{version}",
+            "description": "Customer Integration Environment",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          }
+        ],
         "x-client-unused-schemas": {
           "ExamplePayload": {
             "type": "object",
@@ -182478,6 +182721,34 @@
     {
       "prefix": "Returns-Invoice-API",
       "metadata": {
+        "x-client-original-servers": [
+          {
+            "url": "https://onlinetools.ups.com/api/digital/returns/{version}",
+            "description": "Production",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          },
+          {
+            "url": "https://wwwcie.ups.com/api/digital/returns/{version}",
+            "description": "Customer Integration Environment",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          }
+        ],
         "x-client-unused-schemas": {
           "ItemValueItemAttributes": {
             "type": "object",
@@ -182542,6 +182813,34 @@
     {
       "prefix": "Shipping-Order-API",
       "metadata": {
+        "x-client-original-servers": [
+          {
+            "url": "https://onlinetools.ups.com/api/digital/shipping/{version}",
+            "description": "Production",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          },
+          {
+            "url": "https://wwwcie.ups.com/api/digital/shipping/{version}",
+            "description": "Customer Integration Environment",
+            "variables": {
+              "version": {
+                "default": "v1",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v1"
+                ]
+              }
+            }
+          }
+        ],
         "x-client-unused-schemas": {
           "DeliveryTimeWindow": {
             "required": [
@@ -183613,6 +183912,34 @@
     {
       "prefix": "Tracker-API",
       "metadata": {
+        "x-client-original-servers": [
+          {
+            "url": "https://onlinetools.ups.com/api/digital/tracker/{version}",
+            "description": "Production",
+            "variables": {
+              "version": {
+                "default": "v2",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v2"
+                ]
+              }
+            }
+          },
+          {
+            "url": "https://wwwcie.ups.com/api/digital/tracker/{version}",
+            "description": "Customer Integration Environment",
+            "variables": {
+              "version": {
+                "default": "v2",
+                "description": "Denotes which version of the API to be called as new features are released.",
+                "enum": [
+                  "v2"
+                ]
+              }
+            }
+          }
+        ],
         "x-client-unused-schemas": {
           "Content": {
             "type": "array",
