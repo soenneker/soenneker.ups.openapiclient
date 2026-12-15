@@ -115917,6 +115917,20 @@
           },
           "DDSReferenceNumber": {
             "$ref": "#/components/schemas/Cn22ContentCn22DdsReferenceNumber"
+          },
+          "DDSExemptionCode": {
+            "maximum": 1,
+            "maxLength": 4,
+            "minLength": 4,
+            "type": "string",
+            "description": "CN22Content level EU Deforestation Regulation DDS exemption value. Not allowed when DDSReferenceNumber is provided. Valid Values are Y129, Y187, Y132, Y190, Y133, Y191, Y142, Y718, Y717, Y720, Y188, Y725, Y196 and Y141."
+          },
+          "DDSExemptionCodeOther": {
+            "maximum": 1,
+            "maxLength": 32,
+            "minLength": 1,
+            "type": "string",
+            "description": "Free-text EU Deforestation Regulation (EUDR) exemption details. This field is required only when neither a DDSReferenceNumber nor a valid ExemptionCode is provided. Should be alphanumeric."
           }
         },
         "description": "Container for CN22 content.  Required if the CN22 form container is present. \nNote: The maximum number of goods printed on the CN22 form when a combined MI package and CN22 form label is requested is 30.",
@@ -115930,8 +115944,11 @@
         "properties": {
           "Number": {
             "maximum": 5,
-            "type": "string",
-            "description": "holds a list of DDS Reference Numbers"
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Holds a list of DDS Reference Numbers. Each number will be alphanumeric and 14 characters in length value in the format Year (YY) \u002B Country Code (2 letters) \u002B 10-alphanumeric character."
           }
         }
       },
@@ -116884,6 +116901,20 @@
           },
           "DDSReferenceNumber": {
             "$ref": "#/components/schemas/ProductDdsReferenceNumber"
+          },
+          "DDSExemptionCode": {
+            "maximum": 1,
+            "maxLength": 4,
+            "minLength": 4,
+            "type": "string",
+            "description": "Product/commodity level EU Deforestation Regulation DDS exemption value. Not allowed when DDSReferenceNumber is provided. Valid Values are Y129, Y187, Y132, Y190, Y133, Y191, Y142, Y718, Y717, Y720, Y188, Y725, Y196 and Y141."
+          },
+          "DDSExemptionCodeOther": {
+            "maximum": 1,
+            "maxLength": 32,
+            "minLength": 1,
+            "type": "string",
+            "description": "Free-text EU Deforestation Regulation (EUDR) exemption details. This field is required only when neither a DDSReferenceNumber nor a valid ExemptionCode is provided. Should be alphanumeric."
           }
         },
         "description": "Contains the commodity/product information.  Applies to EEI, Invoice, Partial Invoice, CO and USMCA. When any International form is requested, at least one Product must be present. \n\nMaximum number of products allowed for different forms are:\n\n50: Package Packing List\n\n100: Commercial Invoice, USMCA, CO, EEI\n\n1000: Air Freight packing list\n\nNote: For Partial Invoice this container is optional.",
@@ -117192,8 +117223,11 @@
         "properties": {
           "Number": {
             "maximum": 5,
-            "type": "string",
-            "description": "holds a list of DDS Reference Numbers"
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Holds a list of DDS Reference Numbers. Each number will be alphanumeric and 14 characters in length value in the format Year (YY) \u002B Country Code (2 letters) \u002B 10-alphanumeric character."
           }
         }
       },

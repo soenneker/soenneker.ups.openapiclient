@@ -32,6 +32,10 @@ namespace Soenneker.Ups.OpenApiClient.Models
             else if (parseNode.GetChildNode("CN22ContentTotalValue") is { } nullNodeCN22ContentTotalValue && nullNodeCN22ContentTotalValue.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CN22ContentTotalValue = null;
             if (parseNode.GetChildNode("CN22ContentWeight") is null) { _explicitNullValueCN22ContentWeight = default!; _explicitNullProperties?.Remove("CN22ContentWeight"); }
             else if (parseNode.GetChildNode("CN22ContentWeight") is { } nullNodeCN22ContentWeight && nullNodeCN22ContentWeight.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CN22ContentWeight = null;
+            if (parseNode.GetChildNode("DDSExemptionCode") is null) { _explicitNullValueDDSExemptionCode = default!; _explicitNullProperties?.Remove("DDSExemptionCode"); }
+            else if (parseNode.GetChildNode("DDSExemptionCode") is { } nullNodeDDSExemptionCode && nullNodeDDSExemptionCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DDSExemptionCode = null;
+            if (parseNode.GetChildNode("DDSExemptionCodeOther") is null) { _explicitNullValueDDSExemptionCodeOther = default!; _explicitNullProperties?.Remove("DDSExemptionCodeOther"); }
+            else if (parseNode.GetChildNode("DDSExemptionCodeOther") is { } nullNodeDDSExemptionCodeOther && nullNodeDDSExemptionCodeOther.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DDSExemptionCodeOther = null;
             if (parseNode.GetChildNode("DDSReferenceNumber") is null) { _explicitNullValueDDSReferenceNumber = default!; _explicitNullProperties?.Remove("DDSReferenceNumber"); }
             else if (parseNode.GetChildNode("DDSReferenceNumber") is { } nullNodeDDSReferenceNumber && nullNodeDDSReferenceNumber.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DDSReferenceNumber = null;
         }
@@ -108,6 +112,26 @@ namespace Soenneker.Ups.OpenApiClient.Models
         public global::Soenneker.Ups.OpenApiClient.Models.Cn22ContentCn22ContentWeight CN22ContentWeight { get => _explicitNullValueCN22ContentWeight; set { _explicitNullValueCN22ContentWeight = value; AdditionalData?.Remove("CN22ContentWeight"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("CN22ContentWeight"); else _explicitNullProperties?.Remove("CN22ContentWeight"); } }
         private global::Soenneker.Ups.OpenApiClient.Models.Cn22ContentCn22ContentWeight _explicitNullValueCN22ContentWeight = default!;
 #endif
+        /// <summary>CN22Content level EU Deforestation Regulation DDS exemption value. Not allowed when DDSReferenceNumber is provided. Valid Values are Y129, Y187, Y132, Y190, Y133, Y191, Y142, Y718, Y717, Y720, Y188, Y725, Y196 and Y141.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DDSExemptionCode { get => _explicitNullValueDDSExemptionCode; set { _explicitNullValueDDSExemptionCode = value; AdditionalData?.Remove("DDSExemptionCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("DDSExemptionCode"); else _explicitNullProperties?.Remove("DDSExemptionCode"); } }
+        private string? _explicitNullValueDDSExemptionCode = default!;
+#nullable restore
+#else
+        public string DDSExemptionCode { get => _explicitNullValueDDSExemptionCode; set { _explicitNullValueDDSExemptionCode = value; AdditionalData?.Remove("DDSExemptionCode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("DDSExemptionCode"); else _explicitNullProperties?.Remove("DDSExemptionCode"); } }
+        private string _explicitNullValueDDSExemptionCode = default!;
+#endif
+        /// <summary>Free-text EU Deforestation Regulation (EUDR) exemption details. This field is required only when neither a DDSReferenceNumber nor a valid ExemptionCode is provided. Should be alphanumeric.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DDSExemptionCodeOther { get => _explicitNullValueDDSExemptionCodeOther; set { _explicitNullValueDDSExemptionCodeOther = value; AdditionalData?.Remove("DDSExemptionCodeOther"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("DDSExemptionCodeOther"); else _explicitNullProperties?.Remove("DDSExemptionCodeOther"); } }
+        private string? _explicitNullValueDDSExemptionCodeOther = default!;
+#nullable restore
+#else
+        public string DDSExemptionCodeOther { get => _explicitNullValueDDSExemptionCodeOther; set { _explicitNullValueDDSExemptionCodeOther = value; AdditionalData?.Remove("DDSExemptionCodeOther"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("DDSExemptionCodeOther"); else _explicitNullProperties?.Remove("DDSExemptionCodeOther"); } }
+        private string _explicitNullValueDDSExemptionCodeOther = default!;
+#endif
         /// <summary>The DDSReferenceNumber property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -141,7 +165,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "CN22ContentCountryOfOrigin", n => { CN22ContentCountryOfOrigin = n.GetStringValue(); } },
                 { "CN22ContentCurrencyCode", n => { CN22ContentCurrencyCode = n.GetStringValue(); } },
@@ -150,6 +174,8 @@ namespace Soenneker.Ups.OpenApiClient.Models
                 { "CN22ContentTariffNumber", n => { CN22ContentTariffNumber = n.GetStringValue(); } },
                 { "CN22ContentTotalValue", n => { CN22ContentTotalValue = n.GetStringValue(); } },
                 { "CN22ContentWeight", n => { CN22ContentWeight = n.GetObjectValue<global::Soenneker.Ups.OpenApiClient.Models.Cn22ContentCn22ContentWeight>(global::Soenneker.Ups.OpenApiClient.Models.Cn22ContentCn22ContentWeight.CreateFromDiscriminatorValue); } },
+                { "DDSExemptionCode", n => { DDSExemptionCode = n.GetStringValue(); } },
+                { "DDSExemptionCodeOther", n => { DDSExemptionCodeOther = n.GetStringValue(); } },
                 { "DDSReferenceNumber", n => { DDSReferenceNumber = n.GetObjectValue<global::Soenneker.Ups.OpenApiClient.Models.Cn22ContentCn22DdsReferenceNumber>(global::Soenneker.Ups.OpenApiClient.Models.Cn22ContentCn22DdsReferenceNumber.CreateFromDiscriminatorValue); } },
             };
         }
@@ -167,6 +193,8 @@ namespace Soenneker.Ups.OpenApiClient.Models
             writer.WriteStringValue("CN22ContentTariffNumber", CN22ContentTariffNumber);
             writer.WriteStringValue("CN22ContentTotalValue", CN22ContentTotalValue);
             writer.WriteObjectValue<global::Soenneker.Ups.OpenApiClient.Models.Cn22ContentCn22ContentWeight>("CN22ContentWeight", CN22ContentWeight);
+            writer.WriteStringValue("DDSExemptionCode", DDSExemptionCode);
+            writer.WriteStringValue("DDSExemptionCodeOther", DDSExemptionCodeOther);
             writer.WriteObjectValue<global::Soenneker.Ups.OpenApiClient.Models.Cn22ContentCn22DdsReferenceNumber>("DDSReferenceNumber", DDSReferenceNumber);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
