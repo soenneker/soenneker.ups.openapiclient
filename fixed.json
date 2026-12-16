@@ -65191,8 +65191,8 @@
             "minLength": 5,
             "type": "string",
             "description": "Customer\u0027s email address",
-            "example": "alice.smith@example.com",
-            "x-client-original-format": "email"
+            "x-client-original-format": "email",
+            "example": "alice.smith@example.com"
           },
           "ipAddress": {
             "maxLength": 45,
@@ -66527,7 +66527,6 @@
         ],
         "type": "string",
         "description": "The type of shipment.",
-        "example": "Gift",
         "x-ms-enum": {
           "name": "CustomDetailsPostFieldsRequestv2ShipmentType",
           "modelAsString": false,
@@ -66537,7 +66536,8 @@
               "name": "ReturnValue"
             }
           ]
-        }
+        },
+        "example": "Gift"
       },
       "CustomDetailsPostFieldsRequestv2ShipmentWeightUnit": {
         "enum": [
@@ -66546,7 +66546,6 @@
         ],
         "type": "string",
         "description": "The unit of measure for shipmentWeight.",
-        "example": "KGS",
         "x-ms-enum": {
           "name": "CustomDetailsPostFieldsRequestv2ShipmentWeightUnit",
           "modelAsString": false,
@@ -66560,7 +66559,8 @@
               "name": "Kgs"
             }
           ]
-        }
+        },
+        "example": "KGS"
       },
       "CustomDetailsPostFieldsRequestv2UserRolesItem": {
         "enum": [
@@ -66591,7 +66591,6 @@
         ],
         "type": "string",
         "description": "The type of the field, based on available html form inputs",
-        "example": "textbox",
         "x-ms-enum": {
           "name": "CustomDetailsGetFieldsSuccessResponsev2FieldGroupsItemFieldsItemFieldType",
           "modelAsString": false,
@@ -66621,7 +66620,8 @@
               "name": "Textarea"
             }
           ]
-        }
+        },
+        "example": "textbox"
       },
       "CustomDetailsGetFieldsSuccessResponsev2FieldGroupsItemFieldsItemLevel": {
         "enum": [
@@ -66713,7 +66713,6 @@
         ],
         "type": "string",
         "description": "The type of shipment.",
-        "example": "Gift",
         "x-ms-enum": {
           "name": "GetCustomDetailDataShipmentTypeParameter",
           "modelAsString": false,
@@ -66723,7 +66722,8 @@
               "name": "ReturnValue"
             }
           ]
-        }
+        },
+        "example": "Gift"
       },
       "GetCustomDetailDataShipmentWeightUnitParameter": {
         "enum": [
@@ -66732,7 +66732,6 @@
         ],
         "type": "string",
         "description": "The unit of measure for shipment_weight.",
-        "example": "KGS",
         "x-ms-enum": {
           "name": "GetCustomDetailDataShipmentWeightUnitParameter",
           "modelAsString": false,
@@ -66746,7 +66745,8 @@
               "name": "Kgs"
             }
           ]
-        }
+        },
+        "example": "KGS"
       },
       "GetCustomDetailDataUserRolesParameterItem": {
         "enum": [
@@ -70713,8 +70713,8 @@
               "string"
             ],
             "description": "URL for provider tracking",
-            "example": "https://provider.example.com/tracking",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://provider.example.com/tracking"
           },
           "labelLink": {
             "maxLength": 1000,
@@ -70750,8 +70750,8 @@
               "string"
             ],
             "description": "Tracking URL for the delivery",
-            "example": "https://example.com/tracking",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://example.com/tracking"
           },
           "hostedTrackingUrl": {
             "maxLength": 100,
@@ -70760,8 +70760,8 @@
               "string"
             ],
             "description": "URL for hosted tracking",
-            "example": "https://example.com/hosted-tracking",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://example.com/hosted-tracking"
           },
           "hostedFeedbackUrl": {
             "maxLength": 100,
@@ -70770,8 +70770,8 @@
               "string"
             ],
             "description": "URL for hosted feedback",
-            "example": "https://example.com/feedback",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://example.com/feedback"
           },
           "returnsUrl": {
             "maxLength": 100,
@@ -70780,8 +70780,8 @@
               "string"
             ],
             "description": "URL for returns",
-            "example": "https://example.com/returns",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://example.com/returns"
           }
         },
         "description": "Reference links for the delivery, such as tracking URLs."
@@ -71592,7 +71592,6 @@
         ],
         "type": "string",
         "description": "Type of dispatch",
-        "example": "immediate",
         "x-ms-enum": {
           "name": "DispatchType",
           "modelAsString": false,
@@ -71610,7 +71609,8 @@
               "name": "Manual"
             }
           ]
-        }
+        },
+        "example": "immediate"
       },
       "LynkupOrderStatusV1OrderStatusItemStatus": {
         "enum": [
@@ -73090,29 +73090,29 @@
             "maxLength": 20,
             "pattern": "^\\d{1,17}?\\.\\d{2}?$",
             "type": "string",
-            "example": "5.00",
-            "x-client-original-format": "currency"
+            "x-client-original-format": "currency",
+            "example": "5.00"
           },
           "interceptCharge": {
             "maxLength": 20,
             "pattern": "^\\d{1,17}?\\.\\d{2}?$",
             "type": "string",
-            "example": "5.00",
-            "x-client-original-format": "currency"
+            "x-client-original-format": "currency",
+            "example": "5.00"
           },
           "transportationCharge": {
             "maxLength": 20,
             "pattern": "^\\d{1,17}?\\.\\d{2}?$",
             "type": "string",
-            "example": "5.00",
-            "x-client-original-format": "currency"
+            "x-client-original-format": "currency",
+            "example": "5.00"
           },
           "totalCharge": {
             "maxLength": 20,
             "pattern": "^\\d{1,17}?\\.\\d{2}?$",
             "type": "string",
-            "example": "5.00",
-            "x-client-original-format": "currency"
+            "x-client-original-format": "currency",
+            "example": "5.00"
           },
           "chargeCurrency": {
             "maxLength": 3,
@@ -73227,15 +73227,15 @@
             "maxLength": 20,
             "pattern": "^\\d{1,17}?\\.\\d{2}?$",
             "type": "string",
-            "example": "5.00",
-            "x-client-original-format": "currency"
+            "x-client-original-format": "currency",
+            "example": "5.00"
           },
           "preTaxTotalCharge": {
             "maxLength": 20,
             "pattern": "^\\d{1,17}?\\.\\d{2}?$",
             "type": "string",
-            "example": "5.00",
-            "x-client-original-format": "currency"
+            "x-client-original-format": "currency",
+            "example": "5.00"
           },
           "taxDisclaimerIndicator": {
             "description": "Indicates if a tax disclaimer message should be displayed.",
@@ -73433,8 +73433,8 @@
             "maxLength": 20,
             "pattern": "^\\d{1,17}?\\.\\d{2}?$",
             "type": "string",
-            "example": "5.00",
-            "x-client-original-format": "currency"
+            "x-client-original-format": "currency",
+            "example": "5.00"
           }
         }
       },
@@ -74011,8 +74011,8 @@
             "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])$",
             "type": "string",
             "description": "Baseline date from which numberOfDays to be calculated. \n[ISO 8601 Calendar Date](https://en.wikipedia.org/wiki/ISO_8601) \n(YYYY-MM-DD) as per location\u0027s timezone. Defaults to current date.\n",
-            "example": "2025-01-01",
-            "x-client-original-format": "full-date"
+            "x-client-original-format": "full-date",
+            "example": "2025-01-01"
           },
           "numberOfDays": {
             "type": "integer",
@@ -74246,10 +74246,6 @@
           }
         },
         "description": "Check provider availability based on pickup time. If not provided, the system will use the appropriate time window. If pickupTime is *null* then it means that the package needs to be picked as soon as possible.",
-        "example": {
-          "startsAt": 1651277722000,
-          "endsAt": 1651288522000
-        },
         "x-client-original-nullable-union": {
           "oneOf": [
             {
@@ -74260,6 +74256,10 @@
               "type": "null"
             }
           ]
+        },
+        "example": {
+          "startsAt": 1651277722000,
+          "endsAt": 1651288522000
         }
       },
       "DeliveryAssuranceRequestDeliveryTime": {
@@ -74286,10 +74286,6 @@
           }
         },
         "description": "Check provider availability based on drop-off time. If not provided, the system will use the appropriate time window. If delivery time is *null* then it means that the package needs to be dropped off as soon as possible after the pickup.",
-        "example": {
-          "startsAt": 1651277722000,
-          "endsAt": 1651288522000
-        },
         "x-client-original-nullable-union": {
           "oneOf": [
             {
@@ -74300,6 +74296,10 @@
               "type": "null"
             }
           ]
+        },
+        "example": {
+          "startsAt": 1651277722000,
+          "endsAt": 1651288522000
         }
       },
       "DeliveryAssuranceRequestNearestPickup": {
@@ -77002,8 +77002,8 @@
             "pattern": "^[a-zA-Z0-9_.\u002B-]\u002B@[a-zA-Z0-9-]\u002B\\.[a-zA-Z0-9-.]\u002B$",
             "type": "string",
             "description": "Email address of the contact person.",
-            "example": "test1@ups.com",
-            "x-client-original-format": "email"
+            "x-client-original-format": "email",
+            "example": "test1@ups.com"
           },
           "faxNumber": {
             "type": "string",
@@ -81033,7 +81033,6 @@
           "string"
         ],
         "description": "Label output format. Defaults to PDF. DATA returns label fields as structured data with no image.",
-        "example": "PDF",
         "x-ms-enum": {
           "name": "ApolloOrderPrintLabelRequestV1Format",
           "modelAsString": false,
@@ -81067,7 +81066,8 @@
               "name": "Data"
             }
           ]
-        }
+        },
+        "example": "PDF"
       },
       "ApolloPrintManifestRequestV1ManifestFormat": {
         "minLength": 1,
@@ -81080,7 +81080,6 @@
           "string"
         ],
         "description": "The output format of the document.",
-        "example": "PDF",
         "x-ms-enum": {
           "name": "ApolloPrintManifestRequestV1ManifestFormat",
           "modelAsString": false,
@@ -81094,7 +81093,8 @@
               "name": "Data"
             }
           ]
-        }
+        },
+        "example": "PDF"
       },
       "ApolloShipmentAddressV1OperationId": {
         "enum": [
@@ -81175,7 +81175,6 @@
         ],
         "type": "string",
         "description": "Type of the service requested (e.g., AM, AMG, D2, D2G, DF, DFG, CA, EC, CX).",
-        "example": "AM",
         "x-ms-enum": {
           "name": "ShipmentDetailServiceType",
           "modelAsString": false,
@@ -81209,7 +81208,8 @@
               "name": "Cx"
             }
           ]
-        }
+        },
+        "example": "AM"
       },
       "ShipmentDetailPaymentType": {
         "enum": [
@@ -81219,7 +81219,6 @@
         ],
         "type": "string",
         "description": "Payment method used for the shipment (e.g., PPD, COL, OTH/THD).",
-        "example": "PPD",
         "x-ms-enum": {
           "name": "ShipmentDetailPaymentType",
           "modelAsString": false,
@@ -81237,7 +81236,8 @@
               "name": "OthThd"
             }
           ]
-        }
+        },
+        "example": "PPD"
       },
       "ShipmentDetailFreightType": {
         "enum": [
@@ -81246,7 +81246,6 @@
         ],
         "type": "string",
         "description": "FreightType - This is freight type of the shipment piece. Possible values PALLET, LOOSE.",
-        "example": "PALLET",
         "x-ms-enum": {
           "name": "ShipmentDetailFreightType",
           "modelAsString": false,
@@ -81260,7 +81259,8 @@
               "name": "Loose"
             }
           ]
-        }
+        },
+        "example": "PALLET"
       },
       "ShipmentSummaryServiceType": {
         "enum": [
@@ -81280,7 +81280,6 @@
         ],
         "type": "string",
         "description": "Type of service being represented.",
-        "example": "PF",
         "x-ms-enum": {
           "name": "ShipmentSummaryServiceType",
           "modelAsString": false,
@@ -81330,7 +81329,8 @@
               "name": "Sa"
             }
           ]
-        }
+        },
+        "example": "PF"
       },
       "ShipmentSummaryMovementType": {
         "enum": [
@@ -81341,7 +81341,6 @@
         ],
         "type": "string",
         "description": "Movement type of the shipment.",
-        "example": "DTD",
         "x-ms-enum": {
           "name": "ShipmentSummaryMovementType",
           "modelAsString": false,
@@ -81363,7 +81362,8 @@
               "name": "Ptp"
             }
           ]
-        }
+        },
+        "example": "DTD"
       },
       "ShipmentSummaryMovementTypeCode": {
         "enum": [
@@ -81657,7 +81657,6 @@
           "string"
         ],
         "description": "Type of service requested",
-        "example": "AM",
         "x-ms-enum": {
           "name": "ApolloOrderRequestV1ShipmentServiceType",
           "modelAsString": false,
@@ -81751,7 +81750,8 @@
               "name": "Ea"
             }
           ]
-        }
+        },
+        "example": "AM"
       },
       "ApolloOrderRequestV1ShipmentPaymentType": {
         "maxLength": 10,
@@ -81764,7 +81764,6 @@
           "null",
           "string"
         ],
-        "example": "PPD",
         "x-ms-enum": {
           "name": "ApolloOrderRequestV1ShipmentPaymentType",
           "modelAsString": false,
@@ -81782,7 +81781,8 @@
               "name": "OthThd"
             }
           ]
-        }
+        },
+        "example": "PPD"
       },
       "ApolloOrderRequestV1ShipmentFreightType": {
         "enum": [
@@ -81953,7 +81953,6 @@
           "string"
         ],
         "description": "The code for this service",
-        "example": "AM",
         "x-ms-enum": {
           "name": "ApolloAirShipmentDataResponseV1ResponseManifestSummaryServicesItemServiceCode",
           "modelAsString": false,
@@ -82047,7 +82046,8 @@
               "name": "Ea"
             }
           ]
-        }
+        },
+        "example": "AM"
       },
       "SubmitAirShipmentManifestFormatParameter": {
         "enum": [
@@ -82055,7 +82055,6 @@
           "PDF"
         ],
         "type": "string",
-        "example": "PDF",
         "x-ms-enum": {
           "name": "SubmitAirShipmentManifestFormatParameter",
           "modelAsString": false,
@@ -82069,7 +82068,8 @@
               "name": "Pdf"
             }
           ]
-        }
+        },
+        "example": "PDF"
       },
       "GetShipmentDetailsRequestTypeParameter": {
         "enum": [
@@ -82294,8 +82294,8 @@
             "pattern": "^\\d{4}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])T([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)\\\u002B\\d{4}$",
             "type": "string",
             "description": "Timestamp for quote generation(UTC).",
-            "example": "2024-05-08T17:02:43\u002B0000",
-            "x-client-original-format": "datetime"
+            "x-client-original-format": "datetime",
+            "example": "2024-05-08T17:02:43\u002B0000"
           },
           "referenceNumber": {
             "maxLength": 512,
@@ -82763,7 +82763,6 @@
         ],
         "type": "string",
         "description": "The code for the UPS Service associated with the shipment.\nClick \u003Ca href=\u0022https://developer.ups.com/api/reference/globalcheckout/appendix?loc=en_US\u0022 target=\u0022_blank\u0022 rel=\u0022noopener noreferrer\u0022\u003Ehere\u003C/a\u003E for more information.\n",
-        "example": "01",
         "x-ms-enum": {
           "name": "BsisV1QuoteRequestServiceLevelCode",
           "modelAsString": false,
@@ -82853,7 +82852,8 @@
               "name": "Value96"
             }
           ]
-        }
+        },
+        "example": "01"
       },
       "BsisV1ShipmentTransModes": {
         "enum": [
@@ -82868,7 +82868,6 @@
         ],
         "type": "string",
         "description": "The shipment mode of transportation. If not one of the listed values then it will default to the first one from the import country.\n\n| Mode      | Description                                   |\n| :--:      | :--                                           |\n| DOM_AIR   | Domestic Air transportation                   |\n| DOM_OCEAN | Domestic Ocean transportation                 |\n| DOM_RAIL  | Domestic Rail transportation                  |\n| DOM_TRUCK | Domestic Truck transportation                 |\n| INT_AIR   | International Air transportation              |\n| INT_OCEAN | International Ocean transportation            |\n| INT_RAIL  | International Rail transportation             |\n| INT_TRUCK | International/Interstate Truck transportation |\n",
-        "example": "INT_AIR",
         "x-ms-enum": {
           "name": "BsisV1ShipmentTransModes",
           "modelAsString": false,
@@ -82906,7 +82905,8 @@
               "name": "IntTruck"
             }
           ]
-        }
+        },
+        "example": "INT_AIR"
       },
       "BsisV1TotalResponseType": {
         "enum": [
@@ -82937,7 +82937,6 @@
         ],
         "type": "string",
         "description": "Unit Of Measure for the package weight.",
-        "example": "lb",
         "x-ms-enum": {
           "name": "BsisV1ShipmentItemRequestGrossWeightUnitOfMeasure",
           "modelAsString": false,
@@ -82967,7 +82966,8 @@
               "name": "Oz1"
             }
           ]
-        }
+        },
+        "example": "lb"
       },
       "BsisV1ShipmentItemRequestDimensionUnitOfMeasure": {
         "enum": [
@@ -82978,7 +82978,6 @@
         ],
         "type": "string",
         "description": "Specifies the units of measure.",
-        "example": "IN",
         "x-ms-enum": {
           "name": "BsisV1ShipmentItemRequestDimensionUnitOfMeasure",
           "modelAsString": false,
@@ -83000,7 +82999,8 @@
               "name": "Cm1"
             }
           ]
-        }
+        },
+        "example": "IN"
       },
       "Answer": {
         "required": [
@@ -92365,7 +92365,6 @@
         ],
         "type": "string",
         "description": "Type of dispatch",
-        "example": "immediate",
         "x-ms-enum": {
           "name": "DispatchType",
           "modelAsString": false,
@@ -92383,7 +92382,8 @@
               "name": "Manual"
             }
           ]
-        }
+        },
+        "example": "immediate"
       },
       "LynkupPickupResponseV1Status": {
         "maxLength": 100,
@@ -109519,20 +109519,20 @@
           "trackingUrl": {
             "type": "string",
             "description": "Tracking link provided by the provider or DS.",
-            "example": "https://q.dl-s.co/6ytu7YD_UCQ",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://q.dl-s.co/6ytu7YD_UCQ"
           },
           "labelLink": {
             "type": "string",
             "description": "Link to the label generated for the Return Order.",
-            "example": "https://qa.api.deliverysolutions.co/api/v2/label?orderId=67038a29a0a8f0e0a8cd88e1\u0026token=NjcwMzhhMjlhMGE4ZjBlMGE4Y2Q4OGUx",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://qa.api.deliverysolutions.co/api/v2/label?orderId=67038a29a0a8f0e0a8cd88e1\u0026token=NjcwMzhhMjlhMGE4ZjBlMGE4Y2Q4OGUx"
           },
           "scanCodeLink": {
             "type": "string",
             "description": "Link to the QR code generated for the Return Order.",
-            "example": "https://qa.files.deliverysolutions.co/dhavalbusiness/delivery-qrcode/UPS/2024-10/1ZXXXXXXXXXXXXXXXX-b2f9377e-847b-11ef-9234-9ff61e6f0a5e.png",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://qa.files.deliverysolutions.co/dhavalbusiness/delivery-qrcode/UPS/2024-10/1ZXXXXXXXXXXXXXXXX-b2f9377e-847b-11ef-9234-9ff61e6f0a5e.png"
           }
         },
         "description": "Links related to tracking, label, and QR code for the Return Order."
@@ -109543,8 +109543,8 @@
           "scanCodeLink": {
             "type": "string",
             "description": "Link to the QR code for the specific shipment.",
-            "example": "https://qa.files.deliverysolutions.co/dhavalbusiness/delivery-qrcode/UPS/2024-10/1ZXXXXXXXXXXXXXXXX-b2f9377e-847b-11ef-9234-9ff61e6f0a5e.png",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://qa.files.deliverysolutions.co/dhavalbusiness/delivery-qrcode/UPS/2024-10/1ZXXXXXXXXXXXXXXXX-b2f9377e-847b-11ef-9234-9ff61e6f0a5e.png"
           }
         }
       },
@@ -109617,7 +109617,6 @@
         ],
         "type": "string",
         "description": "The category of the return reason (e.g., \u0027others\u0027).",
-        "example": "others",
         "x-ms-enum": {
           "name": "ReturnReasonType",
           "modelAsString": false,
@@ -109727,7 +109726,8 @@
               "name": "Others"
             }
           ]
-        }
+        },
+        "example": "others"
       },
       "ReturnMethodType": {
         "enum": [
@@ -110958,8 +110958,8 @@
           "email": {
             "type": "string",
             "description": "Email address",
-            "example": "john.doe@example.com",
-            "x-client-original-format": "email"
+            "x-client-original-format": "email",
+            "example": "john.doe@example.com"
           },
           "fax": {
             "type": "string",
@@ -112192,8 +112192,8 @@
               "string"
             ],
             "description": "URL for provider tracking",
-            "example": "https://provider.example.com/tracking",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://provider.example.com/tracking"
           },
           "labelLink": {
             "maxLength": 1000,
@@ -112229,8 +112229,8 @@
               "string"
             ],
             "description": "Tracking URL for the shipment",
-            "example": "https://example.com/tracking",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://example.com/tracking"
           },
           "hostedTrackingUrl": {
             "maxLength": 100,
@@ -112239,8 +112239,8 @@
               "string"
             ],
             "description": "URL for hosted tracking",
-            "example": "https://example.com/hosted-tracking",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://example.com/hosted-tracking"
           },
           "hostedFeedbackUrl": {
             "maxLength": 100,
@@ -112249,8 +112249,8 @@
               "string"
             ],
             "description": "URL for hosted feedback",
-            "example": "https://example.com/feedback",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://example.com/feedback"
           },
           "returnsUrl": {
             "maxLength": 100,
@@ -112259,8 +112259,8 @@
               "string"
             ],
             "description": "URL for returns",
-            "example": "https://example.com/returns",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://example.com/returns"
           }
         },
         "description": "Reference links for the shipment, such as tracking URLs."
@@ -123335,7 +123335,6 @@
         ],
         "type": "string",
         "description": "The terms of sale for the invoice.\n\n Valid values:\n \n- CFR =\tCost and Freight\n- CIF =\tCost Insurance and Freight\n- CIP =\tCarriage and Insurance Paid\n- CPT =\tCarriage Paid To\n- DAF =\tDelivered at Frontier\n- DAP =\tDelivered at Place\n- DAT =\tDelivered at Terminal\n- DDP =\tDelivery Duty Paid\n- DDU =\tDelivery Duty Unpaid\n- DEQ =\tDelivered Ex Quay\n- DES =\tDelivered Ex Ship\n- EXW =\tEx Works\n- FAS =\tFree Alongside Ship\n- FCA =\tFree Carrier\n- FOB =\tFree On Board  \n",
-        "example": "FOB",
         "x-ms-enum": {
           "name": "MasterTradeComplianceDetailsTermsOfShipment",
           "modelAsString": false,
@@ -123401,7 +123400,8 @@
               "name": "Fob"
             }
           ]
-        }
+        },
+        "example": "FOB"
       },
       "MasterTradeComplianceDetailsDeclarationStatement": {
         "enum": [
@@ -123665,7 +123665,6 @@
         ],
         "type": "string",
         "description": "Type of handling unit.",
-        "example": "BOXES",
         "x-ms-enum": {
           "name": "LtlHandlingUnitsType",
           "modelAsString": false,
@@ -123703,7 +123702,8 @@
               "name": "Tubes"
             }
           ]
-        }
+        },
+        "example": "BOXES"
       },
       "LtlHandlingUnitsFreightClass": {
         "enum": [
@@ -123728,7 +123728,6 @@
         ],
         "type": "string",
         "description": "Freight class of the handling unit.\n\nValid values are:\n\n- 50 = over 50 lbs - Fits on standard shrink-wrapped 4X4 pallet, very durable\n- 55 = 35-50 pounds - Bricks, cement, mortar, hardwood flooring\n- 60 = 30-35 pounds - Car accessories \u0026 car parts\n- 65 = 22.5-30 pounds - Car accessories \u0026 car parts, bottled beverages, books in boxes\n- 70 = 15 to 22.5 pounds - Car accessories \u0026 car parts, food items, automobile engines\n- 77.5 = 13.5 to 15 pounds - Tires, bathroom fixtures\n- 85 =\t12-13.5 pounds - Crated machinery, cast iron stoves\n- 92.5 = 10.5-12 pounds - Computers, monitors, refrigerators\n- 100 =\t9-10.5 pounds - Boat covers, car covers, canvas, wine cases, caskets\n- 110 =\t8-9 pounds - Cabinets, framed artwork, table saw\n- 125 =\t7-8 pounds - Small Household appliances\n- 150 =\t6-7 pounds - Auto sheet metal parts, bookcases\n- 175 =\t5-6 pounds - Clothing, couches stuffed furniture\n- 200 =\t4-5 pounds - Auto sheet metal parts, aircraft parts, aluminum table, packaged mattresses\n- 250 =\t3-4 pounds - Bamboo furniture, mattress and box spring, plasma TV\n- 300 =\t2-3 pounds - Wood cabinets, tables, chairs setup, model boats\n- 400 =\t1-2 pounds - Deer antlers\n- 500 =\tLess than 1 lbs - Bags of gold dust, ping pong balls\n",
-        "example": 150,
         "x-ms-enum": {
           "name": "LtlHandlingUnitsFreightClass",
           "modelAsString": false,
@@ -123806,7 +123805,8 @@
               "name": "Value500"
             }
           ]
-        }
+        },
+        "example": 150
       },
       "LtlReferenceNumberCode": {
         "enum": [
@@ -123816,7 +123816,6 @@
         ],
         "type": "string",
         "description": "Reference number code supplied by customer.\n\nValid values are:\n\n- PO = Purchase Order Number\n- REF =\tReference Number\n- INV = Invoice Number\n",
-        "example": "PO",
         "x-ms-enum": {
           "name": "LtlReferenceNumberCode",
           "modelAsString": false,
@@ -123834,7 +123833,8 @@
               "name": "Inv"
             }
           ]
-        }
+        },
+        "example": "PO"
       },
       "LtlDimensionsUnitOfMeasurement": {
         "enum": [
@@ -123843,7 +123843,6 @@
         ],
         "type": "string",
         "description": "The code associated with unit of measurement. The requested code must be valid for the shipper country or territory.\n\nValid values are :\n\n- IN = Inches\n- CM = Centimeters\n",
-        "example": "IN",
         "x-ms-enum": {
           "name": "LtlDimensionsUnitOfMeasurement",
           "modelAsString": false,
@@ -123857,7 +123856,8 @@
               "name": "Cm"
             }
           ]
-        }
+        },
+        "example": "IN"
       },
       "LtlPackageWeightTypeUnitOfMeasurement": {
         "enum": [
@@ -123866,7 +123866,6 @@
         ],
         "type": "string",
         "description": "Unit of measurement of the weight.\n\nValid values are:\n\n- KGS = Kilograms\n- LBS =\tPounds\n",
-        "example": "KGS",
         "x-ms-enum": {
           "name": "LtlPackageWeightTypeUnitOfMeasurement",
           "modelAsString": false,
@@ -123880,7 +123879,8 @@
               "name": "Lbs"
             }
           ]
-        }
+        },
+        "example": "KGS"
       },
       "TradeDirectNotificationBeforeDeliveryRequestType": {
         "enum": [
@@ -123890,7 +123890,6 @@
         ],
         "type": "string",
         "description": "The type of notification request.\n\nValid values are:\n\n- 001 = QV Ship Notification\n- 002 = QV Delivery Notification\n- 003 = QV Exception Notification\n",
-        "example": 6,
         "x-ms-enum": {
           "name": "TradeDirectNotificationBeforeDeliveryRequestType",
           "modelAsString": false,
@@ -123908,7 +123907,8 @@
               "name": "Value003"
             }
           ]
-        }
+        },
+        "example": 6
       },
       "TradeDirectNotificationBeforeDeliveryMediaTypeCode": {
         "enum": [
@@ -123917,7 +123917,6 @@
         ],
         "type": "string",
         "description": "The media type code for the notification.\n\nValid values are:\n\n- 03 = Email\n- 04 = Fax\n",
-        "example": 3,
         "x-ms-enum": {
           "name": "TradeDirectNotificationBeforeDeliveryMediaTypeCode",
           "modelAsString": false,
@@ -123931,7 +123930,8 @@
               "name": "Value04"
             }
           ]
-        }
+        },
+        "example": 3
       },
       "SmartPickupRequestV1": {
         "required": [
@@ -124093,24 +124093,24 @@
             "minLength": 6,
             "pattern": "^([01]\\d|2[0-3])(00|15|30|45)(00)$",
             "type": "string",
-            "example": "130000",
-            "x-client-original-format": "HHMMSS"
+            "x-client-original-format": "HHMMSS",
+            "example": "130000"
           },
           "WeekEndPickUpNotifyTime": {
             "maxLength": 6,
             "minLength": 6,
             "pattern": "^([01]\\d|2[0-3])(00|15|30|45)(00)$",
             "type": "string",
-            "example": "130000",
-            "x-client-original-format": "HHMMSS"
+            "x-client-original-format": "HHMMSS",
+            "example": "130000"
           },
           "SundayPickUpNotifyTime": {
             "maxLength": 6,
             "minLength": 6,
             "pattern": "^([01]\\d|2[0-3])(00|15|30|45)(00)$",
             "type": "string",
-            "example": "130000",
-            "x-client-original-format": "HHMMSS"
+            "x-client-original-format": "HHMMSS",
+            "example": "130000"
           },
           "PickUpPendingStatusIndicator": {
             "type": "string",
@@ -128686,7 +128686,6 @@
         ],
         "type": "string",
         "description": "The type of handling unit, such as boxes, crates, or pallets, used to describe how the shipment is packaged and handled.",
-        "example": "BOXES",
         "x-ms-enum": {
           "name": "HandlingUnitsType",
           "modelAsString": false,
@@ -128724,7 +128723,8 @@
               "name": "Tubes"
             }
           ]
-        }
+        },
+        "example": "BOXES"
       },
       "HandlingUnitsFreightClass": {
         "enum": [
@@ -128758,7 +128758,6 @@
         ],
         "type": "string",
         "description": "Unit of measurement of the weight.\n| Code  | Description |\n| :--:  | :--         |\n| KGS   | Kilograms   |\n| LBS   | Pounds      |\n",
-        "example": "KGS",
         "x-ms-enum": {
           "name": "PackageWeightUnitOfMeasurement",
           "modelAsString": false,
@@ -128772,7 +128771,8 @@
               "name": "Lbs"
             }
           ]
-        }
+        },
+        "example": "KGS"
       },
       "TradeDirectDimensionsUnitOfMeasurement": {
         "enum": [
@@ -128781,7 +128781,6 @@
         ],
         "type": "string",
         "description": "The code associated with unit of measurement. The requested code must be valid for the shipper country or territory.\n| Code  | Description |\n| :--:  | :--         |\n| IN    | Inches      |\n| CM    | Centimeters |\n",
-        "example": "IN",
         "x-ms-enum": {
           "name": "DimensionsUnitOfMeasurement",
           "modelAsString": false,
@@ -128795,7 +128794,8 @@
               "name": "Cm"
             }
           ]
-        }
+        },
+        "example": "IN"
       },
       "LabelDetailsOpTyp": {
         "enum": [
@@ -128809,7 +128809,6 @@
         ],
         "type": "string",
         "description": "Image format type for the label requested by customer.\n| Code   | Description   |\n| :----: | :-----------: |\n| ZPL    | ZPL format    |\n| EPL    | EPL format    |\n| STARPL | STARPL format |\n| SPL    | SPL format    |\n| PNG    | PNG format    |\n| PDF    | PDF format    |\n| GIF    | GIF format    |\n",
-        "example": "PDF",
         "x-ms-enum": {
           "name": "LabelDetailsOpTyp",
           "modelAsString": false,
@@ -128843,7 +128842,8 @@
               "name": "Gif"
             }
           ]
-        }
+        },
+        "example": "PDF"
       },
       "DocumentRequestRequestedDoc": {
         "enum": [
@@ -128855,7 +128855,6 @@
         ],
         "type": "string",
         "description": "The type of document requested for generation.\n| Code   | Description                     |\n| :----: | :-----------------------------: |\n| CCI    | Consolidated Commercial Invoice |\n| CBOL   | Consolidated Bill of Lading     |\n| BOL    | Bill of Lading                  |\n| PLT    | Pallet Label                    |\n| PKGPLT | Package Pallet Label            |\n",
-        "example": "BOL",
         "x-ms-enum": {
           "name": "DocumentRequestRequestedDoc",
           "modelAsString": false,
@@ -128881,7 +128880,8 @@
               "name": "Pkgplt"
             }
           ]
-        }
+        },
+        "example": "BOL"
       },
       "DocumentRequestDocFormat": {
         "enum": [
@@ -128895,7 +128895,6 @@
         ],
         "type": "string",
         "description": "Image format type for the label requested by customer.\n| Code   | Description   |\n| :----: | :-----------: |\n| ZPL    | ZPL format    |\n| EPL    | EPL format    |\n| STARPL | STARPL format |\n| SPL    | SPL format    |\n| PNG    | PNG format    |\n| PDF    | PDF format    |\n| GIF    | GIF format    |\n",
-        "example": "PDF",
         "x-ms-enum": {
           "name": "DocumentRequestDocFormat",
           "modelAsString": false,
@@ -128929,7 +128928,8 @@
               "name": "Gif"
             }
           ]
-        }
+        },
+        "example": "PDF"
       },
       "CloseoutMasterShipmentSuccessResponse": {
         "x-client-original-anyOf": [
@@ -130257,7 +130257,6 @@
           "02"
         ],
         "type": "string",
-        "example": "01",
         "x-ms-enum": {
           "name": "PickupPointOrderRequestLocationIdentifierCategoryCode",
           "modelAsString": false,
@@ -130271,7 +130270,8 @@
               "name": "Value02"
             }
           ]
-        }
+        },
+        "example": "01"
       },
       "SiteDetailsRequestLocationIdentifierCategoryCode": {
         "enum": [
@@ -130279,7 +130279,6 @@
           "02"
         ],
         "type": "string",
-        "example": "01",
         "x-ms-enum": {
           "name": "SiteDetailsRequestLocationIdentifierCategoryCode",
           "modelAsString": false,
@@ -130293,14 +130292,14 @@
               "name": "Value02"
             }
           ]
-        }
+        },
+        "example": "01"
       },
       "ApplicationJsonContentType": {
         "enum": [
           "application/json"
         ],
         "type": "string",
-        "example": "application/json",
         "x-ms-enum": {
           "name": "ApplicationJsonContentType",
           "modelAsString": false,
@@ -130310,7 +130309,8 @@
               "name": "ApplicationJson"
             }
           ]
-        }
+        },
+        "example": "application/json"
       },
       "Accept": {
         "enum": [
@@ -130318,7 +130318,6 @@
           "application/xml"
         ],
         "type": "string",
-        "example": "application/json",
         "x-ms-enum": {
           "name": "Accept",
           "modelAsString": false,
@@ -130332,7 +130331,8 @@
               "name": "ApplicationXml"
             }
           ]
-        }
+        },
+        "example": "application/json"
       },
       "LocationIdCategoryCode": {
         "enum": [
@@ -130340,7 +130340,6 @@
           "02"
         ],
         "type": "string",
-        "example": "01",
         "x-ms-enum": {
           "name": "LocationIdCategoryCode",
           "modelAsString": false,
@@ -130354,7 +130353,8 @@
               "name": "Value02"
             }
           ]
-        }
+        },
+        "example": "01"
       },
       "Sc360IngestRequestV2": {
         "type": "object",
@@ -134770,6 +134770,9 @@
         "example": "123456789"
       },
       "ApolloAirShipmentCancelRequestV1ShipmentNumber": {
+        "examples": [
+          "9100010271"
+        ],
         "maxLength": 10,
         "minLength": 1,
         "type": [
@@ -134789,6 +134792,9 @@
         "example": "123456789"
       },
       "ApolloLabelV1ShipmentNumber": {
+        "examples": [
+          "9100010271"
+        ],
         "maxLength": 10,
         "minLength": 1,
         "type": [
@@ -135148,6 +135154,9 @@
         "description": "The address information for the contact."
       },
       "ApolloOrderResponseV1ResponseShipmentNumber": {
+        "examples": [
+          "9100010271"
+        ],
         "maxLength": 10,
         "minLength": 1,
         "type": [
@@ -135157,6 +135166,9 @@
         "description": "Unique identifier for the shipment."
       },
       "ApolloAirFreightRateRequestV1ShipmentShipmentNumber": {
+        "examples": [
+          "9100010271"
+        ],
         "maxLength": 10,
         "minLength": 1,
         "type": [
@@ -135166,6 +135178,9 @@
         "description": "Unique identifier for the shipment."
       },
       "ApolloOrderRequestV1ShipmentShipmentNumber": {
+        "examples": [
+          "9100010271"
+        ],
         "maxLength": 10,
         "minLength": 1,
         "type": [
@@ -135175,6 +135190,9 @@
         "description": "Unique identifier for the shipment."
       },
       "ApolloCancelOrderResponseV1ResponseShipmentNumber": {
+        "examples": [
+          "9100010271"
+        ],
         "maxLength": 10,
         "minLength": 1,
         "type": [
@@ -135184,6 +135202,9 @@
         "description": "Unique identifier for the shipment."
       },
       "ApolloOrderSetDateResponseV1ResponseShipmentNumber": {
+        "examples": [
+          "9100010271"
+        ],
         "maxLength": 10,
         "minLength": 1,
         "type": [
@@ -135213,6 +135234,9 @@
         "example": "123456789"
       },
       "ApolloAirShipmentCancelResponseV1ResponseShipmentNumber": {
+        "examples": [
+          "9100010271"
+        ],
         "maxLength": 10,
         "minLength": 1,
         "type": [
@@ -135411,6 +135435,9 @@
         "description": "Primary information and detailed tracking data for the shipment."
       },
       "UploadDocumentResponseV1ResponseShipmentNumber": {
+        "examples": [
+          "9100010271"
+        ],
         "maxLength": 10,
         "minLength": 1,
         "type": [
@@ -135456,6 +135483,9 @@
         "description": "Total charge for the shipment."
       },
       "ApolloOrderSearchResponseV1ResponseOrdersItemShipmentNumber": {
+        "examples": [
+          "9100010271"
+        ],
         "maxLength": 10,
         "minLength": 1,
         "type": [
@@ -135532,6 +135562,9 @@
         "description": "The consignee associated with the Shipment"
       },
       "ApolloLabelV1LabelDataShipmentShipmentNumber": {
+        "examples": [
+          "9100010271"
+        ],
         "maxLength": 10,
         "minLength": 1,
         "type": [
@@ -135541,6 +135574,9 @@
         "description": "Unique identifier for the shipment."
       },
       "ApolloAirShipmentDataResponseV1ResponseManifestShipmentsItemShipmentNumber": {
+        "examples": [
+          "9100010271"
+        ],
         "maxLength": 10,
         "minLength": 1,
         "type": [
@@ -135550,6 +135586,9 @@
         "description": "Unique identifier for the shipment."
       },
       "ApolloAirShipmentDataResponseV1ResponseManifestSummaryServicesItemFreightChargesAmount": {
+        "examples": [
+          10
+        ],
         "type": [
           "null",
           "number"
@@ -135558,6 +135597,9 @@
         "format": "double"
       },
       "ApolloAirShipmentDataResponseV1ResponseManifestSummaryServicesItemSurchargesAmount": {
+        "examples": [
+          10
+        ],
         "type": [
           "null",
           "number"
@@ -135566,6 +135608,9 @@
         "format": "double"
       },
       "ApolloAirShipmentDataResponseV1ResponseManifestSummaryServicesItemAddedChargesAmount": {
+        "examples": [
+          10
+        ],
         "type": [
           "null",
           "number"
@@ -135574,6 +135619,9 @@
         "format": "double"
       },
       "ApolloAirShipmentDataResponseV1ResponseManifestSummaryServicesItemBilledAmount": {
+        "examples": [
+          10
+        ],
         "type": [
           "null",
           "number"
@@ -135730,7 +135778,6 @@
         ],
         "type": "string",
         "description": "The two-letter ISO 3166-1 alpha-2 country code representing the import country.",
-        "example": "US",
         "x-ms-enum": {
           "name": "Countries",
           "modelAsString": false,
@@ -135784,7 +135831,8 @@
               "name": "Ie"
             }
           ]
-        }
+        },
+        "example": "US"
       },
       "LocationApiLocationContact": {
         "required": [
@@ -136576,8 +136624,8 @@
               "string"
             ],
             "description": "URL for hosted tracking",
-            "example": "https://tracking.example.com",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://tracking.example.com"
           },
           "customerWebflowUrl": {
             "maxLength": 1000,
@@ -136586,8 +136634,8 @@
               "string"
             ],
             "description": "Customer-facing webflow URL",
-            "example": "https://customer.example.com/webflow",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://customer.example.com/webflow"
           },
           "hostedFeedbackUrl": {
             "maxLength": 100,
@@ -136596,8 +136644,8 @@
               "string"
             ],
             "description": "URL for hosted feedback",
-            "example": "https://feedback.example.com",
-            "x-client-original-format": "uri"
+            "x-client-original-format": "uri",
+            "example": "https://feedback.example.com"
           }
         },
         "description": "Reference links for the pickup, such as customer webflow url."
@@ -139218,24 +139266,24 @@
             "minLength": 6,
             "pattern": "^([01]\\d|2[0-3])(00|15|30|45)(00)$",
             "type": "string",
-            "example": "130000",
-            "x-client-original-format": "HHMMSS"
+            "x-client-original-format": "HHMMSS",
+            "example": "130000"
           },
           "WeekEndPickUpNotifyTime": {
             "maxLength": 6,
             "minLength": 6,
             "pattern": "^([01]\\d|2[0-3])(00|15|30|45)(00)$",
             "type": "string",
-            "example": "130000",
-            "x-client-original-format": "HHMMSS"
+            "x-client-original-format": "HHMMSS",
+            "example": "130000"
           },
           "SundayPickUpNotifyTime": {
             "maxLength": 6,
             "minLength": 6,
             "pattern": "^([01]\\d|2[0-3])(00|15|30|45)(00)$",
             "type": "string",
-            "example": "130000",
-            "x-client-original-format": "HHMMSS"
+            "x-client-original-format": "HHMMSS",
+            "example": "130000"
           },
           "PickUpPendingStatusIndicator": {
             "type": "string",
@@ -139339,24 +139387,24 @@
             "minLength": 6,
             "pattern": "^([01]\\d|2[0-3])(00|15|30|45)(00)$",
             "type": "string",
-            "example": "130000",
-            "x-client-original-format": "HHMMSS"
+            "x-client-original-format": "HHMMSS",
+            "example": "130000"
           },
           "LatestTime": {
             "maxLength": 6,
             "minLength": 6,
             "pattern": "^([01]\\d|2[0-3])(00|15|30|45)(00)$",
             "type": "string",
-            "example": "130000",
-            "x-client-original-format": "HHMMSS"
+            "x-client-original-format": "HHMMSS",
+            "example": "130000"
           },
           "PreferredTime": {
             "maxLength": 6,
             "minLength": 6,
             "pattern": "^([01]\\d|2[0-3])(00|15|30|45)(00)$",
             "type": "string",
-            "example": "130000",
-            "x-client-original-format": "HHMMSS"
+            "x-client-original-format": "HHMMSS",
+            "example": "130000"
           }
         },
         "additionalProperties": {
@@ -139770,24 +139818,24 @@
             "minLength": 6,
             "pattern": "^([01]\\d|2[0-3])(00|15|30|45)(00)$",
             "type": "string",
-            "example": "130000",
-            "x-client-original-format": "HHMMSS"
+            "x-client-original-format": "HHMMSS",
+            "example": "130000"
           },
           "LatestTime": {
             "maxLength": 6,
             "minLength": 6,
             "pattern": "^([01]\\d|2[0-3])(00|15|30|45)(00)$",
             "type": "string",
-            "example": "130000",
-            "x-client-original-format": "HHMMSS"
+            "x-client-original-format": "HHMMSS",
+            "example": "130000"
           },
           "PreferredTime": {
             "maxLength": 6,
             "minLength": 6,
             "pattern": "^([01]\\d|2[0-3])(00|15|30|45)(00)$",
             "type": "string",
-            "example": "130000",
-            "x-client-original-format": "HHMMSS"
+            "x-client-original-format": "HHMMSS",
+            "example": "130000"
           }
         },
         "additionalProperties": {
@@ -141889,8 +141937,8 @@
           },
           "emailID": {
             "type": "string",
-            "example": "user@example.com",
-            "x-client-original-format": "email"
+            "x-client-original-format": "email",
+            "example": "user@example.com"
           },
           "smsPhonePrefix": {
             "type": "string",
@@ -192392,8 +192440,8 @@
             "string"
           ],
           "description": "URL for hosted tracking",
-          "example": "https://tracking.example.com",
-          "x-client-original-format": "uri"
+          "x-client-original-format": "uri",
+          "example": "https://tracking.example.com"
         },
         "customerWebflowUrl": {
           "maxLength": 1000,
@@ -192402,8 +192450,8 @@
             "string"
           ],
           "description": "Customer-facing webflow URL",
-          "example": "https://customer.example.com/webflow",
-          "x-client-original-format": "uri"
+          "x-client-original-format": "uri",
+          "example": "https://customer.example.com/webflow"
         },
         "hostedFeedbackUrl": {
           "maxLength": 100,
@@ -192412,8 +192460,8 @@
             "string"
           ],
           "description": "URL for hosted feedback",
-          "example": "https://feedback.example.com",
-          "x-client-original-format": "uri"
+          "x-client-original-format": "uri",
+          "example": "https://feedback.example.com"
         }
       }
     },
@@ -194371,24 +194419,24 @@
           "minLength": 6,
           "pattern": "^([01]\\d|2[0-3])(00|15|30|45)(00)$",
           "type": "string",
-          "example": "130000",
-          "x-client-original-format": "HHMMSS"
+          "x-client-original-format": "HHMMSS",
+          "example": "130000"
         },
         "LatestTime": {
           "maxLength": 6,
           "minLength": 6,
           "pattern": "^([01]\\d|2[0-3])(00|15|30|45)(00)$",
           "type": "string",
-          "example": "130000",
-          "x-client-original-format": "HHMMSS"
+          "x-client-original-format": "HHMMSS",
+          "example": "130000"
         },
         "PreferredTime": {
           "maxLength": 6,
           "minLength": 6,
           "pattern": "^([01]\\d|2[0-3])(00|15|30|45)(00)$",
           "type": "string",
-          "example": "130000",
-          "x-client-original-format": "HHMMSS"
+          "x-client-original-format": "HHMMSS",
+          "example": "130000"
         }
       },
       "additionalProperties": {
@@ -195707,8 +195755,8 @@
         },
         "emailID": {
           "type": "string",
-          "example": "user@example.com",
-          "x-client-original-format": "email"
+          "x-client-original-format": "email",
+          "example": "user@example.com"
         },
         "smsPhonePrefix": {
           "type": "string",
