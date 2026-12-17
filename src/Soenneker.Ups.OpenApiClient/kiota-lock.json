@@ -2,7 +2,7 @@
   "descriptionHash": "37272F550CA92F5B82A7FDD13D2B2881BA00197A366D22E02BE66D858EA2B77AA3405A61FEB02B721682255C3C8F51C34612B84BD0186806C73687B0A808FEE5",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "UpsOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Ups.OpenApiClient",
