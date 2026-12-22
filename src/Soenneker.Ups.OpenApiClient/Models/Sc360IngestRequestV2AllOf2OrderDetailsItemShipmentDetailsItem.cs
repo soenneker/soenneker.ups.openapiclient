@@ -205,7 +205,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
         public string LeadShipmentNumber { get => _explicitNullValueLeadShipmentNumber; set { _explicitNullValueLeadShipmentNumber = value; AdditionalData?.Remove("leadShipmentNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("leadShipmentNumber"); else _explicitNullProperties?.Remove("leadShipmentNumber"); } }
         private string _explicitNullValueLeadShipmentNumber = default!;
 #endif
-        /// <summary>Shipment instructions.</summary>
+        /// <summary>Shipment instructions for ORDER_CREATE.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Note { get => _explicitNullValueNote; set { _explicitNullValueNote = value; AdditionalData?.Remove("note"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("note"); else _explicitNullProperties?.Remove("note"); } }

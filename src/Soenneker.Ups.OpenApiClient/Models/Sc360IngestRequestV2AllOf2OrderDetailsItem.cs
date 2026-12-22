@@ -28,8 +28,8 @@ namespace Soenneker.Ups.OpenApiClient.Models
             else if (parseNode.GetChildNode("destinationTimeZoneOffset") is { } nullNodeDestinationTimeZoneOffset && nullNodeDestinationTimeZoneOffset.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DestinationTimeZoneOffset = null;
             if (parseNode.GetChildNode("orderCancelledDateTime") is null) { _explicitNullValueOrderCancelledDateTime = default!; _explicitNullProperties?.Remove("orderCancelledDateTime"); }
             else if (parseNode.GetChildNode("orderCancelledDateTime") is { } nullNodeOrderCancelledDateTime && nullNodeOrderCancelledDateTime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrderCancelledDateTime = null;
-            if (parseNode.GetChildNode("orderCancelledflag") is null) { _explicitNullValueOrderCancelledflag = default!; _explicitNullProperties?.Remove("orderCancelledflag"); }
-            else if (parseNode.GetChildNode("orderCancelledflag") is { } nullNodeOrderCancelledflag && nullNodeOrderCancelledflag.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrderCancelledflag = null;
+            if (parseNode.GetChildNode("orderCancelledFlag") is null) { _explicitNullValueOrderCancelledFlag = default!; _explicitNullProperties?.Remove("orderCancelledFlag"); }
+            else if (parseNode.GetChildNode("orderCancelledFlag") is { } nullNodeOrderCancelledFlag && nullNodeOrderCancelledFlag.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrderCancelledFlag = null;
             if (parseNode.GetChildNode("orderCancelledReason") is null) { _explicitNullValueOrderCancelledReason = default!; _explicitNullProperties?.Remove("orderCancelledReason"); }
             else if (parseNode.GetChildNode("orderCancelledReason") is { } nullNodeOrderCancelledReason && nullNodeOrderCancelledReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrderCancelledReason = null;
             if (parseNode.GetChildNode("orderCompletionDateTime") is null) { _explicitNullValueOrderCompletionDateTime = default!; _explicitNullProperties?.Remove("orderCompletionDateTime"); }
@@ -101,12 +101,12 @@ namespace Soenneker.Ups.OpenApiClient.Models
         /// <summary>Indicates whether the order was cancelled; the workbook specifies Y or N.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? OrderCancelledflag { get => _explicitNullValueOrderCancelledflag; set { _explicitNullValueOrderCancelledflag = value; AdditionalData?.Remove("orderCancelledflag"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("orderCancelledflag"); else _explicitNullProperties?.Remove("orderCancelledflag"); } }
-        private string? _explicitNullValueOrderCancelledflag = default!;
+        public string? OrderCancelledFlag { get => _explicitNullValueOrderCancelledFlag; set { _explicitNullValueOrderCancelledFlag = value; AdditionalData?.Remove("orderCancelledFlag"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("orderCancelledFlag"); else _explicitNullProperties?.Remove("orderCancelledFlag"); } }
+        private string? _explicitNullValueOrderCancelledFlag = default!;
 #nullable restore
 #else
-        public string OrderCancelledflag { get => _explicitNullValueOrderCancelledflag; set { _explicitNullValueOrderCancelledflag = value; AdditionalData?.Remove("orderCancelledflag"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("orderCancelledflag"); else _explicitNullProperties?.Remove("orderCancelledflag"); } }
-        private string _explicitNullValueOrderCancelledflag = default!;
+        public string OrderCancelledFlag { get => _explicitNullValueOrderCancelledFlag; set { _explicitNullValueOrderCancelledFlag = value; AdditionalData?.Remove("orderCancelledFlag"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("orderCancelledFlag"); else _explicitNullProperties?.Remove("orderCancelledFlag"); } }
+        private string _explicitNullValueOrderCancelledFlag = default!;
 #endif
         /// <summary>Reason why the order was cancelled.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -257,8 +257,8 @@ namespace Soenneker.Ups.OpenApiClient.Models
                 { "destinationTimeZoneName", n => { DestinationTimeZoneName = n.GetStringValue(); } },
                 { "destinationTimeZoneOffset", n => { DestinationTimeZoneOffset = n.GetDecimalValue(); } },
                 { "orderCancelledDateTime", n => { OrderCancelledDateTime = n.GetDateTimeOffsetValue(); } },
+                { "orderCancelledFlag", n => { OrderCancelledFlag = n.GetStringValue(); } },
                 { "orderCancelledReason", n => { OrderCancelledReason = n.GetStringValue(); } },
-                { "orderCancelledflag", n => { OrderCancelledflag = n.GetStringValue(); } },
                 { "orderCompletionDateTime", n => { OrderCompletionDateTime = n.GetDateTimeOffsetValue(); } },
                 { "orderNumber", n => { OrderNumber = n.GetStringValue(); } },
                 { "orderPlacedDate", n => { OrderPlacedDate = n.GetDateTimeOffsetValue(); } },
@@ -286,7 +286,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
             writer.WriteStringValue("destinationTimeZoneName", DestinationTimeZoneName);
             writer.WriteDecimalValue("destinationTimeZoneOffset", DestinationTimeZoneOffset);
             writer.WriteDateTimeOffsetValue("orderCancelledDateTime", OrderCancelledDateTime);
-            writer.WriteStringValue("orderCancelledflag", OrderCancelledflag);
+            writer.WriteStringValue("orderCancelledFlag", OrderCancelledFlag);
             writer.WriteStringValue("orderCancelledReason", OrderCancelledReason);
             writer.WriteDateTimeOffsetValue("orderCompletionDateTime", OrderCompletionDateTime);
             writer.WriteStringValue("orderNumber", OrderNumber);

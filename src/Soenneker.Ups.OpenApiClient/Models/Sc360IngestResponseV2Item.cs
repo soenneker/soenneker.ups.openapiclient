@@ -7,24 +7,25 @@ using System.IO;
 using System;
 namespace Soenneker.Ups.OpenApiClient.Models
 {
+    /// <summary>
+    /// Result for a shipment included in the request.
+    /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
-    #pragma warning disable CS1591
     public partial class Sc360IngestResponseV2Item : IAdditionalDataHolder, IParsable
-    #pragma warning restore CS1591
     , global::Soenneker.OpenApi.Generated.IOpenApiExplicitNulls {
         // Track explicitly assigned nulls separately from absent properties.
         private global::System.Collections.Generic.HashSet<string> _explicitNullProperties = null!;
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("additionalProperties") is null) { _explicitNullValueAdditionalProperties = default!; _explicitNullProperties?.Remove("additionalProperties"); }
+            else if (parseNode.GetChildNode("additionalProperties") is { } nullNodeAdditionalProperties && nullNodeAdditionalProperties.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AdditionalProperties = null;
             if (parseNode.GetChildNode("docId") is null) { _explicitNullValueDocId = default!; _explicitNullProperties?.Remove("docId"); }
             else if (parseNode.GetChildNode("docId") is { } nullNodeDocId && nullNodeDocId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DocId = null;
             if (parseNode.GetChildNode("docType") is null) { _explicitNullValueDocType = default!; _explicitNullProperties?.Remove("docType"); }
             else if (parseNode.GetChildNode("docType") is { } nullNodeDocType && nullNodeDocType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DocType = null;
             if (parseNode.GetChildNode("integrationDocId") is null) { _explicitNullValueIntegrationDocId = default!; _explicitNullProperties?.Remove("integrationDocId"); }
             else if (parseNode.GetChildNode("integrationDocId") is { } nullNodeIntegrationDocId && nullNodeIntegrationDocId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IntegrationDocId = null;
-            if (parseNode.GetChildNode("messageIds") is null) { _explicitNullValueMessageIds = default!; _explicitNullProperties?.Remove("messageIds"); }
-            else if (parseNode.GetChildNode("messageIds") is { } nullNodeMessageIds && nullNodeMessageIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MessageIds = null;
             if (parseNode.GetChildNode("orderNumber") is null) { _explicitNullValueOrderNumber = default!; _explicitNullProperties?.Remove("orderNumber"); }
             else if (parseNode.GetChildNode("orderNumber") is { } nullNodeOrderNumber && nullNodeOrderNumber.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrderNumber = null;
             if (parseNode.GetChildNode("shipmentNumber") is null) { _explicitNullValueShipmentNumber = default!; _explicitNullProperties?.Remove("shipmentNumber"); }
@@ -35,6 +36,16 @@ namespace Soenneker.Ups.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The additionalProperties property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public UntypedNode? AdditionalProperties { get => _explicitNullValueAdditionalProperties; set { _explicitNullValueAdditionalProperties = value; AdditionalData?.Remove("additionalProperties"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("additionalProperties"); else _explicitNullProperties?.Remove("additionalProperties"); } }
+        private UntypedNode? _explicitNullValueAdditionalProperties = default!;
+#nullable restore
+#else
+        public UntypedNode AdditionalProperties { get => _explicitNullValueAdditionalProperties; set { _explicitNullValueAdditionalProperties = value; AdditionalData?.Remove("additionalProperties"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("additionalProperties"); else _explicitNullProperties?.Remove("additionalProperties"); } }
+        private UntypedNode _explicitNullValueAdditionalProperties = default!;
+#endif
         /// <summary>Unique identifier for the JSON message, generated by the source system.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -65,16 +76,6 @@ namespace Soenneker.Ups.OpenApiClient.Models
         public string IntegrationDocId { get => _explicitNullValueIntegrationDocId; set { _explicitNullValueIntegrationDocId = value; AdditionalData?.Remove("integrationDocId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrationDocId"); else _explicitNullProperties?.Remove("integrationDocId"); } }
         private string _explicitNullValueIntegrationDocId = default!;
 #endif
-        /// <summary>Service bus message identifiers grouped by shipment and message index.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public global::Soenneker.Ups.OpenApiClient.Models.Sc360IngestResponseV2ItemAllOf2MessageIds? MessageIds { get => _explicitNullValueMessageIds; set { _explicitNullValueMessageIds = value; AdditionalData?.Remove("messageIds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("messageIds"); else _explicitNullProperties?.Remove("messageIds"); } }
-        private global::Soenneker.Ups.OpenApiClient.Models.Sc360IngestResponseV2ItemAllOf2MessageIds? _explicitNullValueMessageIds = default!;
-#nullable restore
-#else
-        public global::Soenneker.Ups.OpenApiClient.Models.Sc360IngestResponseV2ItemAllOf2MessageIds MessageIds { get => _explicitNullValueMessageIds; set { _explicitNullValueMessageIds = value; AdditionalData?.Remove("messageIds"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("messageIds"); else _explicitNullProperties?.Remove("messageIds"); } }
-        private global::Soenneker.Ups.OpenApiClient.Models.Sc360IngestResponseV2ItemAllOf2MessageIds _explicitNullValueMessageIds = default!;
-#endif
         /// <summary>Unique identifier for the order/load. An order could have multiple shipments.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -85,7 +86,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
         public string OrderNumber { get => _explicitNullValueOrderNumber; set { _explicitNullValueOrderNumber = value; AdditionalData?.Remove("orderNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("orderNumber"); else _explicitNullProperties?.Remove("orderNumber"); } }
         private string _explicitNullValueOrderNumber = default!;
 #endif
-        /// <summary>Unique identifier of a shipment</summary>
+        /// <summary>Unique identifier of a shipment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ShipmentNumber { get => _explicitNullValueShipmentNumber; set { _explicitNullValueShipmentNumber = value; AdditionalData?.Remove("shipmentNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shipmentNumber"); else _explicitNullProperties?.Remove("shipmentNumber"); } }
@@ -95,7 +96,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
         public string ShipmentNumber { get => _explicitNullValueShipmentNumber; set { _explicitNullValueShipmentNumber = value; AdditionalData?.Remove("shipmentNumber"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shipmentNumber"); else _explicitNullProperties?.Remove("shipmentNumber"); } }
         private string _explicitNullValueShipmentNumber = default!;
 #endif
-        /// <summary>shipmentUniqueKey is used to uniquely identify a shipment</summary>
+        /// <summary>Unique key identifying the shipment.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ShipmentUniquekey { get => _explicitNullValueShipmentUniquekey; set { _explicitNullValueShipmentUniquekey = value; AdditionalData?.Remove("shipmentUniquekey"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("shipmentUniquekey"); else _explicitNullProperties?.Remove("shipmentUniquekey"); } }
@@ -130,10 +131,10 @@ namespace Soenneker.Ups.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>(7)
             {
+                { "additionalProperties", n => { AdditionalProperties = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "docId", n => { DocId = n.GetStringValue(); } },
                 { "docType", n => { DocType = n.GetStringValue(); } },
                 { "integrationDocId", n => { IntegrationDocId = n.GetStringValue(); } },
-                { "messageIds", n => { MessageIds = n.GetObjectValue<global::Soenneker.Ups.OpenApiClient.Models.Sc360IngestResponseV2ItemAllOf2MessageIds>(global::Soenneker.Ups.OpenApiClient.Models.Sc360IngestResponseV2ItemAllOf2MessageIds.CreateFromDiscriminatorValue); } },
                 { "orderNumber", n => { OrderNumber = n.GetStringValue(); } },
                 { "shipmentNumber", n => { ShipmentNumber = n.GetStringValue(); } },
                 { "shipmentUniquekey", n => { ShipmentUniquekey = n.GetStringValue(); } },
@@ -146,10 +147,10 @@ namespace Soenneker.Ups.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteObjectValue<UntypedNode>("additionalProperties", AdditionalProperties);
             writer.WriteStringValue("docId", DocId);
             writer.WriteStringValue("docType", DocType);
             writer.WriteStringValue("integrationDocId", IntegrationDocId);
-            writer.WriteObjectValue<global::Soenneker.Ups.OpenApiClient.Models.Sc360IngestResponseV2ItemAllOf2MessageIds>("messageIds", MessageIds);
             writer.WriteStringValue("orderNumber", OrderNumber);
             writer.WriteStringValue("shipmentNumber", ShipmentNumber);
             writer.WriteStringValue("shipmentUniquekey", ShipmentUniquekey);

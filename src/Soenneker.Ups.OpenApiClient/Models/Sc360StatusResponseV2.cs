@@ -18,30 +18,39 @@ namespace Soenneker.Ups.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("components") is null) { _explicitNullValueComponents = default!; _explicitNullProperties?.Remove("components"); }
-            else if (parseNode.GetChildNode("components") is { } nullNodeComponents && nullNodeComponents.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Components = null;
+            if (parseNode.GetChildNode("docType") is null) { _explicitNullValueDocType = default!; _explicitNullProperties?.Remove("docType"); }
+            else if (parseNode.GetChildNode("docType") is { } nullNodeDocType && nullNodeDocType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DocType = null;
             if (parseNode.GetChildNode("integrationDocId") is null) { _explicitNullValueIntegrationDocId = default!; _explicitNullProperties?.Remove("integrationDocId"); }
             else if (parseNode.GetChildNode("integrationDocId") is { } nullNodeIntegrationDocId && nullNodeIntegrationDocId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IntegrationDocId = null;
             if (parseNode.GetChildNode("overallStatus") is null) { _explicitNullValueOverallStatus = default!; _explicitNullProperties?.Remove("overallStatus"); }
             else if (parseNode.GetChildNode("overallStatus") is { } nullNodeOverallStatus && nullNodeOverallStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OverallStatus = null;
+            if (parseNode.GetChildNode("processingDetails") is null) { _explicitNullValueProcessingDetails = default!; _explicitNullProperties?.Remove("processingDetails"); }
+            else if (parseNode.GetChildNode("processingDetails") is { } nullNodeProcessingDetails && nullNodeProcessingDetails.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProcessingDetails = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Per-component processing status for the document.</summary>
+        /// <summary>Document type recorded for the submitted document, when available.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusResponseV2Components? Components { get => _explicitNullValueComponents; set { _explicitNullValueComponents = value; AdditionalData?.Remove("components"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("components"); else _explicitNullProperties?.Remove("components"); } }
-        private global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusResponseV2Components? _explicitNullValueComponents = default!;
+        public string? DocType { get => _explicitNullValueDocType; set { _explicitNullValueDocType = value; AdditionalData?.Remove("docType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("docType"); else _explicitNullProperties?.Remove("docType"); } }
+        private string? _explicitNullValueDocType = default!;
 #nullable restore
 #else
-        public global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusResponseV2Components Components { get => _explicitNullValueComponents; set { _explicitNullValueComponents = value; AdditionalData?.Remove("components"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("components"); else _explicitNullProperties?.Remove("components"); } }
-        private global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusResponseV2Components _explicitNullValueComponents = default!;
+        public string DocType { get => _explicitNullValueDocType; set { _explicitNullValueDocType = value; AdditionalData?.Remove("docType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("docType"); else _explicitNullProperties?.Remove("docType"); } }
+        private string _explicitNullValueDocType = default!;
 #endif
-        /// <summary>Unique identifier for the whole file, echoed from the status request.</summary>
-        public Guid? IntegrationDocId { get => _explicitNullValueIntegrationDocId; set { _explicitNullValueIntegrationDocId = value; AdditionalData?.Remove("integrationDocId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrationDocId"); else _explicitNullProperties?.Remove("integrationDocId"); } }
-        private Guid? _explicitNullValueIntegrationDocId = default!;
-        /// <summary>Aggregate processing status across all components, such as Completed, Failed, PartiallyCompleted, or InProgress.</summary>
+        /// <summary>Identifier of the document whose status was requested.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? IntegrationDocId { get => _explicitNullValueIntegrationDocId; set { _explicitNullValueIntegrationDocId = value; AdditionalData?.Remove("integrationDocId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrationDocId"); else _explicitNullProperties?.Remove("integrationDocId"); } }
+        private string? _explicitNullValueIntegrationDocId = default!;
+#nullable restore
+#else
+        public string IntegrationDocId { get => _explicitNullValueIntegrationDocId; set { _explicitNullValueIntegrationDocId = value; AdditionalData?.Remove("integrationDocId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrationDocId"); else _explicitNullProperties?.Remove("integrationDocId"); } }
+        private string _explicitNullValueIntegrationDocId = default!;
+#endif
+        /// <summary>Aggregate status; values include Success, Failed, PartiallyCompleted, and Partial Failed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? OverallStatus { get => _explicitNullValueOverallStatus; set { _explicitNullValueOverallStatus = value; AdditionalData?.Remove("overallStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("overallStatus"); else _explicitNullProperties?.Remove("overallStatus"); } }
@@ -50,6 +59,16 @@ namespace Soenneker.Ups.OpenApiClient.Models
 #else
         public string OverallStatus { get => _explicitNullValueOverallStatus; set { _explicitNullValueOverallStatus = value; AdditionalData?.Remove("overallStatus"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("overallStatus"); else _explicitNullProperties?.Remove("overallStatus"); } }
         private string _explicitNullValueOverallStatus = default!;
+#endif
+        /// <summary>Counts and per-order processing outcomes recorded for the document.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusResponseV2ProcessingDetails? ProcessingDetails { get => _explicitNullValueProcessingDetails; set { _explicitNullValueProcessingDetails = value; AdditionalData?.Remove("processingDetails"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("processingDetails"); else _explicitNullProperties?.Remove("processingDetails"); } }
+        private global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusResponseV2ProcessingDetails? _explicitNullValueProcessingDetails = default!;
+#nullable restore
+#else
+        public global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusResponseV2ProcessingDetails ProcessingDetails { get => _explicitNullValueProcessingDetails; set { _explicitNullValueProcessingDetails = value; AdditionalData?.Remove("processingDetails"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("processingDetails"); else _explicitNullProperties?.Remove("processingDetails"); } }
+        private global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusResponseV2ProcessingDetails _explicitNullValueProcessingDetails = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusResponseV2"/> and sets the default values.
@@ -74,11 +93,12 @@ namespace Soenneker.Ups.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
-                { "components", n => { Components = n.GetObjectValue<global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusResponseV2Components>(global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusResponseV2Components.CreateFromDiscriminatorValue); } },
-                { "integrationDocId", n => { IntegrationDocId = n.GetGuidValue(); } },
+                { "docType", n => { DocType = n.GetStringValue(); } },
+                { "integrationDocId", n => { IntegrationDocId = n.GetStringValue(); } },
                 { "overallStatus", n => { OverallStatus = n.GetStringValue(); } },
+                { "processingDetails", n => { ProcessingDetails = n.GetObjectValue<global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusResponseV2ProcessingDetails>(global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusResponseV2ProcessingDetails.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -88,9 +108,10 @@ namespace Soenneker.Ups.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusResponseV2Components>("components", Components);
-            writer.WriteGuidValue("integrationDocId", IntegrationDocId);
+            writer.WriteStringValue("docType", DocType);
+            writer.WriteStringValue("integrationDocId", IntegrationDocId);
             writer.WriteStringValue("overallStatus", OverallStatus);
+            writer.WriteObjectValue<global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusResponseV2ProcessingDetails>("processingDetails", ProcessingDetails);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

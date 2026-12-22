@@ -24,9 +24,16 @@ namespace Soenneker.Ups.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Unique identifier for the whole file, returned by the document ingest endpoint.</summary>
-        public Guid? IntegrationDocId { get => _explicitNullValueIntegrationDocId; set { _explicitNullValueIntegrationDocId = value; AdditionalData?.Remove("integrationDocId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrationDocId"); else _explicitNullProperties?.Remove("integrationDocId"); } }
-        private Guid? _explicitNullValueIntegrationDocId = default!;
+        /// <summary>Identifier of the previously submitted document. UUID format is not required.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? IntegrationDocId { get => _explicitNullValueIntegrationDocId; set { _explicitNullValueIntegrationDocId = value; AdditionalData?.Remove("integrationDocId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrationDocId"); else _explicitNullProperties?.Remove("integrationDocId"); } }
+        private string? _explicitNullValueIntegrationDocId = default!;
+#nullable restore
+#else
+        public string IntegrationDocId { get => _explicitNullValueIntegrationDocId; set { _explicitNullValueIntegrationDocId = value; AdditionalData?.Remove("integrationDocId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrationDocId"); else _explicitNullProperties?.Remove("integrationDocId"); } }
+        private string _explicitNullValueIntegrationDocId = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusRequestV2"/> and sets the default values.
         /// </summary>
@@ -52,7 +59,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "integrationDocId", n => { IntegrationDocId = n.GetGuidValue(); } },
+                { "integrationDocId", n => { IntegrationDocId = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -62,7 +69,7 @@ namespace Soenneker.Ups.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteGuidValue("integrationDocId", IntegrationDocId);
+            writer.WriteStringValue("integrationDocId", IntegrationDocId);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

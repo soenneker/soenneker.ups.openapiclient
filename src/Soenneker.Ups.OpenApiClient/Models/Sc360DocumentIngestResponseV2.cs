@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Ups.OpenApiClient.Models
 {
     /// <summary>
-    /// Document ingest acknowledgement response.
+    /// Document ingest operation result.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class Sc360DocumentIngestResponseV2 : IAdditionalDataHolder, IParsable
@@ -18,69 +18,43 @@ namespace Soenneker.Ups.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
-            if (parseNode.GetChildNode("docId") is null) { _explicitNullValueDocId = default!; _explicitNullProperties?.Remove("docId"); }
-            else if (parseNode.GetChildNode("docId") is { } nullNodeDocId && nullNodeDocId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DocId = null;
-            if (parseNode.GetChildNode("docType") is null) { _explicitNullValueDocType = default!; _explicitNullProperties?.Remove("docType"); }
-            else if (parseNode.GetChildNode("docType") is { } nullNodeDocType && nullNodeDocType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DocType = null;
-            if (parseNode.GetChildNode("integrationDocId") is null) { _explicitNullValueIntegrationDocId = default!; _explicitNullProperties?.Remove("integrationDocId"); }
-            else if (parseNode.GetChildNode("integrationDocId") is { } nullNodeIntegrationDocId && nullNodeIntegrationDocId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IntegrationDocId = null;
-            if (parseNode.GetChildNode("messageId") is null) { _explicitNullValueMessageId = default!; _explicitNullProperties?.Remove("messageId"); }
-            else if (parseNode.GetChildNode("messageId") is { } nullNodeMessageId && nullNodeMessageId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MessageId = null;
-            if (parseNode.GetChildNode("uniqueFileName") is null) { _explicitNullValueUniqueFileName = default!; _explicitNullProperties?.Remove("uniqueFileName"); }
-            else if (parseNode.GetChildNode("uniqueFileName") is { } nullNodeUniqueFileName && nullNodeUniqueFileName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UniqueFileName = null;
+            if (parseNode.GetChildNode("errors") is null) { _explicitNullValueErrors = default!; _explicitNullProperties?.Remove("errors"); }
+            else if (parseNode.GetChildNode("errors") is { } nullNodeErrors && nullNodeErrors.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Errors = null;
+            if (parseNode.GetChildNode("isCompleted") is null) { _explicitNullValueIsCompleted = default!; _explicitNullProperties?.Remove("isCompleted"); }
+            else if (parseNode.GetChildNode("isCompleted") is { } nullNodeIsCompleted && nullNodeIsCompleted.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsCompleted = null;
+            if (parseNode.GetChildNode("isFaulted") is null) { _explicitNullValueIsFaulted = default!; _explicitNullProperties?.Remove("isFaulted"); }
+            else if (parseNode.GetChildNode("isFaulted") is { } nullNodeIsFaulted && nullNodeIsFaulted.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsFaulted = null;
+            if (parseNode.GetChildNode("result") is null) { _explicitNullValueResult = default!; _explicitNullProperties?.Remove("result"); }
+            else if (parseNode.GetChildNode("result") is { } nullNodeResult && nullNodeResult.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Result = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>UUID/GUID identifying the document.</summary>
+        /// <summary>Errors reported while processing the document.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? DocId { get => _explicitNullValueDocId; set { _explicitNullValueDocId = value; AdditionalData?.Remove("docId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("docId"); else _explicitNullProperties?.Remove("docId"); } }
-        private string? _explicitNullValueDocId = default!;
+        public List<global::Soenneker.Ups.OpenApiClient.Models.Sc360DocumentIngestResponseV2ErrorsItem>? Errors { get => _explicitNullValueErrors; set { _explicitNullValueErrors = value; AdditionalData?.Remove("errors"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("errors"); else _explicitNullProperties?.Remove("errors"); } }
+        private List<global::Soenneker.Ups.OpenApiClient.Models.Sc360DocumentIngestResponseV2ErrorsItem>? _explicitNullValueErrors = default!;
 #nullable restore
 #else
-        public string DocId { get => _explicitNullValueDocId; set { _explicitNullValueDocId = value; AdditionalData?.Remove("docId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("docId"); else _explicitNullProperties?.Remove("docId"); } }
-        private string _explicitNullValueDocId = default!;
+        public List<global::Soenneker.Ups.OpenApiClient.Models.Sc360DocumentIngestResponseV2ErrorsItem> Errors { get => _explicitNullValueErrors; set { _explicitNullValueErrors = value; AdditionalData?.Remove("errors"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("errors"); else _explicitNullProperties?.Remove("errors"); } }
+        private List<global::Soenneker.Ups.OpenApiClient.Models.Sc360DocumentIngestResponseV2ErrorsItem> _explicitNullValueErrors = default!;
 #endif
-        /// <summary>Type of document that was uploaded.</summary>
+        /// <summary>Whether the document ingest operation has completed.</summary>
+        public bool? IsCompleted { get => _explicitNullValueIsCompleted; set { _explicitNullValueIsCompleted = value; AdditionalData?.Remove("isCompleted"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isCompleted"); else _explicitNullProperties?.Remove("isCompleted"); } }
+        private bool? _explicitNullValueIsCompleted = default!;
+        /// <summary>Whether the document ingest operation failed.</summary>
+        public bool? IsFaulted { get => _explicitNullValueIsFaulted; set { _explicitNullValueIsFaulted = value; AdditionalData?.Remove("isFaulted"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isFaulted"); else _explicitNullProperties?.Remove("isFaulted"); } }
+        private bool? _explicitNullValueIsFaulted = default!;
+        /// <summary>The result property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public string? DocType { get => _explicitNullValueDocType; set { _explicitNullValueDocType = value; AdditionalData?.Remove("docType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("docType"); else _explicitNullProperties?.Remove("docType"); } }
-        private string? _explicitNullValueDocType = default!;
+        public global::Soenneker.Ups.OpenApiClient.Models.Sc360DocumentIngestResponseV2Result? Result { get => _explicitNullValueResult; set { _explicitNullValueResult = value; AdditionalData?.Remove("result"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("result"); else _explicitNullProperties?.Remove("result"); } }
+        private global::Soenneker.Ups.OpenApiClient.Models.Sc360DocumentIngestResponseV2Result? _explicitNullValueResult = default!;
 #nullable restore
 #else
-        public string DocType { get => _explicitNullValueDocType; set { _explicitNullValueDocType = value; AdditionalData?.Remove("docType"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("docType"); else _explicitNullProperties?.Remove("docType"); } }
-        private string _explicitNullValueDocType = default!;
-#endif
-        /// <summary>Unique identifier for the whole file, generated by the document ingest endpoint and returned for status lookup.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? IntegrationDocId { get => _explicitNullValueIntegrationDocId; set { _explicitNullValueIntegrationDocId = value; AdditionalData?.Remove("integrationDocId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrationDocId"); else _explicitNullProperties?.Remove("integrationDocId"); } }
-        private string? _explicitNullValueIntegrationDocId = default!;
-#nullable restore
-#else
-        public string IntegrationDocId { get => _explicitNullValueIntegrationDocId; set { _explicitNullValueIntegrationDocId = value; AdditionalData?.Remove("integrationDocId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("integrationDocId"); else _explicitNullProperties?.Remove("integrationDocId"); } }
-        private string _explicitNullValueIntegrationDocId = default!;
-#endif
-        /// <summary>Service bus message identifier for the published document.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? MessageId { get => _explicitNullValueMessageId; set { _explicitNullValueMessageId = value; AdditionalData?.Remove("messageId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("messageId"); else _explicitNullProperties?.Remove("messageId"); } }
-        private string? _explicitNullValueMessageId = default!;
-#nullable restore
-#else
-        public string MessageId { get => _explicitNullValueMessageId; set { _explicitNullValueMessageId = value; AdditionalData?.Remove("messageId"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("messageId"); else _explicitNullProperties?.Remove("messageId"); } }
-        private string _explicitNullValueMessageId = default!;
-#endif
-        /// <summary>Unique file name used to identify the attachment.</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public string? UniqueFileName { get => _explicitNullValueUniqueFileName; set { _explicitNullValueUniqueFileName = value; AdditionalData?.Remove("uniqueFileName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("uniqueFileName"); else _explicitNullProperties?.Remove("uniqueFileName"); } }
-        private string? _explicitNullValueUniqueFileName = default!;
-#nullable restore
-#else
-        public string UniqueFileName { get => _explicitNullValueUniqueFileName; set { _explicitNullValueUniqueFileName = value; AdditionalData?.Remove("uniqueFileName"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("uniqueFileName"); else _explicitNullProperties?.Remove("uniqueFileName"); } }
-        private string _explicitNullValueUniqueFileName = default!;
+        public global::Soenneker.Ups.OpenApiClient.Models.Sc360DocumentIngestResponseV2Result Result { get => _explicitNullValueResult; set { _explicitNullValueResult = value; AdditionalData?.Remove("result"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("result"); else _explicitNullProperties?.Remove("result"); } }
+        private global::Soenneker.Ups.OpenApiClient.Models.Sc360DocumentIngestResponseV2Result _explicitNullValueResult = default!;
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Ups.OpenApiClient.Models.Sc360DocumentIngestResponseV2"/> and sets the default values.
@@ -105,13 +79,12 @@ namespace Soenneker.Ups.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
-                { "docId", n => { DocId = n.GetStringValue(); } },
-                { "docType", n => { DocType = n.GetStringValue(); } },
-                { "integrationDocId", n => { IntegrationDocId = n.GetStringValue(); } },
-                { "messageId", n => { MessageId = n.GetStringValue(); } },
-                { "uniqueFileName", n => { UniqueFileName = n.GetStringValue(); } },
+                { "errors", n => { Errors = n.GetCollectionOfObjectValues<global::Soenneker.Ups.OpenApiClient.Models.Sc360DocumentIngestResponseV2ErrorsItem>(global::Soenneker.Ups.OpenApiClient.Models.Sc360DocumentIngestResponseV2ErrorsItem.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "isCompleted", n => { IsCompleted = n.GetBoolValue(); } },
+                { "isFaulted", n => { IsFaulted = n.GetBoolValue(); } },
+                { "result", n => { Result = n.GetObjectValue<global::Soenneker.Ups.OpenApiClient.Models.Sc360DocumentIngestResponseV2Result>(global::Soenneker.Ups.OpenApiClient.Models.Sc360DocumentIngestResponseV2Result.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -121,11 +94,10 @@ namespace Soenneker.Ups.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteStringValue("docId", DocId);
-            writer.WriteStringValue("docType", DocType);
-            writer.WriteStringValue("integrationDocId", IntegrationDocId);
-            writer.WriteStringValue("messageId", MessageId);
-            writer.WriteStringValue("uniqueFileName", UniqueFileName);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Ups.OpenApiClient.Models.Sc360DocumentIngestResponseV2ErrorsItem>("errors", Errors);
+            writer.WriteBoolValue("isCompleted", IsCompleted);
+            writer.WriteBoolValue("isFaulted", IsFaulted);
+            writer.WriteObjectValue<global::Soenneker.Ups.OpenApiClient.Models.Sc360DocumentIngestResponseV2Result>("result", Result);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

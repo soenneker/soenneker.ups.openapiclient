@@ -42,6 +42,7 @@ namespace Soenneker.Ups.OpenApiClient.UPSSCSTransportation.Status
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Ups.OpenApiClient.Models.Sc360ErrorResponseV1">When receiving a 400 status code</exception>
         /// <exception cref="global::Soenneker.Ups.OpenApiClient.Models.Sc360ErrorResponseV1">When receiving a 401 status code</exception>
+        /// <exception cref="global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusNotFoundResponseV2">When receiving a 404 status code</exception>
         /// <exception cref="global::Soenneker.Ups.OpenApiClient.Models.Sc360ErrorResponseV1">When receiving a 500 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -58,6 +59,7 @@ namespace Soenneker.Ups.OpenApiClient.UPSSCSTransportation.Status
             {
                 { "400", global::Soenneker.Ups.OpenApiClient.Models.Sc360ErrorResponseV1.CreateFromDiscriminatorValue },
                 { "401", global::Soenneker.Ups.OpenApiClient.Models.Sc360ErrorResponseV1.CreateFromDiscriminatorValue },
+                { "404", global::Soenneker.Ups.OpenApiClient.Models.Sc360StatusNotFoundResponseV2.CreateFromDiscriminatorValue },
                 { "500", global::Soenneker.Ups.OpenApiClient.Models.Sc360ErrorResponseV1.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },

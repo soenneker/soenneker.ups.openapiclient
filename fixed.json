@@ -62219,22 +62219,38 @@
                 "$ref": "#/components/schemas/Sc360IngestRequestV2"
               },
               "example": {
-                "integrationDocId": "integ-12345",
                 "docId": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb",
-                "docType": "Order",
+                "docType": "ORDER_CREATE",
                 "docDateTime": "2023-07-09T11:07:38.446Z",
-                "docFlow": "Inbound",
+                "docFlow": "TRANSPORTATION",
                 "docVer": "2.0.0.0",
-                "sourceSystem": "bomi",
+                "sourceSystem": "HCSourceSystem",
                 "orderDetails": [
                   {
                     "customerAccountNumber": "DEMO",
                     "orderNumber": "LD123437",
+                    "orderPlacedDate": "2023-07-09T11:07:38.446Z",
+                    "shipmentServiceLevel": "Ground",
                     "shipmentDetails": [
                       {
                         "shipmentNumber": "SN1658566",
                         "shipmentUniqueKey": "DEMO_SN1658566_20230709",
-                        "shipmentPlacedDate": "2019-08-24T14:15:22Z"
+                        "scheduledDeliveryDateTime": "2023-07-12T18:00:00Z",
+                        "scheduledDeliveryDateTimeZone": "America/New_York",
+                        "carrier": {
+                          "carrierCode": "UPS",
+                          "carrierName": "UPS",
+                          "carrierType": "Parcel"
+                        },
+                        "partyDetails": [
+                          {
+                            "addressLine1": "123 Example Street",
+                            "city": "Parsippany",
+                            "countryCode": "US",
+                            "postalCode": "07054",
+                            "type": "Destination"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -62268,17 +62284,12 @@
                 },
                 "example": [
                   {
-                    "integrationDocId": "integ-12345",
+                    "integrationDocId": "4c97b00c-bd7d-4625-96fe-0322b56842aa",
+                    "docId": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb",
+                    "docType": "ORDER_CREATE",
                     "orderNumber": "LD123437",
                     "shipmentNumber": "SN1658566",
-                    "shipmentUniquekey": "DEMO_SN1658566_20230709",
-                    "docId": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb",
-                    "docType": "Order",
-                    "messageIds": {
-                      "SN1658566": {
-                        "0": "27628ba3-6996-4c01-a0f5-0d4c6ac2d337"
-                      }
-                    }
+                    "shipmentUniquekey": "DEMO_SN1658566_20230709"
                   }
                 ],
                 "x-client-original-success-schema": {
@@ -62317,8 +62328,8 @@
                 "example": {
                   "errors": [
                     {
-                      "code": null,
-                      "description": "The API request is invalid or improperly formed. Please check the syntax and try again"
+                      "code": "400",
+                      "message": "The API request is invalid or improperly formed. Please check the syntax and try again"
                     }
                   ]
                 }
@@ -62356,17 +62367,12 @@
                 },
                 "example": [
                   {
-                    "integrationDocId": "integ-12345",
+                    "integrationDocId": "4c97b00c-bd7d-4625-96fe-0322b56842aa",
+                    "docId": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb",
+                    "docType": "ORDER_CREATE",
                     "orderNumber": "LD123437",
                     "shipmentNumber": "SN1658566",
-                    "shipmentUniquekey": "DEMO_SN1658566_20230709",
-                    "docId": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb",
-                    "docType": "Order",
-                    "messageIds": {
-                      "SN1658566": {
-                        "0": "27628ba3-6996-4c01-a0f5-0d4c6ac2d337"
-                      }
-                    }
+                    "shipmentUniquekey": "DEMO_SN1658566_20230709"
                   }
                 ],
                 "x-client-original-success-schema": {
@@ -62385,7 +62391,7 @@
         "servers": [
           {
             "url": "https://onlinetools.ups.com/api/transaction-visibility-dashboard/{version}",
-            "description": "Not Available. Coming Soon",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v2",
@@ -62438,7 +62444,7 @@
           "required": true
         },
         "responses": {
-          "202": {
+          "200": {
             "description": "Success",
             "headers": {
               "BkndTransId": {
@@ -62460,11 +62466,12 @@
                   "$ref": "#/components/schemas/Sc360DocumentIngestResponseV2"
                 },
                 "example": {
-                  "integrationDocId": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-                  "docId": "E5DED830-A6F3-454A-93A6-15A63ABF454A",
-                  "docType": "POD",
-                  "uniqueFileName": "POD_BRS1-0002937200073610029550471_1002955047_LTB1_BRGEE.jpeg",
-                  "messageId": "27628ba3-6996-4c01-a0f5-0d4c6ac2d337"
+                  "errors": [],
+                  "isCompleted": true,
+                  "isFaulted": false,
+                  "result": {
+                    "uniqueFileName": "Test-file.jpeg"
+                  }
                 }
               }
             }
@@ -62541,38 +62548,6 @@
           "500": {
             "description": "Internal server error. A server-side issue is preventing the request from being processed.",
             "$ref": "#/components/responses/UPSSCSTransportation_ServerError"
-          },
-          "200": {
-            "description": "Success",
-            "headers": {
-              "BkndTransId": {
-                "$ref": "#/components/headers/UPSSCSTransportation_BkndTransId"
-              },
-              "transId": {
-                "$ref": "#/components/headers/UPSSCSTransportation_transId"
-              },
-              "transactionSrc": {
-                "$ref": "#/components/headers/UPSSCSTransportation_transactionSrc"
-              },
-              "Content-Type": {
-                "$ref": "#/components/headers/UPSSCSTransportation_Content-Type"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Sc360DocumentIngestResponseV2"
-                },
-                "example": {
-                  "integrationDocId": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
-                  "docId": "E5DED830-A6F3-454A-93A6-15A63ABF454A",
-                  "docType": "POD",
-                  "uniqueFileName": "POD_BRS1-0002937200073610029550471_1002955047_LTB1_BRGEE.jpeg",
-                  "messageId": "27628ba3-6996-4c01-a0f5-0d4c6ac2d337"
-                }
-              }
-            },
-            "x-client-success-response-status": "202"
           }
         },
         "security": [
@@ -62583,7 +62558,7 @@
         "servers": [
           {
             "url": "https://onlinetools.ups.com/api/transaction-visibility-dashboard/{version}",
-            "description": "Not Available. Coming Soon",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v2",
@@ -62642,23 +62617,32 @@
                   "$ref": "#/components/schemas/Sc360StatusResponseV2"
                 },
                 "example": {
-                  "integrationDocId": "3f2504e0-4f89-11d3-9a0c-0305e82c3301",
-                  "overallStatus": "PartiallyCompleted",
-                  "components": {
-                    "postgres": {
-                      "status": "Failed",
-                      "retryCount": 3,
-                      "errorCode": "DATABASE_UNAVAILABLE"
-                    },
-                    "adlsStatus": "Completed",
-                    "orderDetails": [
+                  "integrationDocId": "status-doc-123",
+                  "docType": "ORDER_CREATE",
+                  "overallStatus": "Partial Failed",
+                  "processingDetails": {
+                    "totalOrders": 2,
+                    "successCount": 1,
+                    "failedCount": 1,
+                    "orders": [
                       {
-                        "orderNumber": "1",
-                        "Status": "Failed"
+                        "orderNumber": "ORDER-1",
+                        "status": "Failed",
+                        "error": "Shipment validation failed.",
+                        "totalShipments": 1,
+                        "failedShipments": [
+                          {
+                            "shipmentNumber": "SHIPMENT-1",
+                            "error": "Missing carrier information."
+                          }
+                        ]
                       },
                       {
-                        "orderNumber": "2",
-                        "Status": "Successful"
+                        "orderNumber": "ORDER-2",
+                        "status": "Successful",
+                        "error": null,
+                        "totalShipments": null,
+                        "failedShipments": []
                       }
                     ]
                   }
@@ -62708,6 +62692,21 @@
             "description": "Unauthorized. Returned when the bearer token is missing or invalid.",
             "$ref": "#/components/responses/UPSSCSTransportation_Unauthorized"
           },
+          "404": {
+            "description": "No status record was found for the supplied integrationDocId.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sc360StatusNotFoundResponseV2"
+                },
+                "example": {
+                  "integrationDocId": "missing-doc",
+                  "description": "No status found for the given integrationDocId.",
+                  "status": 404
+                }
+              }
+            }
+          },
           "500": {
             "description": "Internal server error. A server-side issue is preventing the request from being processed.",
             "$ref": "#/components/responses/UPSSCSTransportation_ServerError"
@@ -62721,7 +62720,7 @@
         "servers": [
           {
             "url": "https://onlinetools.ups.com/api/transaction-visibility-dashboard/{version}",
-            "description": "Not Available. Coming Soon",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v2",
@@ -109886,7 +109885,7 @@
           "sku": {
             "maxLength": 100,
             "type": "string",
-            "description": "An ID that identify the product/variant from the brand's catalog."
+            "description": "An ID that identify the product/variant from the brand\uFFFDs catalog."
           },
           "upc": {
             "maxLength": 100,
@@ -130357,15 +130356,472 @@
         "example": "01"
       },
       "Sc360IngestRequestV2": {
+        "unevaluatedProperties": {
+          "not": {}
+        },
+        "required": [
+          "docId",
+          "docType",
+          "docDateTime",
+          "docFlow",
+          "orderDetails",
+          "sourceSystem"
+        ],
         "type": "object",
         "allOf": [
           {
-            "$ref": "#/components/schemas/Sc360IngestBaseV2"
+            "if": {
+              "required": [
+                "docType"
+              ],
+              "properties": {
+                "docType": {
+                  "enum": [
+                    "ORDER_CREATE",
+                    "ORDER_UPDATE",
+                    "ORDER_CANCEL",
+                    "ORDER_STATUS",
+                    "ORDER_EXCEPTION",
+                    "SENSOR_DATA"
+                  ],
+                  "x-ms-enum": {
+                    "name": "DocType",
+                    "modelAsString": false,
+                    "values": [
+                      {
+                        "value": "ORDER_CREATE",
+                        "name": "OrderCreate"
+                      },
+                      {
+                        "value": "ORDER_UPDATE",
+                        "name": "OrderUpdate"
+                      },
+                      {
+                        "value": "ORDER_CANCEL",
+                        "name": "OrderCancel"
+                      },
+                      {
+                        "value": "ORDER_STATUS",
+                        "name": "OrderStatus"
+                      },
+                      {
+                        "value": "ORDER_EXCEPTION",
+                        "name": "OrderException"
+                      },
+                      {
+                        "value": "SENSOR_DATA",
+                        "name": "SensorData"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "orderDetails": {
+                  "minItems": 1,
+                  "items": {
+                    "required": [
+                      "shipmentDetails"
+                    ],
+                    "properties": {
+                      "shipmentDetails": {
+                        "minItems": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           {
-            "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2"
+            "if": {
+              "required": [
+                "docType"
+              ],
+              "properties": {
+                "docType": {
+                  "enum": [
+                    "ORDER_CREATE",
+                    "ORDER_UPDATE",
+                    "ORDER_CANCEL",
+                    "ORDER_EXCEPTION",
+                    "SENSOR_DATA"
+                  ],
+                  "x-ms-enum": {
+                    "name": "DocType",
+                    "modelAsString": false,
+                    "values": [
+                      {
+                        "value": "ORDER_CREATE",
+                        "name": "OrderCreate"
+                      },
+                      {
+                        "value": "ORDER_UPDATE",
+                        "name": "OrderUpdate"
+                      },
+                      {
+                        "value": "ORDER_CANCEL",
+                        "name": "OrderCancel"
+                      },
+                      {
+                        "value": "ORDER_EXCEPTION",
+                        "name": "OrderException"
+                      },
+                      {
+                        "value": "SENSOR_DATA",
+                        "name": "SensorData"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "docVer"
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "docType"
+              ],
+              "properties": {
+                "docType": {
+                  "const": "ORDER_STATUS"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "transactionType"
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "docType"
+              ],
+              "properties": {
+                "docType": {
+                  "const": "ORDER_CREATE"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "orderDetails": {
+                  "items": {
+                    "required": [
+                      "orderPlacedDate",
+                      "shipmentServiceLevel"
+                    ],
+                    "properties": {
+                      "shipmentDetails": {
+                        "items": {
+                          "required": [
+                            "scheduledDeliveryDateTime",
+                            "scheduledDeliveryDateTimeZone",
+                            "carrier",
+                            "partyDetails"
+                          ],
+                          "allOf": [
+                            {
+                              "if": {
+                                "required": [
+                                  "service"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "service": {
+                                    "required": [
+                                      "serviceCode"
+                                    ]
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "required": [
+                                  "shipUnits"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "shipUnits": {
+                                    "items": {
+                                      "required": [
+                                        "shipmentQuantity"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "if": {
+                                "required": [
+                                  "activityInformation"
+                                ]
+                              },
+                              "then": {
+                                "properties": {
+                                  "activityInformation": {
+                                    "items": {
+                                      "required": [
+                                        "activityLocation"
+                                      ],
+                                      "properties": {
+                                        "activityLocation": {
+                                          "required": [
+                                            "city",
+                                            "country",
+                                            "stateProvince"
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          ],
+                          "properties": {
+                            "carrier": {
+                              "required": [
+                                "carrierCode",
+                                "carrierName",
+                                "carrierType"
+                              ]
+                            },
+                            "partyDetails": {
+                              "minItems": 1,
+                              "items": {
+                                "required": [
+                                  "addressLine1",
+                                  "city",
+                                  "countryCode",
+                                  "postalCode",
+                                  "type"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "docType"
+              ],
+              "properties": {
+                "docType": {
+                  "const": "ORDER_UPDATE"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "orderDetails": {
+                  "items": {
+                    "required": [
+                      "shipmentServiceLevel"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "docType"
+              ],
+              "properties": {
+                "docType": {
+                  "const": "ORDER_CANCEL"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "orderDetails": {
+                  "items": {
+                    "required": [
+                      "orderCancelledDateTime"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "docType"
+              ],
+              "properties": {
+                "docType": {
+                  "const": "ORDER_STATUS"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "orderDetails": {
+                  "items": {
+                    "required": [
+                      "orderStatusName"
+                    ],
+                    "properties": {
+                      "shipmentDetails": {
+                        "items": {
+                          "required": [
+                            "shipmentUniqueKey",
+                            "activityInformation"
+                          ],
+                          "properties": {
+                            "activityInformation": {
+                              "minItems": 1,
+                              "items": {
+                                "required": [
+                                  "localDateTime"
+                                ],
+                                "anyOf": [
+                                  {
+                                    "required": [
+                                      "activityCode"
+                                    ]
+                                  },
+                                  {
+                                    "required": [
+                                      "activityCodedDescription"
+                                    ]
+                                  }
+                                ],
+                                "properties": {
+                                  "activityLocation": {
+                                    "required": [
+                                      "city",
+                                      "country",
+                                      "stateProvince"
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "docType"
+              ],
+              "properties": {
+                "docType": {
+                  "const": "ORDER_EXCEPTION"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "orderDetails": {
+                  "items": {
+                    "properties": {
+                      "shipmentDetails": {
+                        "items": {
+                          "required": [
+                            "exceptionInformation"
+                          ],
+                          "properties": {
+                            "exceptionInformation": {
+                              "minItems": 1,
+                              "items": {
+                                "required": [
+                                  "exceptionType",
+                                  "exceptionReasonType",
+                                  "reasonCode",
+                                  "reasonDescription",
+                                  "exceptionCreatedDate",
+                                  "exceptionCreatedDateGmtOffset"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           }
-        ]
+        ],
+        "properties": {
+          "docId": {
+            "type": "string",
+            "description": "Unique identifier for the JSON message, generated by the source system.",
+            "example": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb"
+          },
+          "docType": {
+            "description": "Identifies the type of event payload and selects the request validation rules.",
+            "$ref": "#/components/schemas/Sc360IngestRequestV2DocType"
+          },
+          "docDateTime": {
+            "examples": [
+              "2023-07-09T11:07:38.446Z"
+            ],
+            "maxLength": 32,
+            "minLength": 19,
+            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\\u002B|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+            "type": "string",
+            "description": "The \u003Ca href=\u0022https://www.rfc-editor.org/rfc/rfc3339#section-5.6\u0022 target=\u0022_blank\u0022\u003ERFC 3339\u003C/a\u003E date \u0026 time.",
+            "format": "date-time"
+          },
+          "docFlow": {
+            "type": "string",
+            "description": "Direction of the document flow"
+          },
+          "docVer": {
+            "type": "string",
+            "description": "Current document version."
+          },
+          "transactionType": {
+            "type": "string",
+            "description": "Transaction type populated by the message publisher."
+          },
+          "orderDetails": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItem"
+            },
+            "description": "List of order records."
+          },
+          "sourceSystem": {
+            "type": "string",
+            "description": "Identifies the source system."
+          }
+        },
+        "description": "Shipment-data request. The API validates required fields based on docType:\nORDER_CREATE requires docVer; orderPlacedDate and shipmentServiceLevel per order; and at least one\nshipment per order. Each shipment requires scheduledDeliveryDateTime, scheduledDeliveryDateTimeZone,\ncarrier (carrierCode, carrierName, carrierType), and at least one partyDetail with addressLine1, city,\ncountryCode, postalCode, and type. If service is supplied, serviceCode is required; if shipUnits are\nsupplied, each requires shipmentQuantity. Any supplied activityInformation entry requires\nactivityLocation with city, country, and stateProvince.\nORDER_UPDATE requires docVer, shipmentServiceLevel, and at least one shipment per order.\nORDER_CANCEL requires docVer and orderCancelledDateTime per order.\nORDER_STATUS requires transactionType, orderStatusName per order, and for each shipment a\nshipmentUniqueKey and at least one activityInformation entry. Each such activity requires\nlocalDateTime and either activityCode or activityCodedDescription. A supplied activityLocation\nrequires city, country, and stateProvince.\nORDER_EXCEPTION requires docVer and at least one exceptionInformation entry per shipment; each entry\nrequires exceptionType, exceptionReasonType, reasonCode, reasonDescription, exceptionCreatedDate, and\nexceptionCreatedDateGmtOffset.\nSENSOR_DATA requires docVer. Provided sensor readings require their corresponding measurement values.\nSupported docType values are ORDER_CREATE, ORDER_UPDATE, ORDER_CANCEL, ORDER_STATUS,\nORDER_EXCEPTION, and SENSOR_DATA.\nAll requests also require docId, docType, docDateTime, docFlow, orderDetails, sourceSystem, and\ncustomerAccountNumber per order; every shipment requires shipmentNumber.\n"
       },
       "Sc360DocumentIngestRequestV2": {
         "required": [
@@ -130416,7 +130872,7 @@
           },
           "AttachmentMetaData.sourceSystem": {
             "type": "integer",
-            "description": "Numeric identifier of the source system from which the document originates (for example, 1027 = BOMI).",
+            "description": "Numeric identifier of the source system from which the document originates (for example, 1051 = HCSourceSystem).",
             "format": "int32",
             "example": 1027
           },
@@ -130461,37 +130917,36 @@
       },
       "Sc360DocumentIngestResponseV2": {
         "required": [
-          "docId",
-          "uniqueFileName",
-          "messageId"
+          "errors",
+          "isCompleted",
+          "isFaulted",
+          "result"
         ],
         "type": "object",
         "properties": {
-          "integrationDocId": {
-            "type": "string",
-            "description": "Unique identifier for the whole file, generated by the document ingest endpoint and returned for status lookup."
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sc360DocumentIngestResponseV2ErrorsItem"
+            },
+            "description": "Errors reported while processing the document."
           },
-          "docId": {
-            "type": "string",
-            "description": "UUID/GUID identifying the document."
+          "isCompleted": {
+            "type": "boolean",
+            "description": "Whether the document ingest operation has completed."
           },
-          "docType": {
-            "type": "string",
-            "description": "Type of document that was uploaded."
+          "isFaulted": {
+            "type": "boolean",
+            "description": "Whether the document ingest operation failed."
           },
-          "uniqueFileName": {
-            "type": "string",
-            "description": "Unique file name used to identify the attachment."
-          },
-          "messageId": {
-            "type": "string",
-            "description": "Service bus message identifier for the published document."
+          "result": {
+            "$ref": "#/components/schemas/Sc360DocumentIngestResponseV2Result"
           }
         },
         "additionalProperties": {
           "not": {}
         },
-        "description": "Document ingest acknowledgement response."
+        "description": "Document ingest operation result."
       },
       "Sc360StatusRequestV2": {
         "required": [
@@ -130500,9 +130955,9 @@
         "type": "object",
         "properties": {
           "integrationDocId": {
+            "minLength": 1,
             "type": "string",
-            "description": "Unique identifier for the whole file, returned by the document ingest endpoint.",
-            "format": "uuid"
+            "description": "Identifier of the previously submitted document. UUID format is not required."
           }
         },
         "additionalProperties": {
@@ -130513,24 +130968,31 @@
       "Sc360StatusResponseV2": {
         "required": [
           "integrationDocId",
+          "docType",
           "overallStatus",
-          "components"
+          "processingDetails"
         ],
         "type": "object",
         "properties": {
           "integrationDocId": {
             "type": "string",
-            "description": "Unique identifier for the whole file, echoed from the status request.",
-            "format": "uuid"
+            "description": "Identifier of the document whose status was requested."
+          },
+          "docType": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Document type recorded for the submitted document, when available."
           },
           "overallStatus": {
             "type": "string",
-            "description": "Aggregate processing status across all components, such as Completed, Failed, PartiallyCompleted, or InProgress.",
-            "example": "PartiallyCompleted"
+            "description": "Aggregate status; values include Success, Failed, PartiallyCompleted, and Partial Failed.",
+            "example": "Partial Failed"
           },
-          "components": {
-            "description": "Per-component processing status for the document.",
-            "$ref": "#/components/schemas/Sc360StatusResponseV2Components"
+          "processingDetails": {
+            "description": "Counts and per-order processing outcomes recorded for the document.",
+            "$ref": "#/components/schemas/Sc360StatusResponseV2ProcessingDetails"
           }
         },
         "additionalProperties": {
@@ -130538,26 +131000,30 @@
         },
         "description": "Ingestion status for a previously submitted document."
       },
-      "Sc360IngestBaseV2": {
+      "Sc360StatusNotFoundResponseV2": {
+        "required": [
+          "integrationDocId",
+          "description",
+          "status"
+        ],
         "type": "object",
         "properties": {
-          "docId": {
-            "type": "string",
-            "description": "Unique identifier for the JSON message, generated by the source system.",
-            "example": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb"
+          "integrationDocId": {
+            "type": "string"
           },
-          "docType": {
-            "type": "string",
-            "description": "Identifies the type of event payload."
+          "description": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer",
+            "format": "int32",
+            "example": 404
           }
         },
         "additionalProperties": {
           "not": {}
         },
-        "reqquired": [
-          "docId",
-          "docType"
-        ]
+        "description": "Response when no status record exists for the requested identifier."
       },
       "Sc360ItemSensorLimitV2": {
         "type": "object",
@@ -130609,92 +131075,20 @@
         },
         "description": "Response object for errors"
       },
-      "Sc360IngestRequestV2AllOf2": {
-        "required": [
-          "docFlow",
-          "docDateTime",
-          "orderDetails",
-          "sourceSystem"
-        ],
-        "type": "object",
-        "properties": {
-          "docDateTime": {
-            "examples": [
-              "2023-07-09T11:07:38.446Z"
-            ],
-            "maxLength": 32,
-            "minLength": 19,
-            "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\\u002B|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
-            "type": "string",
-            "description": "The \u003Ca href=\u0022https://www.rfc-editor.org/rfc/rfc3339#section-5.6\u0022 target=\u0022_blank\u0022\u003ERFC 3339\u003C/a\u003E date \u0026 time.",
-            "format": "date-time"
-          },
-          "docFlow": {
-            "type": "string",
-            "description": "Direction of the document flow"
-          },
-          "docVer": {
-            "type": "string",
-            "description": "Current document version."
-          },
-          "transactionType": {
-            "type": "string",
-            "description": "Transaction type populated by the message publisher."
-          },
-          "orderDetails": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItem"
-            },
-            "description": "List of order records."
-          },
-          "originalDocId": {
-            "type": "string",
-            "description": "Unique Identifier for JSON message at the publisher side. Optional field for message publishers to populate"
-          },
-          "sourceSystem": {
-            "type": "string",
-            "description": "Identifies the source system."
-          },
-          "partnerId": {
-            "type": "string"
-          },
-          "relatedPartnerId": {
-            "type": "string"
-          },
-          "apiVersion": {
-            "type": "string"
-          }
-        },
-        "additionalProperties": {
-          "not": {}
-        },
-        "description": "Supply chain 360 interface"
-      },
       "Sc360IngestResponseV2Item": {
-        "type": "object",
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/Sc360IngestBaseV2"
-          },
-          {
-            "$ref": "#/components/schemas/Sc360IngestResponseV2ItemAllOf2"
-          }
-        ]
-      },
-      "Sc360IngestResponseV2ItemAllOf2": {
-        "required": [
-          "integrationDocId",
-          "orderNumber",
-          "shipmentNumber",
-          "shipmentUniquekey",
-          "messageIds"
-        ],
         "type": "object",
         "properties": {
           "integrationDocId": {
             "type": "string",
             "description": "Unique identifier for the complete file."
+          },
+          "docId": {
+            "type": "string",
+            "description": "Unique identifier for the JSON message, generated by the source system."
+          },
+          "docType": {
+            "type": "string",
+            "description": "Identifies the type of event payload."
           },
           "orderNumber": {
             "type": "string",
@@ -130702,50 +131096,96 @@
           },
           "shipmentNumber": {
             "type": "string",
-            "description": "Unique identifier of a shipment"
+            "description": "Unique identifier of a shipment."
           },
           "shipmentUniquekey": {
             "type": "string",
-            "description": "shipmentUniqueKey is used to uniquely identify a shipment"
+            "description": "Unique key identifying the shipment."
           },
-          "messageIds": {
-            "$ref": "#/components/schemas/Sc360IngestResponseV2ItemAllOf2MessageIds"
+          "additionalProperties": {
+            "not": {}
           }
         },
-        "additionalProperties": {
-          "not": {}
-        },
-        "description": "Supply chain 360 response"
+        "description": "Result for a shipment included in the request."
       },
-      "Sc360StatusResponseV2Components": {
+      "Sc360DocumentIngestResponseV2ErrorsItem": {
         "required": [
-          "postgres",
-          "adlsStatus",
-          "orderDetails"
+          "code",
+          "message"
         ],
         "type": "object",
         "properties": {
-          "postgres": {
-            "description": "Status of the postgres persistence step.",
-            "$ref": "#/components/schemas/Sc360StatusResponseV2ComponentsPostgres"
+          "code": {
+            "type": "string"
           },
-          "adlsStatus": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": {
+          "not": {}
+        }
+      },
+      "Sc360DocumentIngestResponseV2Result": {
+        "required": [
+          "uniqueFileName"
+        ],
+        "type": "object",
+        "properties": {
+          "uniqueFileName": {
             "type": "string",
-            "description": "Status of the ADLS storage step, such as Completed or Failed.",
-            "example": "Completed"
+            "description": "Unique file name used to identify the attachment."
+          }
+        },
+        "additionalProperties": {
+          "not": {}
+        }
+      },
+      "Sc360StatusResponseV2ProcessingDetails": {
+        "required": [
+          "totalOrders",
+          "successCount",
+          "failedCount",
+          "orders"
+        ],
+        "type": "object",
+        "properties": {
+          "totalOrders": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Total order count when available.",
+            "format": "int32"
           },
-          "orderDetails": {
+          "successCount": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Number of successfully processed orders when available.",
+            "format": "int32"
+          },
+          "failedCount": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Number of failed orders when available.",
+            "format": "int32"
+          },
+          "orders": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/Sc360StatusResponseV2ComponentsOrderDetailsItem"
+              "$ref": "#/components/schemas/Sc360StatusResponseV2ProcessingDetailsOrdersItem"
             },
-            "description": "Per-order processing status for the document."
+            "description": "Processing outcome for each order."
           }
         },
         "additionalProperties": {
           "not": {}
         },
-        "description": "Per-component processing status for the document."
+        "description": "Counts and per-order processing outcomes recorded for the document."
       },
       "Sc360ErrorResponseV1ErrorsItem": {
         "required": [
@@ -130774,8 +131214,7 @@
       },
       "Sc360IngestRequestV2AllOf2OrderDetailsItem": {
         "required": [
-          "customerAccountNumber",
-          "shipmentDetails"
+          "customerAccountNumber"
         ],
         "type": "object",
         "properties": {
@@ -130875,7 +131314,7 @@
             },
             "description": "Array containing shipment records for the order."
           },
-          "orderCancelledflag": {
+          "orderCancelledFlag": {
             "type": "string",
             "description": "Indicates whether the order was cancelled; the workbook specifies Y or N."
           },
@@ -130900,43 +131339,45 @@
         },
         "description": "Use this section to provide/map info about the order (ex load, shipment etc)"
       },
-      "Sc360StatusResponseV2ComponentsPostgres": {
+      "Sc360StatusResponseV2ProcessingDetailsOrdersItem": {
         "required": [
-          "status"
+          "orderNumber",
+          "status",
+          "error",
+          "totalShipments",
+          "failedShipments"
         ],
-        "type": "object",
-        "properties": {
-          "status": {
-            "type": "string",
-            "description": "Status of the postgres persistence step, such as Completed or Failed.",
-            "example": "Failed"
-          },
-          "retryCount": {
-            "type": "integer",
-            "description": "Number of retry attempts made. Present when status is Failed.",
-            "format": "int32"
-          },
-          "errorCode": {
-            "type": "string",
-            "description": "Stable error code for the failure. Present when status is Failed.",
-            "example": "DATABASE_UNAVAILABLE"
-          }
-        },
-        "additionalProperties": {
-          "not": {}
-        },
-        "description": "Status of the postgres persistence step."
-      },
-      "Sc360StatusResponseV2ComponentsOrderDetailsItem": {
         "type": "object",
         "properties": {
           "orderNumber": {
             "type": "string",
             "description": "Unique identifier for the order or load."
           },
-          "Status": {
+          "status": {
             "type": "string",
-            "description": "Processing status for the order, such as Successful or Failed."
+            "description": "Order processing outcome, such as Successful or Failed."
+          },
+          "error": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Order-level processing error, when present."
+          },
+          "totalShipments": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Number of shipments in the order, when known.",
+            "format": "int32"
+          },
+          "failedShipments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sc360StatusResponseV2ProcessingDetailsOrdersItemFailedShipmentsItem"
+            },
+            "description": "Shipments that failed processing."
           }
         },
         "additionalProperties": {
@@ -131336,7 +131777,7 @@
           },
           "note": {
             "type": "string",
-            "description": "Shipment instructions."
+            "description": "Shipment instructions for ORDER_CREATE."
           },
           "exceptionInformation": {
             "type": "array",
@@ -131348,6 +131789,27 @@
             },
             "description": "Additional details about shipment exceptions."
           }
+        }
+      },
+      "Sc360StatusResponseV2ProcessingDetailsOrdersItemFailedShipmentsItem": {
+        "required": [
+          "shipmentNumber",
+          "error"
+        ],
+        "type": "object",
+        "properties": {
+          "shipmentNumber": {
+            "type": "string"
+          },
+          "error": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "additionalProperties": {
+          "not": {}
         }
       },
       "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentItemsItemItemDimensions": {
@@ -131375,9 +131837,6 @@
         }
       },
       "Sc360IngestRequestV2AllOf2OrderDetailsItemShipmentDetailsItemActivityInformationItem": {
-        "required": [
-          "localDateTime"
-        ],
         "type": "object",
         "properties": {
           "activityCode": {
@@ -132373,6 +132832,48 @@
         },
         "additionalProperties": {
           "not": {}
+        }
+      },
+      "Sc360IngestRequestV2DocType": {
+        "enum": [
+          "ORDER_CREATE",
+          "ORDER_UPDATE",
+          "ORDER_CANCEL",
+          "ORDER_STATUS",
+          "ORDER_EXCEPTION",
+          "SENSOR_DATA"
+        ],
+        "type": "string",
+        "description": "Identifies the type of event payload and selects the request validation rules.",
+        "x-ms-enum": {
+          "name": "Sc360IngestRequestV2DocType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ORDER_CREATE",
+              "name": "OrderCreate"
+            },
+            {
+              "value": "ORDER_UPDATE",
+              "name": "OrderUpdate"
+            },
+            {
+              "value": "ORDER_CANCEL",
+              "name": "OrderCancel"
+            },
+            {
+              "value": "ORDER_STATUS",
+              "name": "OrderStatus"
+            },
+            {
+              "value": "ORDER_EXCEPTION",
+              "name": "OrderException"
+            },
+            {
+              "value": "SENSOR_DATA",
+              "name": "SensorData"
+            }
+          ]
         }
       },
       "Sc360DocumentIngestRequestV2AttachmentMetaDataDocType": {
@@ -142073,14 +142574,14 @@
         "items": {
           "$ref": "#/components/schemas/Sc360IngestResponseV2Item"
         },
-        "description": "List of shipments received in request with the status if they were processed successfully or not"
+        "description": "Shipment processing results returned by the ingestion endpoint."
       },
       "UpsscsTransportationSc360PublisherApiIngestV2200Response": {
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/Sc360IngestResponseV2Item"
         },
-        "description": "List of shipments received in request with the status if they were processed successfully or not"
+        "description": "Shipment processing results returned by the ingestion endpoint."
       },
       "LynkupDeliveryRequestV1OrderAttributes": {
         "type": "object",
@@ -142276,13 +142777,6 @@
         },
         "description": "Dynamic key-value pairs for provider attributes"
       },
-      "Sc360IngestResponseV2ItemAllOf2MessageIds": {
-        "type": "object",
-        "additionalProperties": {
-          "$ref": "#/components/schemas/Sc360IngestResponseV2ItemAllOf2MessageIdsAdditionalProperties"
-        },
-        "description": "Service bus message identifiers grouped by shipment and message index."
-      },
       "InvoiceRequestOrderInfoOrderAttributes": {
         "type": "object",
         "description": "Key Value Pairs of attributes that you want to associate with the order."
@@ -142299,12 +142793,6 @@
         "type": "object",
         "additionalProperties": {
           "$ref": "#/components/schemas/PickupProviderAttributesAdditionalProperties"
-        }
-      },
-      "Sc360IngestResponseV2ItemAllOf2MessageIdsAdditionalProperties": {
-        "type": "object",
-        "additionalProperties": {
-          "type": "string"
         }
       },
       "PowerOfAttorneyResponseImporterPoaOnFileIndicatorAnyOf1": {
@@ -186060,7 +186548,7 @@
             "maxLength": 1,
             "minLength": 1,
             "type": "string",
-            "description": "Values for LargePackage are:1 - Oversize 1, 2 - Oversize 2, 4 - Large package"
+            "description": "Values for LargePackage are:1 - Oversize 1,\uFFFD 2 - Oversize 2,\uFFFD 4 - Large package"
           },
           "PackageTrackingNumber": {
             "maximum": 1,
@@ -186153,7 +186641,7 @@
             "maxLength": 1,
             "minLength": 1,
             "type": "string",
-            "description": "Values for LargePackage are:1 - Oversize 1, 2 - Oversize 2, 4 - Large package"
+            "description": "Values for LargePackage are:1 - Oversize 1,\uFFFD 2 - Oversize 2,\uFFFD 4 - Large package"
           },
           "PackageTrackingNumber": {
             "maximum": 1,
@@ -188378,7 +188866,7 @@
         "x-client-original-servers": [
           {
             "url": "https://onlinetools.ups.com/api/transaction-visibility-dashboard/{version}",
-            "description": "Not Available. Coming Soon",
+            "description": "Production",
             "variables": {
               "version": {
                 "default": "v2",
@@ -188409,7 +188897,39 @@
             "items": {
               "$ref": "#/components/schemas/Sc360IngestResponseV2Item"
             },
-            "description": "List of shipments received in request with the status if they were processed successfully or not"
+            "description": "Shipment processing results returned by the ingestion endpoint."
+          },
+          "Sc360ShipmentDataMultiStatusResponseV2": {
+            "required": [
+              "errors",
+              "isCompleted",
+              "isFaulted",
+              "result"
+            ],
+            "type": "object",
+            "properties": {
+              "errors": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Sc360ShipmentDataMultiStatusResponseV2ErrorsItem"
+                }
+              },
+              "isCompleted": {
+                "type": "boolean"
+              },
+              "isFaulted": {
+                "type": "boolean"
+              },
+              "result": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Sc360IngestResponseV2Item"
+                },
+                "description": "Shipment processing results returned by the ingestion endpoint."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Wrapper returned when one or more shipment results are incomplete."
           },
           "Sc360CountryCodeV2": {
             "maxLength": 2,
@@ -188429,6 +188949,23 @@
             "type": "string",
             "description": "The \u003Ca href=\u0022https://www.rfc-editor.org/rfc/rfc3339#section-5.6\u0022 target=\u0022_blank\u0022\u003ERFC 3339\u003C/a\u003E date \u0026 time.",
             "format": "date-time"
+          },
+          "Sc360IngestBaseV2": {
+            "required": [
+              "docId",
+              "docType"
+            ],
+            "type": "object",
+            "properties": {
+              "docId": {
+                "type": "string",
+                "description": "Unique identifier for the JSON message, generated by the source system.",
+                "example": "ccf2f1d1-82f5-4cf5-8a73-6c9417341cdb"
+              },
+              "docType": {
+                "$ref": "#/components/schemas/Sc360IngestRequestV2DocType"
+              }
+            }
           },
           "Sc360LatitudeV2": {
             "maximum": 90,
@@ -188463,28 +189000,71 @@
             "type": "string",
             "description": "The \u003Ca href=\u0022https://en.wikipedia.org/wiki/ISO_3166-2:US\u0022 target=\u0022_blank\u0022\u003EISO 3166-2:US\u003C/a\u003E state code\nor \u003Ca href=\u0022https://en.wikipedia.org/wiki/ISO_3166-2:CA\u0022 target=\u0022_blank\u0022\u003EISO 2166-2:CA\u003C/a\u003E province code.\n"
           },
-          "Sc360IngestResponseV2ItemAllOf2MessageIds": {
+          "Sc360IngestRequestV2AllOf2": {
+            "required": [
+              "docDateTime",
+              "docFlow",
+              "orderDetails",
+              "sourceSystem"
+            ],
             "type": "object",
-            "additionalProperties": {
-              "$ref": "#/components/schemas/Sc360IngestResponseV2ItemAllOf2MessageIdsAdditionalPropertiesProperty"
+            "properties": {
+              "docDateTime": {
+                "examples": [
+                  "2023-07-09T11:07:38.446Z"
+                ],
+                "maxLength": 32,
+                "minLength": 19,
+                "pattern": "^(20)\\d{2}-(0[1-9]|1[012])-(0[1-9]|[12][0-9]|3[01])(T|t| )([01]\\d|2[0-3]):([0-5]\\d):([0-5]\\d)(\\.\\d{1,6})?((Z|z)|((\\\u002B|-)(0[0-9]|1[0-4]):(00|15|30|45)))$",
+                "type": "string",
+                "description": "The \u003Ca href=\u0022https://www.rfc-editor.org/rfc/rfc3339#section-5.6\u0022 target=\u0022_blank\u0022\u003ERFC 3339\u003C/a\u003E date \u0026 time.",
+                "format": "date-time"
+              },
+              "docFlow": {
+                "type": "string",
+                "description": "Direction of the document flow"
+              },
+              "docVer": {
+                "type": "string",
+                "description": "Current document version."
+              },
+              "transactionType": {
+                "type": "string",
+                "description": "Transaction type populated by the message publisher."
+              },
+              "orderDetails": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Sc360IngestRequestV2AllOf2OrderDetailsItem"
+                },
+                "description": "List of order records."
+              },
+              "sourceSystem": {
+                "type": "string",
+                "description": "Identifies the source system."
+              }
             },
-            "description": "Service bus message identifiers grouped by shipment and message index."
+            "description": "Supply chain 360 interface"
           },
-          "Sc360IngestResponseV2ItemAllOf2MessageIdsAdditionalProperties": {
+          "Sc360ShipmentDataMultiStatusResponseV2ErrorsItem": {
+            "required": [
+              "code",
+              "message"
+            ],
             "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            }
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
           },
           "ExamplePayload": {
             "type": "object",
             "description": "Placeholder schema for path example refs"
-          },
-          "Sc360IngestResponseV2ItemAllOf2MessageIdsAdditionalPropertiesProperty": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            }
           }
         }
       }
@@ -195817,20 +196397,7 @@
       "items": {
         "$ref": "#/components/schemas/Sc360IngestResponseV2Item"
       },
-      "description": "List of shipments received in request with the status if they were processed successfully or not"
-    },
-    "Sc360IngestResponseV2ItemAllOf2MessageIdsProperty": {
-      "type": "object",
-      "additionalProperties": {
-        "$ref": "#/components/schemas/Sc360IngestResponseV2ItemAllOf2MessageIdsPropertyAdditionalPropertiesProperty"
-      },
-      "description": "Service bus message identifiers grouped by shipment and message index."
-    },
-    "Sc360IngestResponseV2ItemAllOf2MessageIdsPropertyAdditionalProperties": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "string"
-      }
+      "description": "Shipment processing results returned by the ingestion endpoint."
     },
     "ForwardingGetDocuments200PdfResponse": {
       "type": "string",
@@ -195848,12 +196415,6 @@
       "type": "object",
       "additionalProperties": {
         "$ref": "#/components/schemas/PickupProviderAttributesAdditionalProperties"
-      }
-    },
-    "Sc360IngestResponseV2ItemAllOf2MessageIdsPropertyAdditionalPropertiesProperty": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "string"
       }
     }
   }
