@@ -109886,7 +109886,7 @@
           "sku": {
             "maxLength": 100,
             "type": "string",
-            "description": "An ID that identify the product/variant from the brand\uFFFDs catalog."
+            "description": "An ID that identify the product/variant from the brand's catalog."
           },
           "upc": {
             "maxLength": 100,
@@ -186060,7 +186060,7 @@
             "maxLength": 1,
             "minLength": 1,
             "type": "string",
-            "description": "Values for LargePackage are:1 - Oversize 1,\uFFFD 2 - Oversize 2,\uFFFD 4 - Large package"
+            "description": "Values for LargePackage are:1 - Oversize 1, 2 - Oversize 2, 4 - Large package"
           },
           "PackageTrackingNumber": {
             "maximum": 1,
@@ -186153,7 +186153,7 @@
             "maxLength": 1,
             "minLength": 1,
             "type": "string",
-            "description": "Values for LargePackage are:1 - Oversize 1,\uFFFD 2 - Oversize 2,\uFFFD 4 - Large package"
+            "description": "Values for LargePackage are:1 - Oversize 1, 2 - Oversize 2, 4 - Large package"
           },
           "PackageTrackingNumber": {
             "maximum": 1,
